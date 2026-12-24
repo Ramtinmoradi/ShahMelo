@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/widgets/app_icon_button.dart';
@@ -39,13 +40,6 @@ class _HomePageState extends State<HomePage> {
       artwork: 'assets/artwork/artwork_0.jpeg',
     ),
   ];
-
-  final _currentTrack = const Track(
-    title: 'Blinding Lights',
-    artist: 'The Weeknd',
-    duration: '03:20',
-    artwork: 'assets/artwork/artwork_0.jpeg',
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +94,7 @@ class _HomePageState extends State<HomePage> {
                           '18 tracks · 1 hr 04 min',
                         ),
                         const SizedBox(height: AppSpacing.md),
-                        MiniPlayer(track: _currentTrack),
+                        const MiniPlayer(),
                         const SizedBox(height: AppSpacing.lg),
                       ]),
                     ),
@@ -110,7 +104,13 @@ class _HomePageState extends State<HomePage> {
             ),
             BottomNavigation(
               selectedIndex: _selectedTab,
-              onSelected: (index) => setState(() => _selectedTab = index),
+              onSelected: (index) {
+                if (index == 1) {
+                  context.push('/library');
+                } else {
+                  setState(() => _selectedTab = index);
+                }
+              },
             ),
           ],
         ),
