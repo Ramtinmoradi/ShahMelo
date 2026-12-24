@@ -26,8 +26,11 @@ void main() {
   });
 
   test('router starts at the Home route', () {
-    expect(appRouter.configuration.routes, hasLength(1));
-    expect(appRouter.configuration.routes.single, isA<GoRoute>());
+    expect(appRouter.configuration.routes, hasLength(4));
+    expect(
+      appRouter.configuration.routes.every((route) => route is GoRoute),
+      isTrue,
+    );
   });
 
   testWidgets('renders the Home vertical slice', (tester) async {
