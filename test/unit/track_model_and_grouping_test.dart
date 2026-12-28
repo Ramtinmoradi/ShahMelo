@@ -67,7 +67,7 @@ void main() {
       );
     });
 
-    test('shares artwork identity across tracks from the same album', () {
+    test('keeps embedded artwork cache isolated per track in the same album', () {
       final first = TrackModel.fromMediaStoreMap({
         'id': '201',
         'contentUri': 'content://media/external/audio/media/201',
@@ -87,7 +87,9 @@ void main() {
         'artworkUri': 'content://media/external/audio/albumart/42',
       });
 
-      expect(first.artworkCacheKey, second.artworkCacheKey);
+      expect(first.artworkCacheKey, isNot(second.artworkCacheKey));
+      expect(first.artworkCacheKey, contains('/201'));
+      expect(second.artworkCacheKey, contains('/202'));
     });
 
     test(
@@ -113,8 +115,8 @@ void main() {
         });
 
         expect(first.artworkCacheKey, isNot(second.artworkCacheKey));
-        expect(first.artworkCacheKey, contains('Album A'.toLowerCase()));
-        expect(second.artworkCacheKey, contains('Album B'.toLowerCase()));
+        expect(first.artworkCacheKey, contains('/301'));
+        expect(second.artworkCacheKey, contains('/302'));
       },
     );
   });
