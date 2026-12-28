@@ -172,7 +172,7 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     }
     try {
       await _createPlaylist(name: event.name, tracks: event.tracks);
-      final playlists = await _dataSource.fetchAllPlaylists();
+      final playlists = await _getPlaylists();
       emit(
         state.copyWith(
           status: PlaylistStatus.loaded,
