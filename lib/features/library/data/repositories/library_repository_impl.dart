@@ -194,21 +194,23 @@ List<Artist> _groupArtists(List<Track> tracks) {
         .add(track);
   }
 
-  final artists = byArtist.entries.map((entry) {
-    final artistTracks = _sortByText(entry.value, (track) => track.title);
-    final first = artistTracks.first;
-    final artistAlbums = albumsByArtist[entry.key]!.entries
-        .map((albumEntry) => _createAlbum(albumEntry.key, albumEntry.value))
-        .toList(growable: false);
+  final artists = byArtist.entries
+      .map((entry) {
+        final artistTracks = _sortByText(entry.value, (track) => track.title);
+        final first = artistTracks.first;
+        final artistAlbums = albumsByArtist[entry.key]!.entries
+            .map((albumEntry) => _createAlbum(albumEntry.key, albumEntry.value))
+            .toList(growable: false);
 
-    return Artist(
-      id: first.artistId != '0' ? first.artistId : entry.key,
-      name: first.artist,
-      albums: _sortByText(artistAlbums, (album) => album.title),
-      tracks: artistTracks,
-      artworkContentUri: first.contentUri,
-    );
-  }).toList(growable: false);
+        return Artist(
+          id: first.artistId != '0' ? first.artistId : entry.key,
+          name: first.artist,
+          albums: _sortByText(artistAlbums, (album) => album.title),
+          tracks: artistTracks,
+          artworkContentUri: first.contentUri,
+        );
+      })
+      .toList(growable: false);
 
   return _sortByText(artists, (artist) => artist.name);
 }

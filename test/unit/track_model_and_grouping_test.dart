@@ -133,8 +133,10 @@ void main() {
       expect(artists.map((artist) => artist.name), ['Artist A', 'Artist B']);
       expect(artists[0].albumCount, 2);
       expect(artists[0].albums.map((album) => album.trackCount), [2, 1]);
-      expect(artists[0].albums.first.tracks.map((track) => track.artist).toSet(),
-          {'Artist A'});
+      expect(
+        artists[0].albums.first.tracks.map((track) => track.artist).toSet(),
+        {'Artist A'},
+      );
       expect(artists[1].albumCount, 1);
       expect(artists[1].albums.single.trackCount, 1);
     });
