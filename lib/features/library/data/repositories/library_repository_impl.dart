@@ -1,0 +1,174 @@
+import 'dart:typed_data';
+
+import 'package:melora/core/platform/media_store_channel_contract.dart';
+import 'package:melora/core/platform/media_store_platform_adapter.dart';
+import 'package:melora/features/library/data/datasources/media_store_datasource.dart';
+import 'package:melora/features/library/data/models/track_model.dart';
+import 'package:melora/features/library/domain/repositories/library_repository.dart';
+import 'package:melora/shared/domain/entities/library_collections.dart';
+import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
+import 'package:melora/shared/domain/entities/track.dart';
+
+class LibraryRepositoryImpl implements LibraryRepository {
+  const LibraryRepositoryImpl({required MediaStoreDataSource dataSource})
+      : _dataSource = dataSource;
+
+  final MediaStoreDataSource _dataSource;
+
+  @override
+  Future<AudioPermissionStatus> checkAudioPermission() async {
+    final raw = await _dataSource.checkAudioPermission();
+    return mapPermissionStatus(raw);
+  }
+
+  @override
+  Future<AudioPermissionStatus> requestAudioPermission() async {
+    final raw = await _dataSource.requestAudioPermission();
+    return mapPermissionStatus(raw);
+  }
+
+  @override
+  Future<bool> openAppSettings() => _dataSource.openAppSettings();
+
+  @override
+  Future<List<Track>> scanLocalAudio() async {
+    final rawTracks = await _dataSource.scanLocalAudio();
+    final seen = <String>{};
+    final tracks = <Track>[];
+    for (final raw in rawTracks) {
+      final track = TrackModel.fromMediaStoreMap(raw);
+      if (track.id.isNotEmpty && track.contentUri.isNotEmpty && seen.add(track.id)) {
+        tracks.add(track);
+      }
+    }
+    return tracks;
+  }
+
+  @override
+  Stream<ScanProgressEvent> watchScanProgress() => _dataSource.watchScanProgress();
+
+  @override
+  Future<Uint8List?> loadArtwork(String contentUri) =>
+      _dataSource.readArtwork(contentUri);
+
+  @override
+  Future<bool> isTrackReadable(String contentUri) =>
+      _dataSource.isUriReadable(contentUri);
+
+  @override
+  Future<void> recordRecentlyPlayed(String trackId) =>
+      _dataSource.recordRecentlyPlayed(trackId);
+
+  @override
+  Future<List<String>> getRecentlyPlayedIds({int limit = 12}) =>
+      _dataSource.fetchRecentlyPlayedIds(limit: limit);
+
+  @override
+  List<Album> groupAlbums(List<Track> tracks) {
+    final byAlbum = <String, List<Track>>{};
+    for (final track in tracks) {
+      final key = track.albumId != '0'
+          ? 'id:${track.albumId}'
+          : 'meta:${track.album.toLowerCase()}|${track.artist.toLowerCase()}';
+      byAlbum.putIfAbsent(key, () => <Track>[]).add(track);
+    }
+
+    final albums = byAlbum.entries.map((entry) {
+      final albumTracks = List<Track>.from(entry.value)
+        ..sort((a, b) {
+          final numCmp = a.trackNumber.compareTo(b.trackNumber);
+          return numCmp != 0
+              ? numCmp
+              : a.title.toLowerCase().compareTo(b.title.toLowerCase());
+        });
+      final first = albumTracks.first;
+      return Album(
+        id: first.albumId != '0' ? first.albumId : entry.key,
+        title: first.album,
+        artist: first.artist,
+        tracks: albumTracks,
+        artworkContentUri: first.contentUri,
+      );
+    }).toList()
+      ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+
+    return albums;
+  }
+
+  @override
+  List<Artist> groupArtists(List<Track> tracks) {
+    final byArtist = <String, List<Track>>{};
+    for (final track in tracks) {
+      final key = track.artist.toLowerCase();
+      byArtist.putIfAbsent(key, () => <Track>[]).add(track);
+    }
+
+    final artists = byArtist.entries.map((entry) {
+      final artistTracks = List<Track>.from(entry.value)
+        ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+      final first = artistTracks.first;
+      return Artist(
+        id: first.artistId != '0' ? first.artistId : entry.key,
+        name: first.artist,
+        albums: groupAlbums(artistTracks),
+        tracks: artistTracks,
+        artworkContentUri: first.contentUri,
+      );
+    }).toList()
+      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+
+    return artists;
+  }
+
+  @override
+  List<AudioFolder> groupFolders(List<Track> tracks) {
+    final byFolder = <String, List<Track>>{};
+    for (final track in tracks) {
+      final path = track.relativePath.isEmpty ? 'Music' : track.relativePath;
+      byFolder.putIfAbsent(path, () => <Track>[]).add(track);
+    }
+
+    final folders = byFolder.entries.map((entry) {
+      final segments = entry.key.split('/').where((s) => s.isNotEmpty).toList();
+      final name = segments.isNotEmpty ? segments.last : entry.key;
+      final folderTracks = List<Track>.from(entry.value)
+        ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+      return AudioFolder(
+        relativePath: entry.key,
+        name: name,
+        tracks: folderTracks,
+      );
+    }).toList()
+      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+
+    return folders;
+  }
+
+  @override
+  List<Track> sortTracks(List<Track> tracks, LibrarySortOption sort) {
+    final copy = List<Track>.from(tracks);
+    switch (sort) {
+      case LibrarySortOption.titleAsc:
+        copy.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+      case LibrarySortOption.artistAsc:
+        copy.sort((a, b) => a.artist.toLowerCase().compareTo(b.artist.toLowerCase()));
+      case LibrarySortOption.albumAsc:
+        copy.sort((a, b) => a.album.toLowerCase().compareTo(b.album.toLowerCase()));
+      case LibrarySortOption.recentlyAdded:
+        copy.sort((a, b) => b.dateModifiedMs.compareTo(a.dateModifiedMs));
+      case LibrarySortOption.durationDesc:
+        copy.sort((a, b) => b.duration.compareTo(a.duration));
+    }
+    return copy;
+  }
+
+  static AudioPermissionStatus mapPermissionStatus(String raw) {
+    return switch (raw) {
+      MediaStoreChannelContract.statusGranted => AudioPermissionStatus.granted,
+      MediaStoreChannelContract.statusDenied => AudioPermissionStatus.denied,
+      MediaStoreChannelContract.statusPermanentlyDenied =>
+        AudioPermissionStatus.permanentlyDenied,
+      _ => AudioPermissionStatus.notDetermined,
+    };
+  }
+}

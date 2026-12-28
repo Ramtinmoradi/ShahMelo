@@ -1,0 +1,31 @@
+import 'dart:typed_data';
+
+import 'package:melora/core/platform/media_store_platform_adapter.dart';
+import 'package:melora/shared/domain/entities/library_collections.dart';
+import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
+import 'package:melora/shared/domain/entities/track.dart';
+
+enum LibrarySortOption {
+  titleAsc,
+  artistAsc,
+  albumAsc,
+  recentlyAdded,
+  durationDesc,
+}
+
+abstract interface class LibraryRepository {
+  Future<AudioPermissionStatus> checkAudioPermission();
+  Future<AudioPermissionStatus> requestAudioPermission();
+  Future<bool> openAppSettings();
+  Future<List<Track>> scanLocalAudio();
+  Stream<ScanProgressEvent> watchScanProgress();
+  Future<Uint8List?> loadArtwork(String contentUri);
+  Future<bool> isTrackReadable(String contentUri);
+  Future<void> recordRecentlyPlayed(String trackId);
+  Future<List<String>> getRecentlyPlayedIds({int limit = 12});
+
+  List<Album> groupAlbums(List<Track> tracks);
+  List<Artist> groupArtists(List<Track> tracks);
+  List<AudioFolder> groupFolders(List<Track> tracks);
+  List<Track> sortTracks(List<Track> tracks, LibrarySortOption sort);
+}

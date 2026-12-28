@@ -1,0 +1,16 @@
+SIL Open Font License (OFL) Version 1.1
+========================================
+
+DM Sans font family is designed by Colophon Foundry, Jonny Pinhorn, and Indian Type Foundry.
+License URL: https://scripts.sil.org/OFL
+
+Bundle the following static TTF binaries locally into assets/fonts/:
+- DMSans-Regular.ttf (400)
+- DMSans-Medium.ttf (500)
+- DMSans-SemiBold.ttf (600)
+- DMSans-Bold.ttf (700)
+
+Note: In this offline sandbox environment, outbound internet downloads are disabled,
+so the TTF binaries cannot be fetched automatically here. Obtain them from the
+official Google Fonts DM Sans release (SIL OFL 1.1) before running `flutter build`.
+No runtime network font fetching is configured anywhere in Melora.

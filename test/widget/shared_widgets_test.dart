@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:melora/core/design_system/theme/app_theme.dart';
+import 'package:melora/core/design_system/widgets/selection_checkbox.dart';
+import 'package:melora/core/design_system/widgets/state_widgets.dart';
+import 'package:melora/core/design_system/widgets/track_tile.dart';
+
+void main() {
+  testWidgets('TrackTile renders title, artist, and tabular duration in light theme',
+      (tester) async {
+    var tapped = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: TrackTile(
+            title: 'Blinding Lights',
+            artist: 'The Weeknd',
+            duration: const Duration(minutes: 3, seconds: 20),
+            showDivider: true,
+            onTap: () => tapped = true,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Blinding Lights'), findsOneWidget);
+    expect(find.text('The Weeknd'), findsOneWidget);
+    expect(find.text('03:20'), findsOneWidget);
+
+    await tester.tap(find.text('Blinding Lights'));
+    expect(tapped, isTrue);
+  });
+
+  testWidgets('SelectionCheckbox toggles in dark theme', (tester) async {
+    var selected = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark,
+        home: StatefulBuilder(
+          builder: (context, setState) => Scaffold(
+            body: SelectionCheckbox(
+              selected: selected,
+              onChanged: (value) => setState(() => selected = value),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.byType(SelectionCheckbox));
+    await tester.pumpAndSettle();
+    expect(selected, isTrue);
+    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+  });
+
+  testWidgets('EmptyStateWidget invokes primary action CTA', (tester) async {
+    var retried = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: EmptyStateWidget(
+            icon: Icons.library_music_outlined,
+            title: 'No local music found',
+            message: 'Add audio files and scan again.',
+            primaryActionLabel: 'Scan music',
+            onPrimaryAction: () => retried = true,
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Scan music'));
+    expect(retried, isTrue);
+  });
+}

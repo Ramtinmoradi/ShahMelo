@@ -1,7 +1,7 @@
 name: melora
-description: "An offline-first Android music player."
-publish_to: 'none'
-version: 1.0.0+1
+description: Offline-first local Android music player built with Feature-First Clean Architecture.
+publish_to: "none"
+version: 0.0.1+1
 
 environment:
   sdk: ^3.14.2
@@ -9,39 +9,45 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.9
+  bloc: ^9.2.3
   flutter_bloc: ^9.1.4
+  equatable: ^3.0.0
   get_it: ^9.3.0
   go_router: ^18.2.1
-  google_fonts: ^9.0.0
-  permission_handler: ^13.1.1
-  just_audio: ^0.10.5
-  audio_service: ^0.18.18
-  audio_session: ^0.2.2
+  drift: ^2.20.3
+  drift_flutter: ^0.3.1
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  just_audio: ^0.10.6
+  audio_service: ^0.18.15
+  audio_session: ^0.2.4
+  rxdart: ^0.28.0
+  sqlite3_flutter_libs: ^0.6.0+eol
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  integration_test:
+    sdk: flutter
   flutter_lints: ^6.0.0
+  bloc_test: ^10.0.2
+  mocktail: ^1.0.4
+  drift_dev: ^2.20.3
+  build_runner: ^2.4.12
 
 flutter:
   uses-material-design: true
   assets:
-    - assets/artwork/
-    - assets/fonts/google_fonts/
+    - assets/images/
+    - assets/icons/
   fonts:
-    - family: DMSans
+    - family: DM Sans
       fonts:
-        - asset: assets/fonts/google_fonts/DMSans.ttf
+        - asset: assets/fonts/DMSans.ttf
           weight: 400
-        - asset: assets/fonts/google_fonts/DMSans.ttf
+        - asset: assets/fonts/DMSans.ttf
           weight: 500
-        - asset: assets/fonts/google_fonts/DMSans.ttf
+        - asset: assets/fonts/DMSans.ttf
           weight: 600
-        - asset: assets/fonts/google_fonts/DMSans.ttf
+        - asset: assets/fonts/DMSans.ttf
           weight: 700
-    - family: Vazirmatn
-      fonts:
-        - asset: assets/fonts/google_fonts/Vazirmatn-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/google_fonts/Vazirmatn-SemiBold.ttf
-          weight: 600
