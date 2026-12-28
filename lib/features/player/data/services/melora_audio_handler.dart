@@ -345,7 +345,9 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
       artist: track.artist,
       album: track.album,
       duration: track.duration,
-      artUri: track.artworkUri != null ? Uri.tryParse(track.artworkUri!) : null,
+      // MediaStore album-art URIs can exist without a decodable bitmap.
+      // Do not pass unverified artwork to audio_service; the UI loads artwork separately.
+      artUri: null,
       extras: {'contentUri': track.contentUri},
     );
   }
