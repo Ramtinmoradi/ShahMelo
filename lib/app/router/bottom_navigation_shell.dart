@@ -53,7 +53,7 @@ class BottomNavigationShell extends StatelessWidget {
     final colors = context.meloraColors;
     final selectedIndex = _selectedIndex(context);
 
-    final destinations = const <_NavItem>[
+    const destinations = <_NavItem>[
       _NavItem(
         label: 'Home',
         icon: Icons.home_outlined,
