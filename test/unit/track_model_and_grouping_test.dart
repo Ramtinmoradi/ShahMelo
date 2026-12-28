@@ -67,30 +67,33 @@ void main() {
       );
     });
 
-    test('keeps embedded artwork cache isolated per track in the same album', () {
-      final first = TrackModel.fromMediaStoreMap({
-        'id': '201',
-        'contentUri': 'content://media/external/audio/media/201',
-        'title': 'First Track',
-        'artist': 'Artist',
-        'album': 'Shared Album',
-        'albumId': '42',
-        'artworkUri': 'content://media/external/audio/albumart/42',
-      });
-      final second = TrackModel.fromMediaStoreMap({
-        'id': '202',
-        'contentUri': 'content://media/external/audio/media/202',
-        'title': 'Second Track',
-        'artist': 'Artist',
-        'album': 'Shared Album',
-        'albumId': '42',
-        'artworkUri': 'content://media/external/audio/albumart/42',
-      });
+    test(
+      'keeps embedded artwork cache isolated per track in the same album',
+      () {
+        final first = TrackModel.fromMediaStoreMap({
+          'id': '201',
+          'contentUri': 'content://media/external/audio/media/201',
+          'title': 'First Track',
+          'artist': 'Artist',
+          'album': 'Shared Album',
+          'albumId': '42',
+          'artworkUri': 'content://media/external/audio/albumart/42',
+        });
+        final second = TrackModel.fromMediaStoreMap({
+          'id': '202',
+          'contentUri': 'content://media/external/audio/media/202',
+          'title': 'Second Track',
+          'artist': 'Artist',
+          'album': 'Shared Album',
+          'albumId': '42',
+          'artworkUri': 'content://media/external/audio/albumart/42',
+        });
 
-      expect(first.artworkCacheKey, isNot(second.artworkCacheKey));
-      expect(first.artworkCacheKey, contains('/201'));
-      expect(second.artworkCacheKey, contains('/202'));
-    });
+        expect(first.artworkCacheKey, isNot(second.artworkCacheKey));
+        expect(first.artworkCacheKey, contains('/201'));
+        expect(second.artworkCacheKey, contains('/202'));
+      },
+    );
 
     test(
       'does not share artwork cache across tracks with conflicting album ids',
