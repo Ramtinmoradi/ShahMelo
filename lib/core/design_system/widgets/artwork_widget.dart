@@ -80,9 +80,9 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
     } catch (_) {
       result = null;
     } finally {
-      if (identical(_pendingLoads[uri], pending)) {
-        _pendingLoads.remove(uri);
-      }
+      _pendingLoads.removeWhere(
+        (key, value) => key == uri && identical(value, pending),
+      );
     }
 
     if (result != null && result.isNotEmpty) {

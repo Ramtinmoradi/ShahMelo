@@ -372,9 +372,9 @@ class MeloraAudioHandler extends BaseAudioHandler
     try {
       return await pending;
     } finally {
-      if (identical(_pendingArtworkLoads[cacheKey], pending)) {
-        _pendingArtworkLoads.remove(cacheKey);
-      }
+      _pendingArtworkLoads.removeWhere(
+        (key, value) => key == cacheKey && identical(value, pending),
+      );
     }
   }
 
