@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:melora/core/error/exceptions.dart';
 import 'package:melora/core/platform/media_store_channel_contract.dart';
-import 'package:melora/core/platform/media_store_platform_adapter.dart';
 import 'package:melora/features/library/data/datasources/media_store_datasource.dart';
 import 'package:melora/features/library/data/models/track_model.dart';
 import 'package:melora/features/library/domain/entities/scan_progress.dart';
