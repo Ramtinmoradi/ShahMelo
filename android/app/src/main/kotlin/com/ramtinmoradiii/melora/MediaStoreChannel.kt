@@ -6,7 +6,11 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 
 class MediaStoreChannel(
     private val binaryMessenger: BinaryMessenger,
@@ -28,10 +32,20 @@ class MediaStoreChannel(
         const val ERROR_PERMISSION_DENIED = "PERMISSION_DENIED"
         const val ERROR_SCAN_FAILED = "SCAN_FAILED"
         const val ERROR_INVALID_ARGUMENT = "INVALID_ARGUMENT"
+        const val ERROR_ARTWORK_BUSY = "ARTWORK_BUSY"
+        const val ERROR_ARTWORK_READ_FAILED = "ARTWORK_READ_FAILED"
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val executor = Executors.newSingleThreadExecutor()
+    private val scanExecutor = Executors.newSingleThreadExecutor()
+    private val ioExecutor = Executors.newSingleThreadExecutor()
+    private val artworkExecutor = ThreadPoolExecutor(
+        2,
+        2,
+        0L,
+        TimeUnit.MILLISECONDS,
+        ArrayBlockingQueue<Runnable>(64),
+    )
     private var methodChannel: MethodChannel? = null
     private var progressChannel: EventChannel? = null
     private var progressSink: EventChannel.EventSink? = null
@@ -51,7 +65,9 @@ class MediaStoreChannel(
         methodChannel = null
         progressChannel = null
         progressSink = null
-        executor.shutdown()
+        scanExecutor.shutdownNow()
+        ioExecutor.shutdownNow()
+        artworkExecutor.shutdownNow()
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -79,7 +95,7 @@ class MediaStoreChannel(
                     )
                     return
                 }
-                executor.execute {
+                scanExecutor.execute {
                     try {
                         val tracks = mediaStoreReader.queryLocalAudio { scannedCount ->
                             mainHandler.post {
@@ -118,9 +134,27 @@ class MediaStoreChannel(
                     result.error(ERROR_INVALID_ARGUMENT, "Missing contentUri argument.", null)
                     return
                 }
-                executor.execute {
-                    val bytes = mediaStoreReader.readArtworkBytes(uri)
-                    mainHandler.post { result.success(bytes) }
+                try {
+                    artworkExecutor.execute {
+                        try {
+                            val bytes = mediaStoreReader.readArtworkBytes(uri)
+                            mainHandler.post { result.success(bytes) }
+                        } catch (ex: Exception) {
+                            mainHandler.post {
+                                result.error(
+                                    ERROR_ARTWORK_READ_FAILED,
+                                    ex.localizedMessage ?: "Failed to read artwork.",
+                                    null,
+                                )
+                            }
+                        }
+                    }
+                } catch (_: RejectedExecutionException) {
+                    result.error(
+                        ERROR_ARTWORK_BUSY,
+                        "Artwork queue is full. Try again after pending requests finish.",
+                        null,
+                    )
                 }
             }
 
@@ -130,7 +164,7 @@ class MediaStoreChannel(
                     result.error(ERROR_INVALID_ARGUMENT, "Missing contentUri argument.", null)
                     return
                 }
-                executor.execute {
+                ioExecutor.execute {
                     val readable = mediaStoreReader.verifyUriReadable(uri)
                     mainHandler.post { result.success(readable) }
                 }

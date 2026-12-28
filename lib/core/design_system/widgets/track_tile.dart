@@ -15,6 +15,7 @@ class TrackTile extends StatelessWidget {
     required this.duration,
     required this.onTap,
     this.contentUri,
+    this.artworkCacheKey,
     this.artworkLoader,
     this.isPlaying = false,
     this.isUnavailable = false,
@@ -36,6 +37,7 @@ class TrackTile extends StatelessWidget {
   final Duration duration;
   final VoidCallback? onTap;
   final String? contentUri;
+  final String? artworkCacheKey;
   final ArtworkLoader? artworkLoader;
   final bool isPlaying;
   final bool isUnavailable;
@@ -195,6 +197,7 @@ class TrackTile extends StatelessWidget {
 
     return ArtworkWidget(
       contentUri: contentUri,
+      cacheKey: artworkCacheKey,
       size: AppSpacing.trackArtworkSize,
       borderRadius: AppRadius.smRadius,
       loader: artworkLoader,

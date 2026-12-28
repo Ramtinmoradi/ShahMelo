@@ -31,14 +31,15 @@ class AlbumDetailPage extends StatelessWidget {
     final colors = context.meloraColors;
     final libState = context.watch<LibraryBloc>().state;
     Album? album;
-    for (final a in libState.albums) {
-      if (a.id == albumId) {
-        album = a;
+    for (final candidate in libState.albums) {
+      if (candidate.id == albumId) {
+        album = candidate;
         break;
       }
     }
+    final selectedAlbum = album;
 
-    if (album == null) {
+    if (selectedAlbum == null) {
       return Scaffold(
         appBar: AppBar(),
         body: EmptyStateWidget(
@@ -51,7 +52,10 @@ class AlbumDetailPage extends StatelessWidget {
       );
     }
 
-    final currentTrackId = context.watch<PlayerBloc>().state.currentTrack?.id;
+    final currentTrackId = context.select<PlayerBloc, String?>(
+      (bloc) => bloc.state.currentTrack?.id,
+    );
+    final trackCount = selectedAlbum.tracks.length;
 
     return Scaffold(
       appBar: AppBar(
@@ -60,106 +64,127 @@ class AlbumDetailPage extends StatelessWidget {
           onPressed: () => context.pop(),
         ),
       ),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
-        children: [
-          Row(
-            children: [
-              ArtworkWidget(
-                contentUri: album.artworkContentUri,
-                size: 88,
-                borderRadius: AppRadius.mdRadius,
-                loader: libraryRepository.loadArtwork,
-                placeholderIcon: Icons.album_outlined,
-              ),
-              const SizedBox(width: AppSpacing.s16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      album.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.headlineLarge.copyWith(
-                        color: colors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.s4),
-                    Text(
-                      album.artist,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.titleMedium.copyWith(
-                        color: colors.textSecondary,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${album.trackCount} tracks · ${DurationFormatter.formatTotalLabel(album.totalDuration)}',
-                      style: AppTypography.duration.copyWith(
-                        color: colors.textSecondary,
-                      ),
-                    ),
-                  ],
+        itemCount: trackCount + 5,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Row(
+              children: [
+                ArtworkWidget(
+                  contentUri: selectedAlbum.artworkContentUri,
+                  cacheKey: 'album:${selectedAlbum.id}',
+                  size: 88,
+                  borderRadius: AppRadius.mdRadius,
+                  loader: libraryRepository.loadArtwork,
+                  placeholderIcon: Icons.album_outlined,
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.s20),
-          Row(
-            children: [
-              Expanded(
-                child: PrimaryButton(
-                  label: 'Play all',
-                  icon: Icons.play_arrow_rounded,
-                  onPressed: () => context.read<PlayerBloc>().add(
-                    PlayerPlayQueueRequested(album!.tracks),
+                const SizedBox(width: AppSpacing.s16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        selectedAlbum.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.headlineLarge.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.s4),
+                      Text(
+                        selectedAlbum.artist,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.titleMedium.copyWith(
+                          color: colors.textSecondary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${selectedAlbum.trackCount} tracks · ${DurationFormatter.formatTotalLabel(selectedAlbum.totalDuration)}',
+                        style: AppTypography.duration.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(width: AppSpacing.s12),
-              Expanded(
-                child: SecondaryButton(
-                  label: 'Shuffle',
-                  icon: Icons.shuffle_rounded,
-                  onPressed: () => context.read<PlayerBloc>().add(
-                    PlayerPlayQueueRequested(album!.tracks, shuffle: true),
+              ],
+            );
+          }
+
+          if (index == 1) return const SizedBox(height: AppSpacing.s20);
+
+          if (index == 2) {
+            return Row(
+              children: [
+                Expanded(
+                  child: PrimaryButton(
+                    label: 'Play all',
+                    icon: Icons.play_arrow_rounded,
+                    onPressed: () => context.read<PlayerBloc>().add(
+                      PlayerPlayQueueRequested(selectedAlbum.tracks),
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.s20),
-          Material(
+                const SizedBox(width: AppSpacing.s12),
+                Expanded(
+                  child: SecondaryButton(
+                    label: 'Shuffle',
+                    icon: Icons.shuffle_rounded,
+                    onPressed: () => context.read<PlayerBloc>().add(
+                      PlayerPlayQueueRequested(
+                        selectedAlbum.tracks,
+                        shuffle: true,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          }
+
+          if (index == 3) return const SizedBox(height: AppSpacing.s20);
+          if (index == trackCount + 4) {
+            return const SizedBox(height: AppSpacing.s24);
+          }
+
+          final trackIndex = index - 4;
+          final track = selectedAlbum.tracks[trackIndex];
+          return Material(
             color: colors.surface,
-            borderRadius: AppRadius.mdRadius,
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: List.generate(album.tracks.length, (index) {
-                final track = album!.tracks[index];
-                return TrackTile(
-                  title: track.title,
-                  artist: track.artist,
-                  duration: track.duration,
-                  showArtwork: false,
-                  trackIndex: track.trackNumber > 0
-                      ? track.trackNumber
-                      : index + 1,
-                  isPlaying: track.id == currentTrackId,
-                  showDivider: index < album.tracks.length - 1,
-                  onTap: () => context.read<PlayerBloc>().add(
-                    PlayerPlayTrackRequested(track, queue: album!.tracks),
-                  ),
-                  onMorePressed: () =>
-                      showTrackOptionsSheet(context: context, track: track),
-                );
-              }),
+            borderRadius: BorderRadius.vertical(
+              top: trackIndex == 0
+                  ? const Radius.circular(16)
+                  : Radius.zero,
+              bottom: trackIndex == trackCount - 1
+                  ? const Radius.circular(16)
+                  : Radius.zero,
             ),
-          ),
-          const SizedBox(height: AppSpacing.s24),
-        ],
+            clipBehavior: Clip.antiAlias,
+            child: TrackTile(
+              title: track.title,
+              artist: track.artist,
+              duration: track.duration,
+              showArtwork: false,
+              trackIndex: track.trackNumber > 0
+                  ? track.trackNumber
+                  : trackIndex + 1,
+              isPlaying: track.id == currentTrackId,
+              showDivider: trackIndex < trackCount - 1,
+              onTap: () => context.read<PlayerBloc>().add(
+                PlayerPlayTrackRequested(track, queue: selectedAlbum.tracks),
+              ),
+              onMorePressed: () => showTrackOptionsSheet(
+                context: context,
+                track: track,
+              ),
+            ),
+          );
+        },
       ),
     );
   }

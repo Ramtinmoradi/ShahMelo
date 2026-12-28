@@ -145,13 +145,16 @@ List<Album> _groupAlbums(List<Track> tracks) {
 
   final albums =
       byAlbum.entries.map((entry) {
-        final albumTracks = List<Track>.from(entry.value)
+        final keyedTracks = entry.value
+            .map((track) => (track: track, title: track.title.toLowerCase()))
+            .toList()
           ..sort((a, b) {
-            final numCmp = a.trackNumber.compareTo(b.trackNumber);
-            return numCmp != 0
-                ? numCmp
-                : a.title.toLowerCase().compareTo(b.title.toLowerCase());
+            final numCmp = a.track.trackNumber.compareTo(b.track.trackNumber);
+            return numCmp != 0 ? numCmp : a.title.compareTo(b.title);
           });
+        final albumTracks = keyedTracks
+            .map((entry) => entry.track)
+            .toList(growable: false);
         final first = albumTracks.first;
         return Album(
           id: first.albumId != '0' ? first.albumId : entry.key,
@@ -160,11 +163,9 @@ List<Album> _groupAlbums(List<Track> tracks) {
           tracks: albumTracks,
           artworkContentUri: first.contentUri,
         );
-      }).toList()..sort(
-        (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
-      );
+      }).toList();
 
-  return albums;
+  return _sortByText(albums, (album) => album.title);
 }
 
 List<Artist> _groupArtists(List<Track> tracks) {
@@ -176,10 +177,10 @@ List<Artist> _groupArtists(List<Track> tracks) {
 
   final artists =
       byArtist.entries.map((entry) {
-          final artistTracks = List<Track>.from(entry.value)
-            ..sort(
-              (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
-            );
+          final artistTracks = _sortByText(
+            entry.value,
+            (track) => track.title,
+          );
           final first = artistTracks.first;
           return Artist(
             id: first.artistId != '0' ? first.artistId : entry.key,
@@ -188,10 +189,9 @@ List<Artist> _groupArtists(List<Track> tracks) {
             tracks: artistTracks,
             artworkContentUri: first.contentUri,
           );
-        }).toList()
-        ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        }).toList();
 
-  return artists;
+  return _sortByText(artists, (artist) => artist.name);
 }
 
 List<AudioFolder> _groupFolders(List<Track> tracks) {
@@ -208,40 +208,41 @@ List<AudioFolder> _groupFolders(List<Track> tracks) {
               .where((segment) => segment.isNotEmpty)
               .toList();
           final name = segments.isNotEmpty ? segments.last : entry.key;
-          final folderTracks = List<Track>.from(entry.value)
-            ..sort(
-              (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
-            );
+          final folderTracks = _sortByText(
+            entry.value,
+            (track) => track.title,
+          );
           return AudioFolder(
             relativePath: entry.key,
             name: name,
             tracks: folderTracks,
           );
-        }).toList()
-        ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        }).toList();
 
-  return folders;
+  return _sortByText(folders, (folder) => folder.name);
 }
 
 List<Track> _sortTracks(List<Track> tracks, LibrarySortOption sort) {
-  final copy = List<Track>.from(tracks);
   switch (sort) {
     case LibrarySortOption.titleAsc:
-      copy.sort(
-        (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
-      );
+      return _sortByText(tracks, (track) => track.title);
     case LibrarySortOption.artistAsc:
-      copy.sort(
-        (a, b) => a.artist.toLowerCase().compareTo(b.artist.toLowerCase()),
-      );
+      return _sortByText(tracks, (track) => track.artist);
     case LibrarySortOption.albumAsc:
-      copy.sort(
-        (a, b) => a.album.toLowerCase().compareTo(b.album.toLowerCase()),
-      );
+      return _sortByText(tracks, (track) => track.album);
     case LibrarySortOption.recentlyAdded:
-      copy.sort((a, b) => b.dateModifiedMs.compareTo(a.dateModifiedMs));
+      return List<Track>.from(tracks)
+        ..sort((a, b) => b.dateModifiedMs.compareTo(a.dateModifiedMs));
     case LibrarySortOption.durationDesc:
-      copy.sort((a, b) => b.duration.compareTo(a.duration));
+      return List<Track>.from(tracks)
+        ..sort((a, b) => b.duration.compareTo(a.duration));
   }
-  return copy;
+}
+
+List<T> _sortByText<T>(List<T> values, String Function(T) keyOf) {
+  final keyedValues = values
+      .map((value) => (value: value, key: keyOf(value).toLowerCase()))
+      .toList()
+    ..sort((a, b) => a.key.compareTo(b.key));
+  return keyedValues.map((entry) => entry.value).toList(growable: false);
 }

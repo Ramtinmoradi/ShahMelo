@@ -12,6 +12,7 @@ class ArtworkWidget extends StatefulWidget {
     super.key,
     required this.contentUri,
     required this.size,
+    this.cacheKey,
     this.borderRadius = AppRadius.smRadius,
     this.loader,
     this.showPlayingOverlay = false,
@@ -19,6 +20,7 @@ class ArtworkWidget extends StatefulWidget {
   });
 
   final String? contentUri;
+  final String? cacheKey;
   final double size;
   final BorderRadius borderRadius;
   final ArtworkLoader? loader;
@@ -50,9 +52,16 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
   @override
   void didUpdateWidget(covariant ArtworkWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.contentUri != widget.contentUri) {
+    if (oldWidget.contentUri != widget.contentUri ||
+        oldWidget.cacheKey != widget.cacheKey) {
+      _bytes = null;
       _load();
     }
+  }
+
+  String _effectiveCacheKey(String uri) {
+    final key = widget.cacheKey?.trim();
+    return key == null || key.isEmpty ? uri : key;
   }
 
   Future<void> _load() async {
@@ -63,15 +72,20 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
       return;
     }
 
-    final cached = _memoryCache.remove(uri);
+    final key = _effectiveCacheKey(uri);
+    final cached = _memoryCache.remove(key);
     if (cached != null) {
-      _memoryCache[uri] = cached;
-      if (mounted) setState(() => _bytes = cached);
+      _memoryCache[key] = cached;
+      if (mounted &&
+          widget.contentUri == uri &&
+          _effectiveCacheKey(uri) == key) {
+        setState(() => _bytes = cached);
+      }
       return;
     }
 
     final pending = _pendingLoads.putIfAbsent(
-      uri,
+      key,
       () async => await loader(uri),
     );
     Uint8List? result;
@@ -81,14 +95,16 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
       result = null;
     } finally {
       _pendingLoads.removeWhere(
-        (key, value) => key == uri && identical(value, pending),
+        (pendingKey, value) => pendingKey == key && identical(value, pending),
       );
     }
 
     if (result != null && result.isNotEmpty) {
-      _cacheArtwork(uri, result);
+      _cacheArtwork(key, result);
     }
-    if (mounted && widget.contentUri == uri) {
+    if (mounted &&
+        widget.contentUri == uri &&
+        _effectiveCacheKey(uri) == key) {
       setState(() => _bytes = result);
     }
   }
@@ -113,7 +129,9 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
                 gaplessPlayback: true,
                 errorBuilder: (_, __, ___) {
                   final uri = widget.contentUri;
-                  if (uri != null) _removeCachedArtwork(uri);
+                  if (uri != null) {
+                    _removeCachedArtwork(_effectiveCacheKey(uri));
+                  }
                   return _buildPlaceholder(colors);
                 },
               )

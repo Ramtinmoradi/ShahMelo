@@ -59,11 +59,9 @@ class _LibraryPageState extends State<LibraryPage> {
               return LibraryStateView(state: state);
             }
 
-            final currentTrackId = context
-                .watch<PlayerBloc>()
-                .state
-                .currentTrack
-                ?.id;
+            final currentTrackId = context.select<PlayerBloc, String?>(
+              (bloc) => bloc.state.currentTrack?.id,
+            );
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,6 +236,7 @@ class _SongsTab extends StatelessWidget {
                     artist: track.artist,
                     duration: track.duration,
                     contentUri: track.contentUri,
+                    artworkCacheKey: track.artworkCacheKey,
                     artworkLoader: libraryRepository.loadArtwork,
                     isPlaying: track.id == currentTrackId,
                     showDivider: index < state.tracks.length - 1,
@@ -292,6 +291,7 @@ class _AlbumsTab extends StatelessWidget {
                 child: LayoutBuilder(
                   builder: (ctx, c) => ArtworkWidget(
                     contentUri: album.artworkContentUri,
+                    cacheKey: 'album:${album.id}',
                     size: c.maxWidth,
                     borderRadius: AppRadius.mdRadius,
                     loader: libraryRepository.loadArtwork,
@@ -352,6 +352,9 @@ class _ArtistsTab extends StatelessWidget {
               ),
               leading: ArtworkWidget(
                 contentUri: artist.artworkContentUri,
+                cacheKey: artist.tracks.isEmpty
+                    ? artist.artworkContentUri
+                    : artist.tracks.first.artworkCacheKey,
                 size: AppSpacing.trackArtworkSize,
                 borderRadius: AppRadius.pillRadius,
                 loader: libraryRepository.loadArtwork,

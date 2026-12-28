@@ -30,7 +30,9 @@ class PlaylistDetailPage extends StatelessWidget {
     final colors = context.meloraColors;
     final playlist = context.watch<PlaylistBloc>().state.findById(playlistId);
     final libraryTracks = context.watch<LibraryBloc>().state.tracks;
-    final currentTrackId = context.watch<PlayerBloc>().state.currentTrack?.id;
+    final currentTrackId = context.select<PlayerBloc, String?>(
+      (bloc) => bloc.state.currentTrack?.id,
+    );
 
     if (playlist == null) {
       return Scaffold(
@@ -184,6 +186,7 @@ class PlaylistDetailPage extends StatelessWidget {
                             artist: track.artist,
                             duration: track.duration,
                             contentUri: track.contentUri,
+                            artworkCacheKey: track.artworkCacheKey,
                             artworkLoader: libraryRepository.loadArtwork,
                             isPlaying: track.id == currentTrackId,
                             isUnavailable: !track.isAvailable,

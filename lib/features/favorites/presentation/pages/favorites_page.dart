@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
 import 'package:melora/core/design_system/spacing/app_spacing.dart';
 import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
 import 'package:melora/core/design_system/typography/app_typography.dart';
@@ -24,9 +23,11 @@ class FavoritesPage extends StatelessWidget {
     final favIds = context.watch<FavoritesCubit>().state.favoriteIds;
     final allTracks = context.watch<LibraryBloc>().state.tracks;
     final favTracks = allTracks
-        .where((t) => favIds.contains(t.id))
+        .where((track) => favIds.contains(track.id))
         .toList(growable: false);
-    final currentTrackId = context.watch<PlayerBloc>().state.currentTrack?.id;
+    final currentTrackId = context.select<PlayerBloc, String?>(
+      (bloc) => bloc.state.currentTrack?.id,
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -45,68 +46,86 @@ class FavoritesPage extends StatelessWidget {
               primaryActionLabel: 'Browse library',
               onPrimaryAction: () => context.pop(),
             )
-          : ListView(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
-              children: [
-                Text(
-                  '${favTracks.length} saved tracks',
-                  style: AppTypography.duration.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.s16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: PrimaryButton(
-                        label: 'Play all',
-                        icon: Icons.play_arrow_rounded,
-                        onPressed: () => context.read<PlayerBloc>().add(
-                          PlayerPlayQueueRequested(favTracks),
+          : ListView.builder(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.s20,
+              ),
+              itemCount: favTracks.length + 5,
+              itemBuilder: (context, index) {
+                if (index == 0) {
+                  return Text(
+                    '${favTracks.length} saved tracks',
+                    style: AppTypography.duration.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  );
+                }
+
+                if (index == 1) return const SizedBox(height: AppSpacing.s16);
+
+                if (index == 2) {
+                  return Row(
+                    children: [
+                      Expanded(
+                        child: PrimaryButton(
+                          label: 'Play all',
+                          icon: Icons.play_arrow_rounded,
+                          onPressed: () => context.read<PlayerBloc>().add(
+                            PlayerPlayQueueRequested(favTracks),
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.s12),
-                    Expanded(
-                      child: SecondaryButton(
-                        label: 'Shuffle',
-                        icon: Icons.shuffle_rounded,
-                        onPressed: () => context.read<PlayerBloc>().add(
-                          PlayerPlayQueueRequested(favTracks, shuffle: true),
+                      const SizedBox(width: AppSpacing.s12),
+                      Expanded(
+                        child: SecondaryButton(
+                          label: 'Shuffle',
+                          icon: Icons.shuffle_rounded,
+                          onPressed: () => context.read<PlayerBloc>().add(
+                            PlayerPlayQueueRequested(favTracks, shuffle: true),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.s16),
-                Material(
+                    ],
+                  );
+                }
+
+                if (index == 3) return const SizedBox(height: AppSpacing.s16);
+                if (index == favTracks.length + 4) {
+                  return const SizedBox(height: AppSpacing.s24);
+                }
+
+                final trackIndex = index - 4;
+                final track = favTracks[trackIndex];
+                final artworkCacheKey = track.artworkCacheKey;
+                return Material(
                   color: colors.surface,
-                  borderRadius: AppRadius.mdRadius,
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    children: List.generate(favTracks.length, (index) {
-                      final track = favTracks[index];
-                      return TrackTile(
-                        title: track.title,
-                        artist: track.artist,
-                        duration: track.duration,
-                        contentUri: track.contentUri,
-                        artworkLoader: libraryRepository.loadArtwork,
-                        isPlaying: track.id == currentTrackId,
-                        isFavorite: true,
-                        showDivider: index < favTracks.length - 1,
-                        onTap: () => context.read<PlayerBloc>().add(
-                          PlayerPlayTrackRequested(track, queue: favTracks),
-                        ),
-                        onFavoritePressed: () => context
-                            .read<FavoritesCubit>()
-                            .toggleFavorite(track),
-                      );
-                    }),
+                  borderRadius: BorderRadius.vertical(
+                    top: trackIndex == 0
+                        ? const Radius.circular(16)
+                        : Radius.zero,
+                    bottom: trackIndex == favTracks.length - 1
+                        ? const Radius.circular(16)
+                        : Radius.zero,
                   ),
-                ),
-                const SizedBox(height: AppSpacing.s24),
-              ],
+                  clipBehavior: Clip.antiAlias,
+                  child: TrackTile(
+                    title: track.title,
+                    artist: track.artist,
+                    duration: track.duration,
+                    contentUri: track.contentUri,
+                    artworkCacheKey: artworkCacheKey,
+                    artworkLoader: libraryRepository.loadArtwork,
+                    isPlaying: track.id == currentTrackId,
+                    isFavorite: true,
+                    showDivider: trackIndex < favTracks.length - 1,
+                    onTap: () => context.read<PlayerBloc>().add(
+                      PlayerPlayTrackRequested(track, queue: favTracks),
+                    ),
+                    onFavoritePressed: () =>
+                        context.read<FavoritesCubit>().toggleFavorite(track),
+                  ),
+                );
+              },
             ),
     );
   }

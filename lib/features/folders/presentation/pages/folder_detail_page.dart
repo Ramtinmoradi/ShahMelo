@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
 import 'package:melora/core/design_system/spacing/app_spacing.dart';
 import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
 import 'package:melora/core/design_system/typography/app_typography.dart';
@@ -29,14 +28,15 @@ class FolderDetailPage extends StatelessWidget {
     final colors = context.meloraColors;
     final libState = context.watch<LibraryBloc>().state;
     AudioFolder? folder;
-    for (final f in libState.folders) {
-      if (f.relativePath == relativePath) {
-        folder = f;
+    for (final candidate in libState.folders) {
+      if (candidate.relativePath == relativePath) {
+        folder = candidate;
         break;
       }
     }
+    final selectedFolder = folder;
 
-    if (folder == null || folder.tracks.isEmpty) {
+    if (selectedFolder == null || selectedFolder.tracks.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(relativePath)),
         body: EmptyStateWidget(
@@ -50,7 +50,10 @@ class FolderDetailPage extends StatelessWidget {
       );
     }
 
-    final currentTrackId = context.watch<PlayerBloc>().state.currentTrack?.id;
+    final currentTrackId = context.select<PlayerBloc, String?>(
+      (bloc) => bloc.state.currentTrack?.id,
+    );
+    final trackCount = selectedFolder.tracks.length;
 
     return Scaffold(
       appBar: AppBar(
@@ -58,68 +61,89 @@ class FolderDetailPage extends StatelessWidget {
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.pop(),
         ),
-        title: Text(folder.name),
+        title: Text(selectedFolder.name),
       ),
-      body: ListView(
+      body: ListView.builder(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
-        children: [
-          Text(
-            '${folder.relativePath} · ${folder.trackCount} tracks',
-            style: AppTypography.labelMedium.copyWith(
-              color: colors.textSecondary,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.s16),
-          Row(
-            children: [
-              Expanded(
-                child: PrimaryButton(
-                  label: 'Play all',
-                  icon: Icons.play_arrow_rounded,
-                  onPressed: () => context.read<PlayerBloc>().add(
-                    PlayerPlayQueueRequested(folder!.tracks),
+        itemCount: trackCount + 5,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Text(
+              '${selectedFolder.relativePath} · ${selectedFolder.trackCount} tracks',
+              style: AppTypography.labelMedium.copyWith(
+                color: colors.textSecondary,
+              ),
+            );
+          }
+
+          if (index == 1) return const SizedBox(height: AppSpacing.s16);
+
+          if (index == 2) {
+            return Row(
+              children: [
+                Expanded(
+                  child: PrimaryButton(
+                    label: 'Play all',
+                    icon: Icons.play_arrow_rounded,
+                    onPressed: () => context.read<PlayerBloc>().add(
+                      PlayerPlayQueueRequested(selectedFolder.tracks),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: AppSpacing.s12),
-              Expanded(
-                child: SecondaryButton(
-                  label: 'Shuffle',
-                  icon: Icons.shuffle_rounded,
-                  onPressed: () => context.read<PlayerBloc>().add(
-                    PlayerPlayQueueRequested(folder!.tracks, shuffle: true),
+                const SizedBox(width: AppSpacing.s12),
+                Expanded(
+                  child: SecondaryButton(
+                    label: 'Shuffle',
+                    icon: Icons.shuffle_rounded,
+                    onPressed: () => context.read<PlayerBloc>().add(
+                      PlayerPlayQueueRequested(
+                        selectedFolder.tracks,
+                        shuffle: true,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.s16),
-          Material(
+              ],
+            );
+          }
+
+          if (index == 3) return const SizedBox(height: AppSpacing.s16);
+          if (index == trackCount + 4) {
+            return const SizedBox(height: AppSpacing.s24);
+          }
+          final trackIndex = index - 4;
+          final track = selectedFolder.tracks[trackIndex];
+          final artworkCacheKey = track.artworkCacheKey;
+          return Material(
             color: colors.surface,
-            borderRadius: AppRadius.mdRadius,
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: List.generate(folder.tracks.length, (index) {
-                final track = folder!.tracks[index];
-                return TrackTile(
-                  title: track.title,
-                  artist: track.artist,
-                  duration: track.duration,
-                  contentUri: track.contentUri,
-                  artworkLoader: libraryRepository.loadArtwork,
-                  isPlaying: track.id == currentTrackId,
-                  showDivider: index < folder.tracks.length - 1,
-                  onTap: () => context.read<PlayerBloc>().add(
-                    PlayerPlayTrackRequested(track, queue: folder!.tracks),
-                  ),
-                  onMorePressed: () =>
-                      showTrackOptionsSheet(context: context, track: track),
-                );
-              }),
+            borderRadius: BorderRadius.vertical(
+              top: trackIndex == 0
+                  ? const Radius.circular(16)
+                  : Radius.zero,
+              bottom: trackIndex == trackCount - 1
+                  ? const Radius.circular(16)
+                  : Radius.zero,
             ),
-          ),
-          const SizedBox(height: AppSpacing.s24),
-        ],
+            clipBehavior: Clip.antiAlias,
+            child: TrackTile(
+              title: track.title,
+              artist: track.artist,
+              duration: track.duration,
+              contentUri: track.contentUri,
+              artworkCacheKey: artworkCacheKey,
+              artworkLoader: libraryRepository.loadArtwork,
+              isPlaying: track.id == currentTrackId,
+              showDivider: trackIndex < trackCount - 1,
+              onTap: () => context.read<PlayerBloc>().add(
+                PlayerPlayTrackRequested(track, queue: selectedFolder.tracks),
+              ),
+              onMorePressed: () => showTrackOptionsSheet(
+                context: context,
+                track: track,
+              ),
+            ),
+          );
+        },
       ),
     );
   }

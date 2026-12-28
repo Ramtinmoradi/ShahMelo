@@ -32,6 +32,32 @@ void main() {
       expect(track.album, 'Unknown Album');
       expect(track.duration, const Duration(milliseconds: 200000));
       expect(track.relativePath, 'Music/Chill');
+      expect(
+        track.artworkCacheKey,
+        'album:meta:unknown album|unknown artist',
+      );
+    });
+
+    test('shares artwork identity across tracks from the same album', () {
+      final first = TrackModel.fromMediaStoreMap({
+        'id': '201',
+        'contentUri': 'content://media/external/audio/media/201',
+        'title': 'First Track',
+        'artist': 'Artist',
+        'album': 'Shared Album',
+        'albumId': '42',
+      });
+      final second = TrackModel.fromMediaStoreMap({
+        'id': '202',
+        'contentUri': 'content://media/external/audio/media/202',
+        'title': 'Second Track',
+        'artist': 'Artist',
+        'album': 'Shared Album',
+        'albumId': '42',
+      });
+
+      expect(first.artworkCacheKey, 'album:42');
+      expect(second.artworkCacheKey, first.artworkCacheKey);
     });
   });
 
