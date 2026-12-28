@@ -160,7 +160,7 @@ class PlaylistDetailPage extends StatelessWidget {
                       child: ReorderableListView.builder(
                         buildDefaultDragHandles: false,
                         itemCount: resolvedTracks.length,
-                        onReorder: (oldIndex, newIndex) {
+                        onReorderItem: (oldIndex, newIndex) {
                           context.read<PlaylistBloc>().add(
                                 PlaylistTracksReordered(
                                   playlistId: playlist.id,
