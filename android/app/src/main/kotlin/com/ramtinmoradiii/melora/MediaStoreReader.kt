@@ -242,27 +242,31 @@ class MediaStoreReader(private val context: Context) {
     private fun ByteArray.toCompressedJpeg(): ByteArray? {
         if (isEmpty()) return null
 
-        val bounds = BitmapFactory.Options().apply {
-            inJustDecodeBounds = true
+        return try {
+            val bounds = BitmapFactory.Options().apply {
+                inJustDecodeBounds = true
+            }
+            BitmapFactory.decodeByteArray(this, 0, size, bounds)
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+            var sampleSize = 1
+            while (maxOf(bounds.outWidth, bounds.outHeight) / sampleSize > MAX_ARTWORK_SIZE_PX) {
+                sampleSize *= 2
+            }
+
+            val bitmap = BitmapFactory.decodeByteArray(
+                this,
+                0,
+                size,
+                BitmapFactory.Options().apply {
+                    inSampleSize = sampleSize
+                },
+            ) ?: return null
+
+            bitmap.toCompressedBytes()
+        } catch (_: Exception) {
+            null
         }
-        BitmapFactory.decodeByteArray(this, 0, size, bounds)
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
-
-        var sampleSize = 1
-        while (maxOf(bounds.outWidth, bounds.outHeight) / sampleSize > MAX_ARTWORK_SIZE_PX) {
-            sampleSize *= 2
-        }
-
-        val bitmap = BitmapFactory.decodeByteArray(
-            this,
-            0,
-            size,
-            BitmapFactory.Options().apply {
-                inSampleSize = sampleSize
-            },
-        ) ?: return null
-
-        return bitmap.toCompressedBytes()
     }
 
     private fun Bitmap.toCompressedBytes(): ByteArray? {
