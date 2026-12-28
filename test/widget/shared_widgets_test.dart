@@ -29,6 +29,26 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('ArtworkWidget falls back when its loader fails', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: ArtworkWidget(
+            contentUri: 'content://media/external/audio/media/loader-error',
+            size: 64,
+            loader: (_) => Future<Uint8List?>.error(StateError('Artwork unavailable')),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.music_note_rounded), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('TrackTile renders title, artist, and tabular duration in light theme',
       (tester) async {
     var tapped = false;
