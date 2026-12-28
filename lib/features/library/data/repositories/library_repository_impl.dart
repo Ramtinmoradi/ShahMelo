@@ -4,6 +4,7 @@ import 'package:melora/core/platform/media_store_channel_contract.dart';
 import 'package:melora/core/platform/media_store_platform_adapter.dart';
 import 'package:melora/features/library/data/datasources/media_store_datasource.dart';
 import 'package:melora/features/library/data/models/track_model.dart';
+import 'package:melora/features/library/domain/entities/scan_progress.dart';
 import 'package:melora/features/library/domain/repositories/library_repository.dart';
 import 'package:melora/shared/domain/entities/library_collections.dart';
 import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
@@ -45,7 +46,14 @@ class LibraryRepositoryImpl implements LibraryRepository {
   }
 
   @override
-  Stream<ScanProgressEvent> watchScanProgress() => _dataSource.watchScanProgress();
+  Stream<ScanProgress> watchScanProgress() {
+    return _dataSource.watchScanProgress().map(
+          (event) => ScanProgress(
+            scannedCount: event.scannedCount,
+            isScanning: event.isScanning,
+          ),
+        );
+  }
 
   @override
   Future<Uint8List?> loadArtwork(String contentUri) =>
