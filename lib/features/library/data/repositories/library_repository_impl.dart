@@ -143,27 +143,27 @@ List<Album> _groupAlbums(List<Track> tracks) {
     byAlbum.putIfAbsent(key, () => <Track>[]).add(track);
   }
 
-  final albums =
-      byAlbum.entries.map((entry) {
-        final keyedTracks = entry.value
+  final albums = byAlbum.entries.map((entry) {
+    final keyedTracks =
+        entry.value
             .map((track) => (track: track, title: track.title.toLowerCase()))
             .toList()
           ..sort((a, b) {
             final numCmp = a.track.trackNumber.compareTo(b.track.trackNumber);
             return numCmp != 0 ? numCmp : a.title.compareTo(b.title);
           });
-        final albumTracks = keyedTracks
-            .map((entry) => entry.track)
-            .toList(growable: false);
-        final first = albumTracks.first;
-        return Album(
-          id: first.albumId != '0' ? first.albumId : entry.key,
-          title: first.album,
-          artist: first.artist,
-          tracks: albumTracks,
-          artworkContentUri: first.contentUri,
-        );
-      }).toList();
+    final albumTracks = keyedTracks
+        .map((entry) => entry.track)
+        .toList(growable: false);
+    final first = albumTracks.first;
+    return Album(
+      id: first.albumId != '0' ? first.albumId : entry.key,
+      title: first.album,
+      artist: first.artist,
+      tracks: albumTracks,
+      artworkContentUri: first.contentUri,
+    );
+  }).toList();
 
   return _sortByText(albums, (album) => album.title);
 }
@@ -175,21 +175,17 @@ List<Artist> _groupArtists(List<Track> tracks) {
     byArtist.putIfAbsent(key, () => <Track>[]).add(track);
   }
 
-  final artists =
-      byArtist.entries.map((entry) {
-          final artistTracks = _sortByText(
-            entry.value,
-            (track) => track.title,
-          );
-          final first = artistTracks.first;
-          return Artist(
-            id: first.artistId != '0' ? first.artistId : entry.key,
-            name: first.artist,
-            albums: _groupAlbums(artistTracks),
-            tracks: artistTracks,
-            artworkContentUri: first.contentUri,
-          );
-        }).toList();
+  final artists = byArtist.entries.map((entry) {
+    final artistTracks = _sortByText(entry.value, (track) => track.title);
+    final first = artistTracks.first;
+    return Artist(
+      id: first.artistId != '0' ? first.artistId : entry.key,
+      name: first.artist,
+      albums: _groupAlbums(artistTracks),
+      tracks: artistTracks,
+      artworkContentUri: first.contentUri,
+    );
+  }).toList();
 
   return _sortByText(artists, (artist) => artist.name);
 }
@@ -201,23 +197,19 @@ List<AudioFolder> _groupFolders(List<Track> tracks) {
     byFolder.putIfAbsent(path, () => <Track>[]).add(track);
   }
 
-  final folders =
-      byFolder.entries.map((entry) {
-          final segments = entry.key
-              .split('/')
-              .where((segment) => segment.isNotEmpty)
-              .toList();
-          final name = segments.isNotEmpty ? segments.last : entry.key;
-          final folderTracks = _sortByText(
-            entry.value,
-            (track) => track.title,
-          );
-          return AudioFolder(
-            relativePath: entry.key,
-            name: name,
-            tracks: folderTracks,
-          );
-        }).toList();
+  final folders = byFolder.entries.map((entry) {
+    final segments = entry.key
+        .split('/')
+        .where((segment) => segment.isNotEmpty)
+        .toList();
+    final name = segments.isNotEmpty ? segments.last : entry.key;
+    final folderTracks = _sortByText(entry.value, (track) => track.title);
+    return AudioFolder(
+      relativePath: entry.key,
+      name: name,
+      tracks: folderTracks,
+    );
+  }).toList();
 
   return _sortByText(folders, (folder) => folder.name);
 }
@@ -240,9 +232,10 @@ List<Track> _sortTracks(List<Track> tracks, LibrarySortOption sort) {
 }
 
 List<T> _sortByText<T>(List<T> values, String Function(T) keyOf) {
-  final keyedValues = values
-      .map((value) => (value: value, key: keyOf(value).toLowerCase()))
-      .toList()
-    ..sort((a, b) => a.key.compareTo(b.key));
+  final keyedValues =
+      values
+          .map((value) => (value: value, key: keyOf(value).toLowerCase()))
+          .toList()
+        ..sort((a, b) => a.key.compareTo(b.key));
   return keyedValues.map((entry) => entry.value).toList(growable: false);
 }

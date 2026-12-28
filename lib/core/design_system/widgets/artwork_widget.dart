@@ -102,9 +102,7 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
     if (result != null && result.isNotEmpty) {
       _cacheArtwork(key, result);
     }
-    if (mounted &&
-        widget.contentUri == uri &&
-        _effectiveCacheKey(uri) == key) {
+    if (mounted && widget.contentUri == uri && _effectiveCacheKey(uri) == key) {
       setState(() => _bytes = result);
     }
   }

@@ -47,9 +47,7 @@ class FavoritesPage extends StatelessWidget {
               onPrimaryAction: () => context.pop(),
             )
           : ListView.builder(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.s20,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
               itemCount: favTracks.length + 5,
               itemBuilder: (context, index) {
                 if (index == 0) {

@@ -150,9 +150,7 @@ class ArtistDetailPage extends StatelessWidget {
           return Material(
             color: colors.surface,
             borderRadius: BorderRadius.vertical(
-              top: trackIndex == 0
-                  ? const Radius.circular(16)
-                  : Radius.zero,
+              top: trackIndex == 0 ? const Radius.circular(16) : Radius.zero,
               bottom: trackIndex == trackCount - 1
                   ? const Radius.circular(16)
                   : Radius.zero,
@@ -170,10 +168,8 @@ class ArtistDetailPage extends StatelessWidget {
               onTap: () => context.read<PlayerBloc>().add(
                 PlayerPlayTrackRequested(track, queue: selectedArtist.tracks),
               ),
-              onMorePressed: () => showTrackOptionsSheet(
-                context: context,
-                track: track,
-              ),
+              onMorePressed: () =>
+                  showTrackOptionsSheet(context: context, track: track),
             ),
           );
         },

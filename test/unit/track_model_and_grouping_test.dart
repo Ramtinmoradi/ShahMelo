@@ -32,10 +32,7 @@ void main() {
       expect(track.album, 'Unknown Album');
       expect(track.duration, const Duration(milliseconds: 200000));
       expect(track.relativePath, 'Music/Chill');
-      expect(
-        track.artworkCacheKey,
-        'album:meta:unknown album|unknown artist',
-      );
+      expect(track.artworkCacheKey, 'album:meta:unknown album|unknown artist');
     });
 
     test('shares artwork identity across tracks from the same album', () {

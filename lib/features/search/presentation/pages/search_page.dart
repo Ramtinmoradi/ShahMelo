@@ -78,8 +78,7 @@ class _SearchPageState extends State<SearchPage> {
             return const EmptyStateWidget(
               icon: Icons.search_rounded,
               title: 'Search local music',
-              message:
-                  'Find songs, albums, and artists stored on your device.',
+              message: 'Find songs, albums, and artists stored on your device.',
             );
           }
 
@@ -145,9 +144,8 @@ class _SearchPageState extends State<SearchPage> {
                       ),
                       title: Text(album.title),
                       subtitle: Text(album.artist),
-                      onTap: () => context.push(
-                        AppRoutes.albumDetailPath(album.id),
-                      ),
+                      onTap: () =>
+                          context.push(AppRoutes.albumDetailPath(album.id)),
                     ),
                   );
                 },
@@ -166,10 +164,7 @@ class _SearchPageState extends State<SearchPage> {
                       : firstTrack.artworkCacheKey;
                   return Material(
                     color: colors.surface,
-                    borderRadius: _rowBorderRadius(
-                      index,
-                      state.artists.length,
-                    ),
+                    borderRadius: _rowBorderRadius(index, state.artists.length),
                     clipBehavior: Clip.antiAlias,
                     child: ListTile(
                       leading: ArtworkWidget(
@@ -182,15 +177,15 @@ class _SearchPageState extends State<SearchPage> {
                       ),
                       title: Text(artist.name),
                       subtitle: Text('${artist.trackCount} tracks'),
-                      onTap: () => context.push(
-                        AppRoutes.artistDetailPath(artist.id),
-                      ),
+                      onTap: () =>
+                          context.push(AppRoutes.artistDetailPath(artist.id)),
                     ),
                   );
                 },
               ),
           ];
-          final itemCount = sections.fold<int>(
+          final itemCount =
+              sections.fold<int>(
                 0,
                 (total, section) => total + section.itemCount + 2,
               ) +
@@ -202,9 +197,11 @@ class _SearchPageState extends State<SearchPage> {
             itemCount: itemCount,
             itemBuilder: (context, index) {
               var cursor = 0;
-              for (var sectionIndex = 0;
-                  sectionIndex < sections.length;
-                  sectionIndex++) {
+              for (
+                var sectionIndex = 0;
+                sectionIndex < sections.length;
+                sectionIndex++
+              ) {
                 final section = sections[sectionIndex];
                 if (index == cursor) {
                   return Text(
