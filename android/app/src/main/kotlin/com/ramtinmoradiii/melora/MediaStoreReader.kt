@@ -4,6 +4,7 @@ import android.content.ContentUris
 import android.content.Context
 import android.database.Cursor
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
@@ -166,7 +167,7 @@ class MediaStoreReader(private val context: Context) {
         val retriever = MediaMetadataRetriever()
         return try {
             retriever.setDataSource(context, uri)
-            retriever.embeddedPicture
+            retriever.embeddedPicture?.toCompressedJpeg()
         } catch (_: Exception) {
             null
         } finally {
@@ -238,10 +239,44 @@ class MediaStoreReader(private val context: Context) {
         return getInt(columnIndex)
     }
 
-    private fun Bitmap.toCompressedBytes(): ByteArray {
-        val out = ByteArrayOutputStream()
-        compress(Bitmap.CompressFormat.JPEG, 85, out)
-        recycle()
-        return out.toByteArray()
+    private fun ByteArray.toCompressedJpeg(): ByteArray? {
+        if (isEmpty()) return null
+
+        val bounds = BitmapFactory.Options().apply {
+            inJustDecodeBounds = true
+        }
+        BitmapFactory.decodeByteArray(this, 0, size, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+        var sampleSize = 1
+        while (maxOf(bounds.outWidth, bounds.outHeight) / sampleSize > MAX_ARTWORK_SIZE_PX) {
+            sampleSize *= 2
+        }
+
+        val bitmap = BitmapFactory.decodeByteArray(
+            this,
+            0,
+            size,
+            BitmapFactory.Options().apply {
+                inSampleSize = sampleSize
+            },
+        ) ?: return null
+
+        return bitmap.toCompressedBytes()
+    }
+
+    private fun Bitmap.toCompressedBytes(): ByteArray? {
+        return try {
+            val out = ByteArrayOutputStream()
+            if (compress(Bitmap.CompressFormat.JPEG, 85, out) && out.size() > 0) {
+                out.toByteArray()
+            } else {
+                null
+            }
+        } catch (_: Exception) {
+            null
+        } finally {
+            if (!isRecycled) recycle()
+        }
     }
 }
