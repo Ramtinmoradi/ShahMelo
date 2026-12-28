@@ -71,19 +71,9 @@ class AudioPermissionManager(private val activity: Activity) {
         prefs.edit().putBoolean(KEY_AUDIO_PERMISSION_REQUESTED, true).apply()
         pendingCallback = callback
 
-        val permissionsToRequest = mutableListOf(permission)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(
-                activity,
-                Manifest.permission.POST_NOTIFICATIONS,
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
-            permissionsToRequest.add(Manifest.permission.POST_NOTIFICATIONS)
-        }
-
         ActivityCompat.requestPermissions(
             activity,
-            permissionsToRequest.toTypedArray(),
+            arrayOf(permission),
             REQUEST_CODE_AUDIO_PERMISSION,
         )
     }
