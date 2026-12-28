@@ -10,10 +10,7 @@ import 'package:melora/core/design_system/widgets/state_widgets.dart';
 import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
 
 class LibraryStateView extends StatelessWidget {
-  const LibraryStateView({
-    super.key,
-    required this.state,
-  });
+  const LibraryStateView({super.key, required this.state});
 
   final LibraryState state;
 
@@ -22,48 +19,44 @@ class LibraryStateView extends StatelessWidget {
     final bloc = context.read<LibraryBloc>();
     return switch (state.status) {
       LibraryStatus.permissionRequired => _PermissionRationaleView(
-          onAllow: () => bloc.add(const LibraryPermissionRequested()),
-        ),
+        onAllow: () => bloc.add(const LibraryPermissionRequested()),
+      ),
       LibraryStatus.permissionDenied => EmptyStateWidget(
-          icon: Icons.folder_off_outlined,
-          title: 'Permission denied',
-          message:
-              'Melora needs local audio permission to find and play music stored on your device.',
-          primaryActionLabel: 'Allow Audio Access',
-          onPrimaryAction: () => bloc.add(const LibraryPermissionRequested()),
-          secondaryActionLabel: 'Retry check',
-          onSecondaryAction: () => bloc.add(const LibraryInitialized()),
-        ),
+        icon: Icons.folder_off_outlined,
+        title: 'Permission denied',
+        message: 'Melora needs local audio permission to find and play music stored on your device.',
+        primaryActionLabel: 'Allow Audio Access',
+        onPrimaryAction: () => bloc.add(const LibraryPermissionRequested()),
+        secondaryActionLabel: 'Retry check',
+        onSecondaryAction: () => bloc.add(const LibraryInitialized()),
+      ),
       LibraryStatus.permissionPermanentlyDenied => EmptyStateWidget(
-          icon: Icons.settings_outlined,
-          title: 'Permission required',
-          message:
-              'Audio access is turned off in Android settings. Open App Settings > Permissions > Music and audio to enable it.',
-          primaryActionLabel: 'Open App Settings',
-          onPrimaryAction: () => bloc.add(const LibraryAppSettingsOpened()),
-          secondaryActionLabel: 'Check again',
-          onSecondaryAction: () => bloc.add(const LibraryInitialized()),
-        ),
+        icon: Icons.settings_outlined,
+        title: 'Permission required',
+        message: 'Audio access is turned off in Android settings. Open App Settings > Permissions > Music and audio to enable it.',
+        primaryActionLabel: 'Open App Settings',
+        onPrimaryAction: () => bloc.add(const LibraryAppSettingsOpened()),
+        secondaryActionLabel: 'Check again',
+        onSecondaryAction: () => bloc.add(const LibraryInitialized()),
+      ),
       LibraryStatus.scanning => _ScanningMusicView(
-          scannedCount: state.scannedCount,
-        ),
+        scannedCount: state.scannedCount,
+      ),
       LibraryStatus.empty => EmptyStateWidget(
-          icon: Icons.library_music_outlined,
-          title: 'No local music found',
-          message:
-              'Add MP3, FLAC, WAV, or M4A audio files to your Android device and scan again.',
-          primaryActionLabel: 'Scan music',
-          onPrimaryAction: () => bloc.add(const LibraryScanRequested()),
-        ),
+        icon: Icons.library_music_outlined,
+        title: 'No local music found',
+        message: 'Add MP3, FLAC, WAV, or M4A audio files to your Android device and scan again.',
+        primaryActionLabel: 'Scan music',
+        onPrimaryAction: () => bloc.add(const LibraryScanRequested()),
+      ),
       LibraryStatus.scanFailed => ErrorStateWidget(
-          title: 'Music scan failed',
-          message: state.errorMessage ??
-              'Melora could not read your local MediaStore library. Check permissions and try again.',
-          primaryActionLabel: 'Retry scan',
-          onPrimaryAction: () => bloc.add(const LibraryScanRequested()),
-          secondaryActionLabel: 'Check permissions',
-          onSecondaryAction: () => bloc.add(const LibraryInitialized()),
-        ),
+        title: 'Music scan failed',
+        message: state.errorMessage ?? 'Melora could not read your local MediaStore library. Check permissions and try again.',
+        primaryActionLabel: 'Retry scan',
+        onPrimaryAction: () => bloc.add(const LibraryScanRequested()),
+        secondaryActionLabel: 'Check permissions',
+        onSecondaryAction: () => bloc.add(const LibraryInitialized()),
+      ),
       _ => const LoadingStateWidget(message: 'Checking local library...'),
     };
   }
@@ -135,15 +128,13 @@ class _PermissionRationaleView extends StatelessWidget {
                   _RationaleRow(
                     icon: Icons.offline_pin_outlined,
                     title: '100% offline playback',
-                    subtitle:
-                        'No internet connection, account, or cloud sync required.',
+                    subtitle: 'No internet connection, account, or cloud sync required.',
                   ),
                   SizedBox(height: AppSpacing.s16),
                   _RationaleRow(
                     icon: Icons.folder_outlined,
                     title: 'Audio folders only',
-                    subtitle:
-                        'Melora only scans audio formats like MP3, FLAC, WAV, and M4A.',
+                    subtitle: 'Melora only scans audio formats like MP3, FLAC, WAV, and M4A.',
                   ),
                 ],
               ),

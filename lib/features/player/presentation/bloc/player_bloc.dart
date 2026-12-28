@@ -212,7 +212,9 @@ class PlayerState extends Equatable {
   }) {
     return PlayerState(
       queue: queue ?? this.queue,
-      currentTrack: clearCurrentTrack ? null : (currentTrack ?? this.currentTrack),
+      currentTrack: clearCurrentTrack
+          ? null
+          : (currentTrack ?? this.currentTrack),
       isPlaying: isPlaying ?? this.isPlaying,
       position: position ?? this.position,
       duration: duration ?? this.duration,
@@ -224,15 +226,15 @@ class PlayerState extends Equatable {
 
   @override
   List<Object?> get props => [
-        queue,
-        currentTrack,
-        isPlaying,
-        position,
-        duration,
-        shuffleEnabled,
-        repeatMode,
-        errorMessage,
-      ];
+    queue,
+    currentTrack,
+    isPlaying,
+    position,
+    duration,
+    shuffleEnabled,
+    repeatMode,
+    errorMessage,
+  ];
 }
 
 class PlayerBloc extends Bloc<PlayerEvent, PlayerState> {
@@ -241,18 +243,18 @@ class PlayerBloc extends Bloc<PlayerEvent, PlayerState> {
     required PlayTrackUseCase playTrack,
     required PlayQueueUseCase playQueue,
     void Function(String trackId)? onTrackStarted,
-  })  : _repository = repository,
-        _playTrack = playTrack,
-        _playQueue = playQueue,
-        _onTrackStarted = onTrackStarted,
-        super(
-          PlayerState(
-            queue: repository.currentQueue,
-            currentTrack: repository.currentTrack,
-            shuffleEnabled: repository.shuffleEnabled,
-            repeatMode: repository.repeatMode,
-          ),
-        ) {
+  }) : _repository = repository,
+       _playTrack = playTrack,
+       _playQueue = playQueue,
+       _onTrackStarted = onTrackStarted,
+       super(
+         PlayerState(
+           queue: repository.currentQueue,
+           currentTrack: repository.currentTrack,
+           shuffleEnabled: repository.shuffleEnabled,
+           repeatMode: repository.repeatMode,
+         ),
+       ) {
     on<PlayerPlayTrackRequested>(_onPlayTrack);
     on<PlayerPlayQueueRequested>(_onPlayQueue);
     on<PlayerTogglePlayPauseRequested>(_onTogglePlayPause);
@@ -261,14 +263,18 @@ class PlayerBloc extends Bloc<PlayerEvent, PlayerState> {
     on<PlayerSkipPreviousRequested>((_, __) => _repository.skipToPrevious());
     on<PlayerSkipToIndexRequested>((e, _) => _repository.skipToIndex(e.index));
     on<PlayerAddToQueueRequested>((e, _) => _repository.addToQueue(e.track));
-    on<PlayerRemoveFromQueueRequested>((e, _) => _repository.removeFromQueue(e.index));
+    on<PlayerRemoveFromQueueRequested>(
+      (e, _) => _repository.removeFromQueue(e.index),
+    );
     on<PlayerReorderQueueRequested>(
       (e, _) => _repository.reorderQueue(e.oldIndex, e.newIndex),
     );
     on<PlayerClearQueueRequested>((_, __) => _repository.clearQueue());
     on<PlayerToggleShuffleRequested>((_, __) => _repository.toggleShuffle());
     on<PlayerCycleRepeatRequested>((_, __) => _repository.cycleRepeatMode());
-    on<PlayerClearErrorRequested>((_, emit) => emit(state.copyWith(clearError: true)));
+    on<PlayerClearErrorRequested>(
+      (_, emit) => emit(state.copyWith(clearError: true)),
+    );
 
     on<_PlayerQueueUpdated>((e, emit) => emit(state.copyWith(queue: e.queue)));
     on<_PlayerTrackUpdated>((e, emit) {
@@ -321,8 +327,12 @@ class PlayerBloc extends Bloc<PlayerEvent, PlayerState> {
       _repository.queueStream.listen((q) => add(_PlayerQueueUpdated(q))),
       _repository.currentTrackStream.listen((t) => add(_PlayerTrackUpdated(t))),
       _repository.playingStream.listen((p) => add(_PlayerPlayingUpdated(p))),
-      _repository.positionStream.listen((pos) => add(_PlayerPositionUpdated(pos))),
-      _repository.durationStream.listen((dur) => add(_PlayerDurationUpdated(dur))),
+      _repository.positionStream.listen(
+        (pos) => add(_PlayerPositionUpdated(pos)),
+      ),
+      _repository.durationStream.listen(
+        (dur) => add(_PlayerDurationUpdated(dur)),
+      ),
       _repository.shuffleStream.listen((s) => add(_PlayerShuffleUpdated(s))),
       _repository.repeatStream.listen((r) => add(_PlayerRepeatUpdated(r))),
       _repository.errorStream.listen((err) => add(_PlayerErrorUpdated(err))),

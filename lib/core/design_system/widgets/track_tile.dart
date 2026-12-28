@@ -91,7 +91,9 @@ class TrackTile extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.bodyMedium.copyWith(
-                              fontWeight: isPlaying ? FontWeight.w600 : FontWeight.w500,
+                              fontWeight: isPlaying
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
                               color: isUnavailable
                                   ? colors.textTertiary
                                   : colors.textPrimary,
@@ -167,11 +169,7 @@ class TrackTile extends StatelessWidget {
           ),
         ),
         if (showDivider)
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: colors.divider,
-          ),
+          Divider(height: 1, thickness: 1, color: colors.divider),
       ],
     );
   }
@@ -183,11 +181,7 @@ class TrackTile extends StatelessWidget {
         height: AppSpacing.trackArtworkSize,
         child: Center(
           child: isPlaying
-              ? Icon(
-                  Icons.equalizer_rounded,
-                  size: 20,
-                  color: colors.primary,
-                )
+              ? Icon(Icons.equalizer_rounded, size: 20, color: colors.primary)
               : Text(
                   '$trackIndex',
                   style: AppTypography.duration.copyWith(
@@ -205,8 +199,9 @@ class TrackTile extends StatelessWidget {
       borderRadius: AppRadius.smRadius,
       loader: artworkLoader,
       showPlayingOverlay: isPlaying,
-      placeholderIcon:
-          isUnavailable ? Icons.music_off_rounded : Icons.music_note_rounded,
+      placeholderIcon: isUnavailable
+          ? Icons.music_off_rounded
+          : Icons.music_note_rounded,
     );
   }
 

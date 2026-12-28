@@ -25,7 +25,8 @@ class SleepTimerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.meloraColors;
     final currentTrackTitle =
-        context.watch<PlayerBloc>().state.currentTrack?.title ?? 'current track';
+        context.watch<PlayerBloc>().state.currentTrack?.title ??
+        'current track';
 
     return Scaffold(
       appBar: AppBar(
@@ -37,8 +38,9 @@ class SleepTimerPage extends StatelessWidget {
       ),
       body: BlocBuilder<SleepTimerCubit, SleepTimerState>(
         builder: (context, state) {
-          final displayedDuration =
-              state.isActive ? state.remaining : state.selectedDuration;
+          final displayedDuration = state.isActive
+              ? state.remaining
+              : state.selectedDuration;
 
           return ListView(
             padding: const EdgeInsets.all(AppSpacing.s20),
@@ -223,9 +225,9 @@ class SleepTimerPage extends StatelessWidget {
             onPressed: () {
               final minutes = int.tryParse(controller.text.trim());
               if (minutes != null && minutes > 0) {
-                context
-                    .read<SleepTimerCubit>()
-                    .selectPreset(Duration(minutes: minutes));
+                context.read<SleepTimerCubit>().selectPreset(
+                  Duration(minutes: minutes),
+                );
               }
               Navigator.of(dialogContext).pop();
             },

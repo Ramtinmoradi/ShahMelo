@@ -35,11 +35,11 @@ class _SearchPageState extends State<SearchPage> {
   void _runSearch(BuildContext context, String query) {
     final lib = context.read<LibraryBloc>().state;
     context.read<SearchCubit>().search(
-          query: query,
-          allTracks: lib.tracks,
-          allAlbums: lib.albums,
-          allArtists: lib.artists,
-        );
+      query: query,
+      allTracks: lib.tracks,
+      allAlbums: lib.albums,
+      allArtists: lib.artists,
+    );
   }
 
   @override
@@ -86,7 +86,8 @@ class _SearchPageState extends State<SearchPage> {
             return EmptyStateWidget(
               icon: Icons.search_off_rounded,
               title: 'No matching results',
-              message: 'Nothing in your local library matched "${state.query}".',
+              message:
+                  'Nothing in your local library matched "${state.query}".',
               primaryActionLabel: 'Clear search',
               onPrimaryAction: () {
                 _controller.clear();
@@ -122,11 +123,8 @@ class _SearchPageState extends State<SearchPage> {
                         artworkLoader: widget.libraryRepository.loadArtwork,
                         showDivider: i < state.tracks.length - 1,
                         onTap: () => context.read<PlayerBloc>().add(
-                              PlayerPlayTrackRequested(
-                                track,
-                                queue: state.tracks,
-                              ),
-                            ),
+                          PlayerPlayTrackRequested(track, queue: state.tracks),
+                        ),
                       );
                     }),
                   ),
@@ -157,8 +155,9 @@ class _SearchPageState extends State<SearchPage> {
                             ),
                             title: Text(album.title),
                             subtitle: Text(album.artist),
-                            onTap: () =>
-                                context.push(AppRoutes.albumDetailPath(album.id)),
+                            onTap: () => context.push(
+                              AppRoutes.albumDetailPath(album.id),
+                            ),
                           ),
                         )
                         .toList(),
@@ -191,8 +190,9 @@ class _SearchPageState extends State<SearchPage> {
                             ),
                             title: Text(artist.name),
                             subtitle: Text('${artist.trackCount} tracks'),
-                            onTap: () => context
-                                .push(AppRoutes.artistDetailPath(artist.id)),
+                            onTap: () => context.push(
+                              AppRoutes.artistDetailPath(artist.id),
+                            ),
                           ),
                         )
                         .toList(),

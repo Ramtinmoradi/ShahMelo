@@ -32,8 +32,12 @@ class PrimaryButton extends StatelessWidget {
           disabledForegroundColor: colors.textTertiary,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
-          shape: const RoundedRectangleBorder(borderRadius: AppRadius.pillRadius),
-          textStyle: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600),
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppRadius.pillRadius,
+          ),
+          textStyle: AppTypography.bodyMedium.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -79,8 +83,12 @@ class SecondaryButton extends StatelessWidget {
           foregroundColor: colors.textPrimary,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
-          shape: const RoundedRectangleBorder(borderRadius: AppRadius.pillRadius),
-          textStyle: AppTypography.bodyMedium.copyWith(fontWeight: FontWeight.w600),
+          shape: const RoundedRectangleBorder(
+            borderRadius: AppRadius.pillRadius,
+          ),
+          textStyle: AppTypography.bodyMedium.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

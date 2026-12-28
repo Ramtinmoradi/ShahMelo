@@ -14,20 +14,20 @@ import 'package:mocktail/mocktail.dart';
 class _MockLibraryRepository extends Mock implements LibraryRepository {}
 
 Track _sampleTrack(String id, String title, String artist) => Track(
-      id: id,
-      contentUri: 'content://media/external/audio/media/$id',
-      title: title,
-      artist: artist,
-      album: 'Sample Album',
-      albumId: '1',
-      artistId: '1',
-      duration: const Duration(minutes: 3, seconds: 20),
-      fileSize: 1024,
-      mimeType: 'audio/mpeg',
-      displayName: '$title.mp3',
-      relativePath: 'Music',
-      dateModifiedMs: 1700000000000,
-    );
+  id: id,
+  contentUri: 'content://media/external/audio/media/$id',
+  title: title,
+  artist: artist,
+  album: 'Sample Album',
+  albumId: '1',
+  artistId: '1',
+  duration: const Duration(minutes: 3, seconds: 20),
+  fileSize: 1024,
+  mimeType: 'audio/mpeg',
+  displayName: '$title.mp3',
+  relativePath: 'Music',
+  dateModifiedMs: 1700000000000,
+);
 
 void main() {
   late _MockLibraryRepository repo;
@@ -37,9 +37,8 @@ void main() {
     when(() => repo.watchScanProgress())
         .thenAnswer((_) => const Stream<ScanProgress>.empty());
     when(() => repo.getRecentlyPlayedIds()).thenAnswer((_) async => const []);
-    when(() => repo.sortTracks(any(), any())).thenAnswer(
-      (inv) async => inv.positionalArguments[0] as List<Track>,
-    );
+    when(() => repo.sortTracks(any(), any()))
+        .thenAnswer((inv) async => inv.positionalArguments[0] as List<Track>);
     when(() => repo.buildSnapshot(any(), any())).thenAnswer((inv) async {
       final tracks = inv.positionalArguments[0] as List<Track>;
       return LibrarySnapshot(
@@ -52,13 +51,13 @@ void main() {
   });
 
   LibraryBloc buildBloc() => LibraryBloc(
-        checkPermission: CheckAudioPermissionUseCase(repo),
-        requestPermission: RequestAudioPermissionUseCase(repo),
-        openAppSettings: OpenAppSettingsUseCase(repo),
-        scanLocalAudio: ScanLocalAudioUseCase(repo),
-        groupCollections: GroupLibraryCollectionsUseCase(repo),
-        libraryRepository: repo,
-      );
+    checkPermission: CheckAudioPermissionUseCase(repo),
+    requestPermission: RequestAudioPermissionUseCase(repo),
+    openAppSettings: OpenAppSettingsUseCase(repo),
+    scanLocalAudio: ScanLocalAudioUseCase(repo),
+    groupCollections: GroupLibraryCollectionsUseCase(repo),
+    libraryRepository: repo,
+  );
 
   blocTest<LibraryBloc, LibraryState>(
     'emits permissionRequired when audio permission is not determined',
@@ -80,13 +79,18 @@ void main() {
   blocTest<LibraryBloc, LibraryState>(
     'emits empty state when MediaStore returns no audio files',
     build: () {
-      when(() => repo.scanLocalAudio()).thenAnswer((_) async => const <Track>[]);
+      when(() => repo.scanLocalAudio())
+          .thenAnswer((_) async => const <Track>[]);
       return buildBloc();
     },
     act: (bloc) => bloc.add(const LibraryScanRequested()),
     expect: () => [
       const LibraryState(status: LibraryStatus.scanning, scannedCount: 0),
-      isA<LibraryState>().having((s) => s.status, 'status', LibraryStatus.empty),
+      isA<LibraryState>().having(
+        (s) => s.status,
+        'status',
+        LibraryStatus.empty,
+      ),
     ],
   );
 

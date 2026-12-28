@@ -47,13 +47,17 @@ class EmptyStateWidget extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: AppTypography.headlineLarge.copyWith(color: colors.textPrimary),
+              style: AppTypography.headlineLarge.copyWith(
+                color: colors.textPrimary,
+              ),
             ),
             const SizedBox(height: AppSpacing.s8),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: AppTypography.bodyRegular.copyWith(color: colors.textSecondary),
+              style: AppTypography.bodyRegular.copyWith(
+                color: colors.textSecondary,
+              ),
             ),
             if (primaryActionLabel != null && onPrimaryAction != null) ...[
               const SizedBox(height: AppSpacing.s24),
@@ -111,10 +115,7 @@ class ErrorStateWidget extends StatelessWidget {
 }
 
 class LoadingStateWidget extends StatelessWidget {
-  const LoadingStateWidget({
-    super.key,
-    this.message = 'Loading...',
-  });
+  const LoadingStateWidget({super.key, this.message = 'Loading...'});
 
   final String message;
 
@@ -135,7 +136,9 @@ class LoadingStateWidget extends StatelessWidget {
             const SizedBox(height: AppSpacing.s16),
             Text(
               message,
-              style: AppTypography.bodyRegular.copyWith(color: colors.textSecondary),
+              style: AppTypography.bodyRegular.copyWith(
+                color: colors.textSecondary,
+              ),
             ),
           ],
         ),

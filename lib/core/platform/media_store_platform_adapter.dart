@@ -16,10 +16,12 @@ class MediaStorePlatformAdapter {
   MediaStorePlatformAdapter({
     MethodChannel? methodChannel,
     EventChannel? progressChannel,
-  })  : _methodChannel = methodChannel ??
-            const MethodChannel(MediaStoreChannelContract.methodChannelName),
-        _progressChannel = progressChannel ??
-            const EventChannel(MediaStoreChannelContract.progressChannelName);
+  }) : _methodChannel =
+           methodChannel ??
+           const MethodChannel(MediaStoreChannelContract.methodChannelName),
+       _progressChannel =
+           progressChannel ??
+           const EventChannel(MediaStoreChannelContract.progressChannelName);
 
   final MethodChannel _methodChannel;
   final EventChannel _progressChannel;
@@ -75,9 +77,8 @@ class MediaStorePlatformAdapter {
       return rawList
           .whereType<Map<Object?, Object?>>()
           .map(
-            (entry) => entry.map(
-              (key, value) => MapEntry(key.toString(), value),
-            ),
+            (entry) =>
+                entry.map((key, value) => MapEntry(key.toString(), value)),
           )
           .toList(growable: false);
     } on PlatformException catch (ex) {

@@ -115,8 +115,8 @@ class AlbumDetailPage extends StatelessWidget {
                   label: 'Play all',
                   icon: Icons.play_arrow_rounded,
                   onPressed: () => context.read<PlayerBloc>().add(
-                        PlayerPlayQueueRequested(album!.tracks),
-                      ),
+                    PlayerPlayQueueRequested(album!.tracks),
+                  ),
                 ),
               ),
               const SizedBox(width: AppSpacing.s12),
@@ -125,8 +125,8 @@ class AlbumDetailPage extends StatelessWidget {
                   label: 'Shuffle',
                   icon: Icons.shuffle_rounded,
                   onPressed: () => context.read<PlayerBloc>().add(
-                        PlayerPlayQueueRequested(album!.tracks, shuffle: true),
-                      ),
+                    PlayerPlayQueueRequested(album!.tracks, shuffle: true),
+                  ),
                 ),
               ),
             ],
@@ -144,12 +144,14 @@ class AlbumDetailPage extends StatelessWidget {
                   artist: track.artist,
                   duration: track.duration,
                   showArtwork: false,
-                  trackIndex: track.trackNumber > 0 ? track.trackNumber : index + 1,
+                  trackIndex: track.trackNumber > 0
+                      ? track.trackNumber
+                      : index + 1,
                   isPlaying: track.id == currentTrackId,
                   showDivider: index < album.tracks.length - 1,
                   onTap: () => context.read<PlayerBloc>().add(
-                        PlayerPlayTrackRequested(track, queue: album!.tracks),
-                      ),
+                    PlayerPlayTrackRequested(track, queue: album!.tracks),
+                  ),
                   onMorePressed: () =>
                       showTrackOptionsSheet(context: context, track: track),
                 );

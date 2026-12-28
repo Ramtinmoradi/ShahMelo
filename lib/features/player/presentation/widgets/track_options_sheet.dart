@@ -79,7 +79,10 @@ class _TrackOptionsSheetContent extends StatelessWidget {
             },
           ),
           ListTile(
-            leading: Icon(Icons.playlist_add_rounded, color: colors.iconPrimary),
+            leading: Icon(
+              Icons.playlist_add_rounded,
+              color: colors.iconPrimary,
+            ),
             title: const Text('Add to queue'),
             onTap: () {
               context.read<PlayerBloc>().add(PlayerAddToQueueRequested(track));
@@ -103,7 +106,10 @@ class _TrackOptionsSheetContent extends StatelessWidget {
             },
           ),
           ListTile(
-            leading: Icon(Icons.person_outline_rounded, color: colors.iconPrimary),
+            leading: Icon(
+              Icons.person_outline_rounded,
+              color: colors.iconPrimary,
+            ),
             title: const Text('Go to artist'),
             onTap: () {
               Navigator.of(context).pop();
@@ -151,11 +157,8 @@ class _TrackOptionsSheetContent extends StatelessWidget {
                   subtitle: Text('${pl.trackCount} tracks'),
                   onTap: () {
                     context.read<PlaylistBloc>().add(
-                          PlaylistTracksAdded(
-                            playlistId: pl.id,
-                            tracks: [track],
-                          ),
-                        );
+                      PlaylistTracksAdded(playlistId: pl.id, tracks: [track]),
+                    );
                     Navigator.of(context).pop();
                   },
                 ),

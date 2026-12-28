@@ -46,28 +46,31 @@ class PlaylistDetailPage extends StatelessWidget {
     }
 
     final byId = {for (final t in libraryTracks) t.id: t};
-    final resolvedTracks = playlist.trackRefs.map((ref) {
-      return byId[ref.trackId] ??
-          Track(
-            id: ref.trackId,
-            contentUri: ref.contentUriSnapshot,
-            title: ref.titleSnapshot,
-            artist: ref.artistSnapshot,
-            album: 'Unavailable',
-            albumId: '0',
-            artistId: '0',
-            duration: Duration(milliseconds: ref.durationMsSnapshot),
-            fileSize: 0,
-            mimeType: '',
-            displayName: '',
-            relativePath: '',
-            dateModifiedMs: 0,
-            isAvailable: false,
-          );
-    }).toList(growable: false);
+    final resolvedTracks = playlist.trackRefs
+        .map((ref) {
+          return byId[ref.trackId] ??
+              Track(
+                id: ref.trackId,
+                contentUri: ref.contentUriSnapshot,
+                title: ref.titleSnapshot,
+                artist: ref.artistSnapshot,
+                album: 'Unavailable',
+                albumId: '0',
+                artistId: '0',
+                duration: Duration(milliseconds: ref.durationMsSnapshot),
+                fileSize: 0,
+                mimeType: '',
+                displayName: '',
+                relativePath: '',
+                dateModifiedMs: 0,
+                isAvailable: false,
+              );
+        })
+        .toList(growable: false);
 
-    final playableTracks =
-        resolvedTracks.where((t) => t.isAvailable).toList(growable: false);
+    final playableTracks = resolvedTracks
+        .where((t) => t.isAvailable)
+        .toList(growable: false);
 
     return Scaffold(
       appBar: AppBar(
@@ -105,7 +108,9 @@ class PlaylistDetailPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s20,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -125,8 +130,8 @@ class PlaylistDetailPage extends StatelessWidget {
                               onPressed: playableTracks.isEmpty
                                   ? null
                                   : () => context.read<PlayerBloc>().add(
-                                        PlayerPlayQueueRequested(playableTracks),
-                                      ),
+                                      PlayerPlayQueueRequested(playableTracks),
+                                    ),
                             ),
                           ),
                           const SizedBox(width: AppSpacing.s12),
@@ -137,11 +142,11 @@ class PlaylistDetailPage extends StatelessWidget {
                               onPressed: playableTracks.isEmpty
                                   ? null
                                   : () => context.read<PlayerBloc>().add(
-                                        PlayerPlayQueueRequested(
-                                          playableTracks,
-                                          shuffle: true,
-                                        ),
+                                      PlayerPlayQueueRequested(
+                                        playableTracks,
+                                        shuffle: true,
                                       ),
+                                    ),
                             ),
                           ),
                         ],
@@ -152,7 +157,9 @@ class PlaylistDetailPage extends StatelessWidget {
                 const SizedBox(height: AppSpacing.s16),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.s16,
+                    ),
                     child: Material(
                       color: colors.surface,
                       borderRadius: AppRadius.mdRadius,
@@ -162,12 +169,12 @@ class PlaylistDetailPage extends StatelessWidget {
                         itemCount: resolvedTracks.length,
                         onReorderItem: (oldIndex, newIndex) {
                           context.read<PlaylistBloc>().add(
-                                PlaylistTracksReordered(
-                                  playlistId: playlist.id,
-                                  oldIndex: oldIndex,
-                                  newIndex: newIndex,
-                                ),
-                              );
+                            PlaylistTracksReordered(
+                              playlistId: playlist.id,
+                              oldIndex: oldIndex,
+                              newIndex: newIndex,
+                            ),
+                          );
                         },
                         itemBuilder: (context, index) {
                           final track = resolvedTracks[index];
@@ -185,13 +192,14 @@ class PlaylistDetailPage extends StatelessWidget {
                             showDivider: index < resolvedTracks.length - 1,
                             onTap: track.isAvailable
                                 ? () => context.read<PlayerBloc>().add(
-                                      PlayerPlayTrackRequested(
-                                        track,
-                                        queue: playableTracks,
-                                      ),
-                                    )
+                                    PlayerPlayTrackRequested(
+                                      track,
+                                      queue: playableTracks,
+                                    ),
+                                  )
                                 : null,
-                            onRemovePressed: () => context.read<PlaylistBloc>().add(
+                            onRemovePressed: () =>
+                                context.read<PlaylistBloc>().add(
                                   PlaylistTrackRemoved(
                                     playlistId: playlist.id,
                                     trackId: track.id,
@@ -229,9 +237,9 @@ class PlaylistDetailPage extends StatelessWidget {
             onPressed: () {
               final next = controller.text.trim();
               if (next.isNotEmpty) {
-                context
-                    .read<PlaylistBloc>()
-                    .add(PlaylistRenamed(playlistId: id, name: next));
+                context.read<PlaylistBloc>().add(
+                  PlaylistRenamed(playlistId: id, name: next),
+                );
               }
               Navigator.of(dialogContext).pop();
             },

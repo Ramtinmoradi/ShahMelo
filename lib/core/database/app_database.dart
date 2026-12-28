@@ -17,9 +17,9 @@ class AppDatabase extends GeneratedDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (migrator) async {
-          await customStatement('PRAGMA foreign_keys = ON;');
-          await customStatement('''
+    onCreate: (migrator) async {
+      await customStatement('PRAGMA foreign_keys = ON;');
+      await customStatement('''
             CREATE TABLE IF NOT EXISTS playlists (
               id INTEGER PRIMARY KEY AUTOINCREMENT,
               name TEXT NOT NULL CHECK(length(trim(name)) > 0),
@@ -27,7 +27,7 @@ class AppDatabase extends GeneratedDatabase {
               updated_at_ms INTEGER NOT NULL
             );
           ''');
-          await customStatement('''
+      await customStatement('''
             CREATE TABLE IF NOT EXISTS playlist_tracks (
               id INTEGER PRIMARY KEY AUTOINCREMENT,
               playlist_id INTEGER NOT NULL REFERENCES playlists(id) ON DELETE CASCADE,
@@ -40,7 +40,7 @@ class AppDatabase extends GeneratedDatabase {
               UNIQUE(playlist_id, track_id)
             );
           ''');
-          await customStatement('''
+      await customStatement('''
             CREATE TABLE IF NOT EXISTS favorites (
               track_id TEXT PRIMARY KEY,
               added_at_ms INTEGER NOT NULL,
@@ -50,29 +50,29 @@ class AppDatabase extends GeneratedDatabase {
               content_uri_snapshot TEXT NOT NULL
             );
           ''');
-          await customStatement('''
+      await customStatement('''
             CREATE TABLE IF NOT EXISTS recently_played (
               track_id TEXT PRIMARY KEY,
               played_at_ms INTEGER NOT NULL
             );
           ''');
-          await customStatement('''
+      await customStatement('''
             CREATE TABLE IF NOT EXISTS app_settings (
               setting_key TEXT PRIMARY KEY,
               setting_value TEXT NOT NULL
             );
           ''');
-          await _createIndexes();
-        },
-        onUpgrade: (migrator, from, to) async {
-          if (from < 2 && to >= 2) {
-            await _createIndexes();
-          }
-        },
-        beforeOpen: (details) async {
-          await customStatement('PRAGMA foreign_keys = ON;');
-        },
-      );
+      await _createIndexes();
+    },
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2 && to >= 2) {
+        await _createIndexes();
+      }
+    },
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON;');
+    },
+  );
 
   Future<void> _createIndexes() async {
     await customStatement('''

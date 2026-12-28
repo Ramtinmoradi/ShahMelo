@@ -7,20 +7,20 @@ import 'package:melora/features/settings/domain/entities/user_settings.dart';
 import 'package:melora/shared/domain/entities/track.dart';
 
 Track _track() => const Track(
-      id: 'track-1',
-      contentUri: 'content://media/external/audio/media/1',
-      title: 'Midnight City',
-      artist: 'M83',
-      album: 'Hurry Up, We Are Dreaming',
-      albumId: '1',
-      artistId: '1',
-      duration: Duration(minutes: 4),
-      fileSize: 4096,
-      mimeType: 'audio/mpeg',
-      displayName: 'midnight-city.mp3',
-      relativePath: 'Music',
-      dateModifiedMs: 1700000000000,
-    );
+  id: 'track-1',
+  contentUri: 'content://media/external/audio/media/1',
+  title: 'Midnight City',
+  artist: 'M83',
+  album: 'Hurry Up, We Are Dreaming',
+  albumId: '1',
+  artistId: '1',
+  duration: Duration(minutes: 4),
+  fileSize: 4096,
+  mimeType: 'audio/mpeg',
+  displayName: 'midnight-city.mp3',
+  relativePath: 'Music',
+  dateModifiedMs: 1700000000000,
+);
 
 void main() {
   late AppDatabase database;

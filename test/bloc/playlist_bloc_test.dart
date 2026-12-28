@@ -6,11 +6,14 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockGetPlaylistsUseCase extends Mock implements GetPlaylistsUseCase {}
 
-class _MockCreatePlaylistUseCase extends Mock implements CreatePlaylistUseCase {}
+class _MockCreatePlaylistUseCase extends Mock
+    implements CreatePlaylistUseCase {}
 
-class _MockRenamePlaylistUseCase extends Mock implements RenamePlaylistUseCase {}
+class _MockRenamePlaylistUseCase extends Mock
+    implements RenamePlaylistUseCase {}
 
-class _MockDeletePlaylistUseCase extends Mock implements DeletePlaylistUseCase {}
+class _MockDeletePlaylistUseCase extends Mock
+    implements DeletePlaylistUseCase {}
 
 class _MockAddTracksToPlaylistUseCase extends Mock
     implements AddTracksToPlaylistUseCase {}
@@ -41,14 +44,14 @@ void main() {
   });
 
   PlaylistBloc buildBloc() => PlaylistBloc(
-        getPlaylists: getPlaylists,
-        createPlaylist: createPlaylist,
-        renamePlaylist: renamePlaylist,
-        deletePlaylist: deletePlaylist,
-        addTracksToPlaylist: addTracksToPlaylist,
-        removePlaylistTrack: removePlaylistTrack,
-        reorderPlaylistTracks: reorderPlaylistTracks,
-      );
+    getPlaylists: getPlaylists,
+    createPlaylist: createPlaylist,
+    renamePlaylist: renamePlaylist,
+    deletePlaylist: deletePlaylist,
+    addTracksToPlaylist: addTracksToPlaylist,
+    removePlaylistTrack: removePlaylistTrack,
+    reorderPlaylistTracks: reorderPlaylistTracks,
+  );
 
   blocTest<PlaylistBloc, PlaylistState>(
     'emits a failure state when loading playlists fails',
@@ -69,7 +72,8 @@ void main() {
   blocTest<PlaylistBloc, PlaylistState>(
     'emits a failure state when a playlist mutation fails',
     setUp: () {
-      when(() => deletePlaylist(99)).thenThrow(StateError('Database unavailable'));
+      when(() => deletePlaylist(99))
+          .thenThrow(StateError('Database unavailable'));
     },
     build: buildBloc,
     act: (bloc) => bloc.add(const PlaylistDeleted(99)),

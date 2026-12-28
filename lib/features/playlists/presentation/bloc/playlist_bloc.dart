@@ -112,14 +112,14 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     required AddTracksToPlaylistUseCase addTracksToPlaylist,
     required RemovePlaylistTrackUseCase removePlaylistTrack,
     required ReorderPlaylistTracksUseCase reorderPlaylistTracks,
-  })  : _getPlaylists = getPlaylists,
-        _createPlaylist = createPlaylist,
-        _renamePlaylist = renamePlaylist,
-        _deletePlaylist = deletePlaylist,
-        _addTracksToPlaylist = addTracksToPlaylist,
-        _removePlaylistTrack = removePlaylistTrack,
-        _reorderPlaylistTracks = reorderPlaylistTracks,
-        super(const PlaylistState()) {
+  }) : _getPlaylists = getPlaylists,
+       _createPlaylist = createPlaylist,
+       _renamePlaylist = renamePlaylist,
+       _deletePlaylist = deletePlaylist,
+       _addTracksToPlaylist = addTracksToPlaylist,
+       _removePlaylistTrack = removePlaylistTrack,
+       _reorderPlaylistTracks = reorderPlaylistTracks,
+       super(const PlaylistState()) {
     on<PlaylistsLoaded>(_onLoad);
     on<PlaylistCreated>(_onCreate);
     on<PlaylistRenamed>(_onRename);
@@ -146,7 +146,10 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     return null;
   }
 
-  Future<void> _onLoad(PlaylistsLoaded event, Emitter<PlaylistState> emit) async {
+  Future<void> _onLoad(
+    PlaylistsLoaded event,
+    Emitter<PlaylistState> emit,
+  ) async {
     emit(state.copyWith(status: PlaylistStatus.loading, clearError: true));
     try {
       final playlists = await _getPlaylists();
@@ -161,7 +164,10 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     }
   }
 
-  Future<void> _onCreate(PlaylistCreated event, Emitter<PlaylistState> emit) async {
+  Future<void> _onCreate(
+    PlaylistCreated event,
+    Emitter<PlaylistState> emit,
+  ) async {
     final validationError = validatePlaylistInput(
       name: event.name,
       selectedTrackCount: event.tracks.length,
@@ -185,7 +191,10 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     }
   }
 
-  Future<void> _onRename(PlaylistRenamed event, Emitter<PlaylistState> emit) async {
+  Future<void> _onRename(
+    PlaylistRenamed event,
+    Emitter<PlaylistState> emit,
+  ) async {
     if (event.name.trim().isEmpty) return;
     await _runMutation(
       emit,
@@ -194,7 +203,10 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     );
   }
 
-  Future<void> _onDelete(PlaylistDeleted event, Emitter<PlaylistState> emit) async {
+  Future<void> _onDelete(
+    PlaylistDeleted event,
+    Emitter<PlaylistState> emit,
+  ) async {
     await _runMutation(
       emit,
       'Unable to delete playlist.',

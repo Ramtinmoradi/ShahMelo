@@ -13,10 +13,7 @@ import 'package:melora/features/player/presentation/bloc/player_bloc.dart';
 /// Protected Component: matches `01_home_light` / `01_home_dark` Mini Player bar.
 /// Keep its exact proportions, outline, radius, progress strip, and circular button.
 class MiniPlayer extends StatelessWidget {
-  const MiniPlayer({
-    super.key,
-    required this.libraryRepository,
-  });
+  const MiniPlayer({super.key, required this.libraryRepository});
 
   final LibraryRepository libraryRepository;
 
@@ -95,9 +92,9 @@ class MiniPlayer extends StatelessWidget {
                             color: colors.primary,
                             shape: const CircleBorder(),
                             child: InkWell(
-                              onTap: () => context
-                                  .read<PlayerBloc>()
-                                  .add(const PlayerTogglePlayPauseRequested()),
+                              onTap: () => context.read<PlayerBloc>().add(
+                                const PlayerTogglePlayPauseRequested(),
+                              ),
                               customBorder: const CircleBorder(),
                               child: SizedBox(
                                 width: AppSpacing.s40,

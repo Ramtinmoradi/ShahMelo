@@ -9,10 +9,7 @@ abstract interface class PlaylistRepository {
     required List<Track> tracks,
   });
 
-  Future<void> renamePlaylist({
-    required int playlistId,
-    required String name,
-  });
+  Future<void> renamePlaylist({required int playlistId, required String name});
 
   Future<void> deletePlaylist(int playlistId);
 
@@ -21,10 +18,7 @@ abstract interface class PlaylistRepository {
     required List<Track> tracks,
   });
 
-  Future<void> removeTrack({
-    required int playlistId,
-    required String trackId,
-  });
+  Future<void> removeTrack({required int playlistId, required String trackId});
 
   Future<void> reorderTracks({
     required int playlistId,

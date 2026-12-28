@@ -59,8 +59,11 @@ class _LibraryPageState extends State<LibraryPage> {
               return LibraryStateView(state: state);
             }
 
-            final currentTrackId =
-                context.watch<PlayerBloc>().state.currentTrack?.id;
+            final currentTrackId = context
+                .watch<PlayerBloc>()
+                .state
+                .currentTrack
+                ?.id;
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,7 +94,9 @@ class _LibraryPageState extends State<LibraryPage> {
                 ),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s20,
+                  ),
                   child: Row(
                     children: List.generate(_tabs.length, (index) {
                       final selected = index == _selectedTab;
@@ -101,11 +106,14 @@ class _LibraryPageState extends State<LibraryPage> {
                           label: Text(_tabs[index]),
                           selected: selected,
                           showCheckmark: false,
-                          onSelected: (_) => setState(() => _selectedTab = index),
+                          onSelected: (_) =>
+                              setState(() => _selectedTab = index),
                           backgroundColor: colors.surfaceSubtle,
                           selectedColor: colors.primary,
                           labelStyle: AppTypography.bodyMedium.copyWith(
-                            color: selected ? colors.onPrimary : colors.textPrimary,
+                            color: selected
+                                ? colors.onPrimary
+                                : colors.textPrimary,
                           ),
                           shape: const StadiumBorder(),
                           side: BorderSide.none,
@@ -118,18 +126,18 @@ class _LibraryPageState extends State<LibraryPage> {
                 Expanded(
                   child: switch (_selectedTab) {
                     0 => _SongsTab(
-                        state: state,
-                        currentTrackId: currentTrackId,
-                        libraryRepository: widget.libraryRepository,
-                      ),
+                      state: state,
+                      currentTrackId: currentTrackId,
+                      libraryRepository: widget.libraryRepository,
+                    ),
                     1 => _AlbumsTab(
-                        state: state,
-                        libraryRepository: widget.libraryRepository,
-                      ),
+                      state: state,
+                      libraryRepository: widget.libraryRepository,
+                    ),
                     2 => _ArtistsTab(
-                        state: state,
-                        libraryRepository: widget.libraryRepository,
-                      ),
+                      state: state,
+                      libraryRepository: widget.libraryRepository,
+                    ),
                     _ => _FoldersTab(state: state),
                   },
                 ),
@@ -154,12 +162,12 @@ class _SongsTab extends StatelessWidget {
   final LibraryRepository libraryRepository;
 
   String _sortLabel(LibrarySortOption option) => switch (option) {
-        LibrarySortOption.titleAsc => 'Title A–Z',
-        LibrarySortOption.artistAsc => 'Artist',
-        LibrarySortOption.albumAsc => 'Album',
-        LibrarySortOption.recentlyAdded => 'Recent',
-        LibrarySortOption.durationDesc => 'Duration',
-      };
+    LibrarySortOption.titleAsc => 'Title A–Z',
+    LibrarySortOption.artistAsc => 'Artist',
+    LibrarySortOption.albumAsc => 'Album',
+    LibrarySortOption.recentlyAdded => 'Recent',
+    LibrarySortOption.durationDesc => 'Duration',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -195,7 +203,11 @@ class _SongsTab extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.sort_rounded, size: 16, color: colors.iconPrimary),
+                    Icon(
+                      Icons.sort_rounded,
+                      size: 16,
+                      color: colors.iconPrimary,
+                    ),
                     const SizedBox(width: AppSpacing.s4),
                     Text(
                       _sortLabel(state.sortOption),
@@ -230,11 +242,8 @@ class _SongsTab extends StatelessWidget {
                     isPlaying: track.id == currentTrackId,
                     showDivider: index < state.tracks.length - 1,
                     onTap: () => context.read<PlayerBloc>().add(
-                          PlayerPlayTrackRequested(
-                            track,
-                            queue: state.tracks,
-                          ),
-                        ),
+                      PlayerPlayTrackRequested(track, queue: state.tracks),
+                    ),
                     onMorePressed: () =>
                         showTrackOptionsSheet(context: context, track: track),
                   );
@@ -332,7 +341,8 @@ class _ArtistsTab extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: ListView.separated(
           itemCount: state.artists.length,
-          separatorBuilder: (_, __) => Divider(color: colors.divider, height: 1),
+          separatorBuilder: (_, __) =>
+              Divider(color: colors.divider, height: 1),
           itemBuilder: (context, index) {
             final artist = state.artists[index];
             return ListTile(
@@ -390,7 +400,8 @@ class _FoldersTab extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: ListView.separated(
           itemCount: state.folders.length,
-          separatorBuilder: (_, __) => Divider(color: colors.divider, height: 1),
+          separatorBuilder: (_, __) =>
+              Divider(color: colors.divider, height: 1),
           itemBuilder: (context, index) {
             final folder = state.folders[index];
             return ListTile(
@@ -427,9 +438,8 @@ class _FoldersTab extends StatelessWidget {
                 Icons.chevron_right_rounded,
                 color: colors.iconSecondary,
               ),
-              onTap: () => context.push(
-                AppRoutes.folderDetailPath(folder.relativePath),
-              ),
+              onTap: () =>
+                  context.push(AppRoutes.folderDetailPath(folder.relativePath)),
             );
           },
         ),

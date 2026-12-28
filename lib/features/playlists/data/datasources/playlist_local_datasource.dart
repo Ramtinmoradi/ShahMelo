@@ -5,32 +5,32 @@ import 'package:melora/shared/domain/entities/track.dart';
 
 class PlaylistLocalDataSource {
   const PlaylistLocalDataSource({required AppDatabase database})
-      : _database = database;
+    : _database = database;
 
   final AppDatabase _database;
 
   Future<List<Playlist>> fetchAllPlaylists() async {
-    final playlistRows = await _database.customSelect(
-      '''
+    final playlistRows = await _database.customSelect('''
       SELECT id, name, created_at_ms, updated_at_ms
       FROM playlists
       ORDER BY updated_at_ms DESC
-      ''',
-    ).get();
+      ''').get();
 
     final playlists = <Playlist>[];
     for (final row in playlistRows) {
       final id = row.read<int>('id');
-      final trackRows = await _database.customSelect(
-        '''
+      final trackRows = await _database
+          .customSelect(
+            '''
         SELECT track_id, position, title_snapshot, artist_snapshot,
                duration_ms_snapshot, content_uri_snapshot
         FROM playlist_tracks
         WHERE playlist_id = ?
         ORDER BY position ASC
         ''',
-        variables: [Variable.withInt(id)],
-      ).get();
+            variables: [Variable.withInt(id)],
+          )
+          .get();
 
       final refs = trackRows
           .map(
@@ -100,7 +100,10 @@ class PlaylistLocalDataSource {
     });
   }
 
-  Future<void> renamePlaylist({required int playlistId, required String name}) async {
+  Future<void> renamePlaylist({
+    required int playlistId,
+    required String name,
+  }) async {
     final now = DateTime.now().millisecondsSinceEpoch;
     await _database.customUpdate(
       'UPDATE playlists SET name = ?, updated_at_ms = ? WHERE id = ?',
@@ -125,10 +128,12 @@ class PlaylistLocalDataSource {
   }) async {
     final now = DateTime.now().millisecondsSinceEpoch;
     await _database.transaction(() async {
-      final maxRow = await _database.customSelect(
-        'SELECT COALESCE(MAX(position), -1) AS max_pos FROM playlist_tracks WHERE playlist_id = ?',
-        variables: [Variable.withInt(playlistId)],
-      ).getSingle();
+      final maxRow = await _database
+          .customSelect(
+            'SELECT COALESCE(MAX(position), -1) AS max_pos FROM playlist_tracks WHERE playlist_id = ?',
+            variables: [Variable.withInt(playlistId)],
+          )
+          .getSingle();
       var nextPos = maxRow.read<int>('max_pos') + 1;
 
       for (final track in tracks) {
@@ -167,14 +172,19 @@ class PlaylistLocalDataSource {
         'DELETE FROM playlist_tracks WHERE playlist_id = ? AND track_id = ?',
         variables: [Variable.withInt(playlistId), Variable.withString(trackId)],
       );
-      final remaining = await _database.customSelect(
-        'SELECT id FROM playlist_tracks WHERE playlist_id = ? ORDER BY position ASC',
-        variables: [Variable.withInt(playlistId)],
-      ).get();
+      final remaining = await _database
+          .customSelect(
+            'SELECT id FROM playlist_tracks WHERE playlist_id = ? ORDER BY position ASC',
+            variables: [Variable.withInt(playlistId)],
+          )
+          .get();
       for (var i = 0; i < remaining.length; i++) {
         await _database.customUpdate(
           'UPDATE playlist_tracks SET position = ? WHERE id = ?',
-          variables: [Variable.withInt(i), Variable.withInt(remaining[i].read<int>('id'))],
+          variables: [
+            Variable.withInt(i),
+            Variable.withInt(remaining[i].read<int>('id')),
+          ],
         );
       }
       await _database.customUpdate(

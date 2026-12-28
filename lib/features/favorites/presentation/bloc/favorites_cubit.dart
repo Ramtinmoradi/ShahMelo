@@ -18,9 +18,9 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   FavoritesCubit({
     required GetFavoriteIdsUseCase getFavoriteIds,
     required ToggleFavoriteUseCase toggleFavorite,
-  })  : _getFavoriteIds = getFavoriteIds,
-        _toggleFavorite = toggleFavorite,
-        super(const FavoritesState());
+  }) : _getFavoriteIds = getFavoriteIds,
+       _toggleFavorite = toggleFavorite,
+       super(const FavoritesState());
 
   final GetFavoriteIdsUseCase _getFavoriteIds;
   final ToggleFavoriteUseCase _toggleFavorite;

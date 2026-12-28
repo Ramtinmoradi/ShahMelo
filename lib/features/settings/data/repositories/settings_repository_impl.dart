@@ -5,7 +5,7 @@ import 'package:melora/features/settings/domain/repositories/settings_repository
 
 class SettingsRepositoryImpl implements SettingsRepository {
   const SettingsRepositoryImpl({required AppDatabase database})
-      : _database = database;
+    : _database = database;
 
   static const String _keyThemeMode = 'theme_mode';
   static const String _keyGapless = 'gapless_playback';
@@ -14,9 +14,9 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   @override
   Future<UserSettings> loadSettings() async {
-    final rows = await _database.customSelect(
-      'SELECT setting_key, setting_value FROM app_settings',
-    ).get();
+    final rows = await _database
+        .customSelect('SELECT setting_key, setting_value FROM app_settings')
+        .get();
     final values = <String, String>{
       for (final row in rows)
         row.read<String>('setting_key'): row.read<String>('setting_value'),

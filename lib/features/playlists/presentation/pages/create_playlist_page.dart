@@ -48,11 +48,11 @@ class _CreatePlaylistPageState extends State<CreatePlaylistPage> {
     }
 
     context.read<PlaylistBloc>().add(
-          PlaylistCreated(
-            name: _nameController.text.trim(),
-            tracks: selectedTracks,
-          ),
-        );
+      PlaylistCreated(
+        name: _nameController.text.trim(),
+        tracks: selectedTracks,
+      ),
+    );
     context.pop();
   }
 
@@ -64,12 +64,12 @@ class _CreatePlaylistPageState extends State<CreatePlaylistPage> {
     final filtered = query.isEmpty
         ? allTracks
         : allTracks
-            .where(
-              (t) =>
-                  t.title.toLowerCase().contains(query) ||
-                  t.artist.toLowerCase().contains(query),
-            )
-            .toList(growable: false);
+              .where(
+                (t) =>
+                    t.title.toLowerCase().contains(query) ||
+                    t.artist.toLowerCase().contains(query),
+              )
+              .toList(growable: false);
 
     return Scaffold(
       appBar: AppBar(

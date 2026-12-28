@@ -43,7 +43,8 @@ GoRouter createAppRouter({required LibraryRepository libraryRepository}) {
           GoRoute(
             path: AppRoutes.library,
             pageBuilder: (context, state) {
-              final tab = int.tryParse(state.uri.queryParameters['tab'] ?? '0') ?? 0;
+              final tab =
+                  int.tryParse(state.uri.queryParameters['tab'] ?? '0') ?? 0;
               return NoTransitionPage(
                 child: LibraryPage(
                   libraryRepository: libraryRepository,
@@ -54,41 +55,46 @@ GoRouter createAppRouter({required LibraryRepository libraryRepository}) {
           ),
           GoRoute(
             path: AppRoutes.playlists,
-            pageBuilder: (context, state) => const NoTransitionPage(
-              child: PlaylistsPage(),
-            ),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: PlaylistsPage()),
           ),
           GoRoute(
             path: AppRoutes.settings,
-            pageBuilder: (context, state) => const NoTransitionPage(
-              child: SettingsPage(),
-            ),
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: SettingsPage()),
           ),
           GoRoute(
             path: AppRoutes.albumDetailPattern,
             builder: (context, state) => AlbumDetailPage(
-              albumId: Uri.decodeComponent(state.pathParameters['albumId'] ?? ''),
+              albumId: Uri.decodeComponent(
+                state.pathParameters['albumId'] ?? '',
+              ),
               libraryRepository: libraryRepository,
             ),
           ),
           GoRoute(
             path: AppRoutes.artistDetailPattern,
             builder: (context, state) => ArtistDetailPage(
-              artistId: Uri.decodeComponent(state.pathParameters['artistId'] ?? ''),
+              artistId: Uri.decodeComponent(
+                state.pathParameters['artistId'] ?? '',
+              ),
               libraryRepository: libraryRepository,
             ),
           ),
           GoRoute(
             path: AppRoutes.folderDetailPattern,
             builder: (context, state) => FolderDetailPage(
-              relativePath: Uri.decodeComponent(state.pathParameters['path'] ?? ''),
+              relativePath: Uri.decodeComponent(
+                state.pathParameters['path'] ?? '',
+              ),
               libraryRepository: libraryRepository,
             ),
           ),
           GoRoute(
             path: AppRoutes.playlistDetailPattern,
             builder: (context, state) => PlaylistDetailPage(
-              playlistId: int.tryParse(state.pathParameters['playlistId'] ?? '') ?? -1,
+              playlistId:
+                  int.tryParse(state.pathParameters['playlistId'] ?? '') ?? -1,
               libraryRepository: libraryRepository,
             ),
           ),

@@ -45,8 +45,9 @@ class AppearanceSettingsPage extends StatelessWidget {
                   previewBg: AppColors.lightBackground,
                   previewSurface: AppColors.lightSurface,
                   previewAccent: AppColors.lightPrimary,
-                  onTap: () =>
-                      context.read<SettingsCubit>().setThemeMode(ThemeMode.light),
+                  onTap: () => context.read<SettingsCubit>().setThemeMode(
+                    ThemeMode.light,
+                  ),
                 ),
               ),
               const SizedBox(width: AppSpacing.s12),
@@ -57,8 +58,9 @@ class AppearanceSettingsPage extends StatelessWidget {
                   previewBg: AppColors.darkBackground,
                   previewSurface: AppColors.darkSurface,
                   previewAccent: AppColors.darkPrimary,
-                  onTap: () =>
-                      context.read<SettingsCubit>().setThemeMode(ThemeMode.dark),
+                  onTap: () => context.read<SettingsCubit>().setThemeMode(
+                    ThemeMode.dark,
+                  ),
                 ),
               ),
             ],
@@ -89,8 +91,8 @@ class AppearanceSettingsPage extends StatelessWidget {
                     activeTrackColor: colors.primary,
                     onChanged: (enabled) {
                       context.read<SettingsCubit>().setThemeMode(
-                            enabled ? ThemeMode.system : ThemeMode.light,
-                          );
+                        enabled ? ThemeMode.system : ThemeMode.light,
+                      );
                     },
                   ),
                 ),

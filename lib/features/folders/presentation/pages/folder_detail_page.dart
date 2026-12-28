@@ -77,8 +77,8 @@ class FolderDetailPage extends StatelessWidget {
                   label: 'Play all',
                   icon: Icons.play_arrow_rounded,
                   onPressed: () => context.read<PlayerBloc>().add(
-                        PlayerPlayQueueRequested(folder!.tracks),
-                      ),
+                    PlayerPlayQueueRequested(folder!.tracks),
+                  ),
                 ),
               ),
               const SizedBox(width: AppSpacing.s12),
@@ -87,8 +87,8 @@ class FolderDetailPage extends StatelessWidget {
                   label: 'Shuffle',
                   icon: Icons.shuffle_rounded,
                   onPressed: () => context.read<PlayerBloc>().add(
-                        PlayerPlayQueueRequested(folder!.tracks, shuffle: true),
-                      ),
+                    PlayerPlayQueueRequested(folder!.tracks, shuffle: true),
+                  ),
                 ),
               ),
             ],
@@ -110,8 +110,8 @@ class FolderDetailPage extends StatelessWidget {
                   isPlaying: track.id == currentTrackId,
                   showDivider: index < folder.tracks.length - 1,
                   onTap: () => context.read<PlayerBloc>().add(
-                        PlayerPlayTrackRequested(track, queue: folder!.tracks),
-                      ),
+                    PlayerPlayTrackRequested(track, queue: folder!.tracks),
+                  ),
                   onMorePressed: () =>
                       showTrackOptionsSheet(context: context, track: track),
                 );

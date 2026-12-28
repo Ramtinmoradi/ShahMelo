@@ -23,8 +23,9 @@ class FavoritesPage extends StatelessWidget {
     final colors = context.meloraColors;
     final favIds = context.watch<FavoritesCubit>().state.favoriteIds;
     final allTracks = context.watch<LibraryBloc>().state.tracks;
-    final favTracks =
-        allTracks.where((t) => favIds.contains(t.id)).toList(growable: false);
+    final favTracks = allTracks
+        .where((t) => favIds.contains(t.id))
+        .toList(growable: false);
     final currentTrackId = context.watch<PlayerBloc>().state.currentTrack?.id;
 
     return Scaffold(
@@ -39,7 +40,8 @@ class FavoritesPage extends StatelessWidget {
           ? EmptyStateWidget(
               icon: Icons.favorite_border_rounded,
               title: 'No favorites yet',
-              message: 'Tap the heart icon on any song to keep it here offline.',
+              message:
+                  'Tap the heart icon on any song to keep it here offline.',
               primaryActionLabel: 'Browse library',
               onPrimaryAction: () => context.pop(),
             )
@@ -60,8 +62,8 @@ class FavoritesPage extends StatelessWidget {
                         label: 'Play all',
                         icon: Icons.play_arrow_rounded,
                         onPressed: () => context.read<PlayerBloc>().add(
-                              PlayerPlayQueueRequested(favTracks),
-                            ),
+                          PlayerPlayQueueRequested(favTracks),
+                        ),
                       ),
                     ),
                     const SizedBox(width: AppSpacing.s12),
@@ -70,8 +72,8 @@ class FavoritesPage extends StatelessWidget {
                         label: 'Shuffle',
                         icon: Icons.shuffle_rounded,
                         onPressed: () => context.read<PlayerBloc>().add(
-                              PlayerPlayQueueRequested(favTracks, shuffle: true),
-                            ),
+                          PlayerPlayQueueRequested(favTracks, shuffle: true),
+                        ),
                       ),
                     ),
                   ],
@@ -94,8 +96,8 @@ class FavoritesPage extends StatelessWidget {
                         isFavorite: true,
                         showDivider: index < favTracks.length - 1,
                         onTap: () => context.read<PlayerBloc>().add(
-                              PlayerPlayTrackRequested(track, queue: favTracks),
-                            ),
+                          PlayerPlayTrackRequested(track, queue: favTracks),
+                        ),
                         onFavoritePressed: () => context
                             .read<FavoritesCubit>()
                             .toggleFavorite(track),

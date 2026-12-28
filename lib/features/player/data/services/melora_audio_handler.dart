@@ -6,9 +6,10 @@ import 'package:just_audio/just_audio.dart';
 import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
 import 'package:melora/shared/domain/entities/track.dart';
 
-class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
+class MeloraAudioHandler extends BaseAudioHandler
+    with QueueHandler, SeekHandler {
   MeloraAudioHandler({AudioPlayer? audioPlayer})
-      : _player = audioPlayer ?? AudioPlayer() {
+    : _player = audioPlayer ?? AudioPlayer() {
     _initAudioSession();
     _bindPlayerStreams();
   }
@@ -38,7 +39,8 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
   Stream<Duration> get positionStream => _player.positionStream;
   Stream<Duration?> get durationStream => _player.durationStream;
   Stream<bool> get playingStream => _player.playingStream;
-  Stream<ProcessingState> get processingStateStream => _player.processingStateStream;
+  Stream<ProcessingState> get processingStateStream =>
+      _player.processingStateStream;
   Stream<bool> get shuffleStream => _shuffleController.stream;
   Stream<RepeatModeOption> get repeatStream => _repeatController.stream;
   Stream<String?> get errorStream => _errorController.stream;
@@ -52,10 +54,10 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
   bool get shuffleEnabled => _player.shuffleModeEnabled;
 
   RepeatModeOption get repeatMode => switch (_player.loopMode) {
-        LoopMode.off => RepeatModeOption.off,
-        LoopMode.one => RepeatModeOption.one,
-        LoopMode.all => RepeatModeOption.all,
-      };
+    LoopMode.off => RepeatModeOption.off,
+    LoopMode.one => RepeatModeOption.one,
+    LoopMode.all => RepeatModeOption.all,
+  };
 
   void setStopAfterCurrentTrack(bool enabled) {
     _stopAfterCurrentTrack = enabled;
@@ -157,10 +159,7 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
         .toList(growable: false);
 
     try {
-      await _player.setAudioSources(
-        sources,
-        initialIndex: safeIndex,
-      );
+      await _player.setAudioSources(sources, initialIndex: safeIndex);
       final active = tracks[safeIndex];
       mediaItem.add(_toMediaItem(active));
       _currentTrackController.add(active);
@@ -179,10 +178,7 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
 
     if (_player.audioSources.isNotEmpty) {
       await _player.addAudioSource(
-        AudioSource.uri(
-          Uri.parse(track.contentUri),
-          tag: _toMediaItem(track),
-        ),
+        AudioSource.uri(Uri.parse(track.contentUri), tag: _toMediaItem(track)),
       );
     } else {
       await setQueueAndPlay([track], autoPlay: false);
@@ -325,7 +321,8 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
     final mode = switch (repeatMode) {
       AudioServiceRepeatMode.none => LoopMode.off,
       AudioServiceRepeatMode.one => LoopMode.one,
-      AudioServiceRepeatMode.all || AudioServiceRepeatMode.group => LoopMode.all,
+      AudioServiceRepeatMode.all ||
+      AudioServiceRepeatMode.group => LoopMode.all,
     };
     await _player.setLoopMode(mode);
     _repeatController.add(this.repeatMode);

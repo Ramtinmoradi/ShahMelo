@@ -33,9 +33,9 @@ class QueuePage extends StatelessWidget {
             builder: (context, state) {
               if (state.queue.isEmpty) return const SizedBox.shrink();
               return TextButton(
-                onPressed: () => context
-                    .read<PlayerBloc>()
-                    .add(const PlayerClearQueueRequested()),
+                onPressed: () => context.read<PlayerBloc>().add(
+                  const PlayerClearQueueRequested(),
+                ),
                 child: Text(
                   'Clear',
                   style: AppTypography.bodyMedium.copyWith(
@@ -53,7 +53,8 @@ class QueuePage extends StatelessWidget {
             return EmptyStateWidget(
               icon: Icons.queue_music_rounded,
               title: 'Queue is empty',
-              message: 'Select a song from your local library to start listening.',
+              message:
+                  'Select a song from your local library to start listening.',
               primaryActionLabel: 'Go to library',
               onPrimaryAction: () => context.pop(),
             );
@@ -83,7 +84,9 @@ class QueuePage extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s16,
+                  ),
                   child: ClipRRect(
                     borderRadius: AppRadius.mdRadius,
                     child: TrackTile(
@@ -125,7 +128,9 @@ class QueuePage extends StatelessWidget {
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s16,
+                  ),
                   child: Material(
                     color: colors.surface,
                     borderRadius: AppRadius.mdRadius,
@@ -135,8 +140,8 @@ class QueuePage extends StatelessWidget {
                       itemCount: state.queue.length,
                       onReorderItem: (oldIndex, newIndex) {
                         context.read<PlayerBloc>().add(
-                              PlayerReorderQueueRequested(oldIndex, newIndex),
-                            );
+                          PlayerReorderQueueRequested(oldIndex, newIndex),
+                        );
                       },
                       itemBuilder: (context, index) {
                         final track = state.queue[index];
@@ -150,12 +155,12 @@ class QueuePage extends StatelessWidget {
                           showDragHandle: true,
                           dragHandleIndex: index,
                           showDivider: index < state.queue.length - 1,
-                          onTap: () => context
-                              .read<PlayerBloc>()
-                              .add(PlayerSkipToIndexRequested(index)),
-                          onRemovePressed: () => context
-                              .read<PlayerBloc>()
-                              .add(PlayerRemoveFromQueueRequested(index)),
+                          onTap: () => context.read<PlayerBloc>().add(
+                            PlayerSkipToIndexRequested(index),
+                          ),
+                          onRemovePressed: () => context.read<PlayerBloc>().add(
+                            PlayerRemoveFromQueueRequested(index),
+                          ),
                         );
                       },
                     ),

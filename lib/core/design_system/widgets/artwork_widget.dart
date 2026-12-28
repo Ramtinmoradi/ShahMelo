@@ -70,10 +70,7 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
       return;
     }
 
-    final pending = _pendingLoads.putIfAbsent(
-      uri,
-      () async => loader(uri),
-    );
+    final pending = _pendingLoads.putIfAbsent(uri, () async => loader(uri));
     Uint8List? result;
     try {
       result = await pending;
@@ -130,7 +127,6 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
       ),
     );
   }
-
 
   static void _cacheArtwork(String uri, Uint8List bytes) {
     final previous = _memoryCache.remove(uri);

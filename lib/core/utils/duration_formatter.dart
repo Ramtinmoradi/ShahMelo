@@ -27,7 +27,9 @@ abstract final class DurationFormatter {
     final lower = mimeType.toLowerCase();
     if (lower.contains('flac')) return 'FLAC · Lossless';
     if (lower.contains('wav')) return 'WAV · Uncompressed';
-    if (lower.contains('mp4') || lower.contains('m4a') || lower.contains('aac')) {
+    if (lower.contains('mp4') ||
+        lower.contains('m4a') ||
+        lower.contains('aac')) {
       return 'AAC · Local';
     }
     if (lower.contains('ogg') || lower.contains('opus')) return 'OGG · Local';

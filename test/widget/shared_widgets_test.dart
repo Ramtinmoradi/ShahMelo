@@ -9,7 +9,9 @@ import 'package:melora/core/design_system/widgets/state_widgets.dart';
 import 'package:melora/core/design_system/widgets/track_tile.dart';
 
 void main() {
-  testWidgets('ArtworkWidget falls back when artwork bytes are invalid', (tester) async {
+  testWidgets('ArtworkWidget falls back when artwork bytes are invalid', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light,
@@ -37,7 +39,8 @@ void main() {
           body: ArtworkWidget(
             contentUri: 'content://media/external/audio/media/loader-error',
             size: 64,
-            loader: (_) => Future<Uint8List?>.error(StateError('Artwork unavailable')),
+            loader: (_) =>
+                Future<Uint8List?>.error(StateError('Artwork unavailable')),
           ),
         ),
       ),
@@ -49,31 +52,33 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('TrackTile renders title, artist, and tabular duration in light theme',
-      (tester) async {
-    var tapped = false;
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: Scaffold(
-          body: TrackTile(
-            title: 'Blinding Lights',
-            artist: 'The Weeknd',
-            duration: const Duration(minutes: 3, seconds: 20),
-            showDivider: true,
-            onTap: () => tapped = true,
+  testWidgets(
+    'TrackTile renders title, artist, and tabular duration in light theme',
+    (tester) async {
+      var tapped = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: TrackTile(
+              title: 'Blinding Lights',
+              artist: 'The Weeknd',
+              duration: const Duration(minutes: 3, seconds: 20),
+              showDivider: true,
+              onTap: () => tapped = true,
+            ),
           ),
         ),
-      ),
-    );
+      );
 
-    expect(find.text('Blinding Lights'), findsOneWidget);
-    expect(find.text('The Weeknd'), findsOneWidget);
-    expect(find.text('03:20'), findsOneWidget);
+      expect(find.text('Blinding Lights'), findsOneWidget);
+      expect(find.text('The Weeknd'), findsOneWidget);
+      expect(find.text('03:20'), findsOneWidget);
 
-    await tester.tap(find.text('Blinding Lights'));
-    expect(tapped, isTrue);
-  });
+      await tester.tap(find.text('Blinding Lights'));
+      expect(tapped, isTrue);
+    },
+  );
 
   testWidgets('SelectionCheckbox toggles in dark theme', (tester) async {
     var selected = false;

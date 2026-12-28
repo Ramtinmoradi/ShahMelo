@@ -7,7 +7,9 @@ import 'package:melora/core/database/app_database.dart';
 
 void main() {
   test('upgrades schema version 1 without losing persisted data', () async {
-    final directory = await Directory.systemTemp.createTemp('melora_db_migration');
+    final directory = await Directory.systemTemp.createTemp(
+      'melora_db_migration',
+    );
     final file = File('${directory.path}/legacy.db');
     var database = AppDatabase(NativeDatabase(file));
 
@@ -40,21 +42,29 @@ void main() {
         ],
       );
 
-      await database.customStatement('DROP INDEX IF EXISTS idx_playlist_tracks_order;');
-      await database.customStatement('DROP INDEX IF EXISTS idx_playlists_updated_at;');
-      await database.customStatement('DROP INDEX IF EXISTS idx_favorites_added_at;');
-      await database.customStatement('DROP INDEX IF EXISTS idx_recently_played_at;');
+      await database.customStatement(
+        'DROP INDEX IF EXISTS idx_playlist_tracks_order;',
+      );
+      await database.customStatement(
+        'DROP INDEX IF EXISTS idx_playlists_updated_at;',
+      );
+      await database.customStatement(
+        'DROP INDEX IF EXISTS idx_favorites_added_at;',
+      );
+      await database.customStatement(
+        'DROP INDEX IF EXISTS idx_recently_played_at;',
+      );
       await database.customStatement('PRAGMA user_version = 1;');
       await database.close();
 
       database = AppDatabase(NativeDatabase(file));
 
-      final playlists = await database.customSelect(
-        'SELECT name, created_at_ms FROM playlists',
-      ).get();
-      final favorites = await database.customSelect(
-        'SELECT track_id, title_snapshot FROM favorites',
-      ).get();
+      final playlists = await database
+          .customSelect('SELECT name, created_at_ms FROM playlists')
+          .get();
+      final favorites = await database
+          .customSelect('SELECT track_id, title_snapshot FROM favorites')
+          .get();
 
       expect(playlists, hasLength(1));
       expect(playlists.single.read<String>('name'), 'Legacy playlist');
@@ -63,9 +73,9 @@ void main() {
       expect(favorites.single.read<String>('track_id'), 'track-1');
       expect(favorites.single.read<String>('title_snapshot'), 'Legacy track');
 
-      final indexes = await database.customSelect(
-        "SELECT name FROM sqlite_master WHERE type = 'index'",
-      ).get();
+      final indexes = await database
+          .customSelect("SELECT name FROM sqlite_master WHERE type = 'index'")
+          .get();
       final indexNames = indexes.map((row) => row.read<String>('name')).toSet();
 
       expect(indexNames, contains('idx_playlist_tracks_order'));

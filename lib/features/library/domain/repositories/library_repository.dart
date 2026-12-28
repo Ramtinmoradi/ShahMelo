@@ -19,7 +19,10 @@ abstract interface class LibraryRepository {
   Future<AudioPermissionStatus> requestAudioPermission();
   Future<bool> openAppSettings();
   Future<List<Track>> scanLocalAudio();
-  Future<LibrarySnapshot> buildSnapshot(List<Track> tracks, LibrarySortOption sort);
+  Future<LibrarySnapshot> buildSnapshot(
+    List<Track> tracks,
+    LibrarySortOption sort,
+  );
   Stream<ScanProgress> watchScanProgress();
   Future<Uint8List?> loadArtwork(String contentUri);
   Future<bool> isTrackReadable(String contentUri);

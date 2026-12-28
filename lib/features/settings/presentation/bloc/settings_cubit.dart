@@ -14,10 +14,10 @@ class SettingsState extends Equatable {
   final bool gaplessPlayback;
 
   String get themeModeLabel => switch (themeMode) {
-        ThemeMode.light => 'Light',
-        ThemeMode.dark => 'Dark',
-        ThemeMode.system => 'System',
-      };
+    ThemeMode.light => 'Light',
+    ThemeMode.dark => 'Dark',
+    ThemeMode.system => 'System',
+  };
 
   SettingsState copyWith({ThemeMode? themeMode, bool? gaplessPlayback}) {
     return SettingsState(
@@ -35,10 +35,10 @@ class SettingsCubit extends Cubit<SettingsState> {
     required LoadSettingsUseCase loadSettings,
     required SaveThemeModeUseCase saveThemeMode,
     required SaveGaplessPlaybackUseCase saveGaplessPlayback,
-  })  : _loadSettings = loadSettings,
-        _saveThemeMode = saveThemeMode,
-        _saveGaplessPlayback = saveGaplessPlayback,
-        super(const SettingsState());
+  }) : _loadSettings = loadSettings,
+       _saveThemeMode = saveThemeMode,
+       _saveGaplessPlayback = saveGaplessPlayback,
+       super(const SettingsState());
 
   final LoadSettingsUseCase _loadSettings;
   final SaveThemeModeUseCase _saveThemeMode;
@@ -65,14 +65,14 @@ class SettingsCubit extends Cubit<SettingsState> {
   }
 
   ThemeMode _toThemeMode(AppThemeMode mode) => switch (mode) {
-        AppThemeMode.light => ThemeMode.light,
-        AppThemeMode.dark => ThemeMode.dark,
-        AppThemeMode.system => ThemeMode.system,
-      };
+    AppThemeMode.light => ThemeMode.light,
+    AppThemeMode.dark => ThemeMode.dark,
+    AppThemeMode.system => ThemeMode.system,
+  };
 
   AppThemeMode _toAppThemeMode(ThemeMode mode) => switch (mode) {
-        ThemeMode.light => AppThemeMode.light,
-        ThemeMode.dark => AppThemeMode.dark,
-        ThemeMode.system => AppThemeMode.system,
-      };
+    ThemeMode.light => AppThemeMode.light,
+    ThemeMode.dark => AppThemeMode.dark,
+    ThemeMode.system => AppThemeMode.system,
+  };
 }

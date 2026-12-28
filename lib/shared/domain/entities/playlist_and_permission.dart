@@ -1,11 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-enum AudioPermissionStatus {
-  granted,
-  notDetermined,
-  denied,
-  permanentlyDenied,
-}
+enum AudioPermissionStatus { granted, notDetermined, denied, permanentlyDenied }
 
 class PlaylistTrackRef extends Equatable {
   const PlaylistTrackRef({
@@ -26,13 +21,13 @@ class PlaylistTrackRef extends Equatable {
 
   @override
   List<Object?> get props => [
-        trackId,
-        position,
-        titleSnapshot,
-        artistSnapshot,
-        durationMsSnapshot,
-        contentUriSnapshot,
-      ];
+    trackId,
+    position,
+    titleSnapshot,
+    artistSnapshot,
+    durationMsSnapshot,
+    contentUriSnapshot,
+  ];
 }
 
 class Playlist extends Equatable {
@@ -53,11 +48,11 @@ class Playlist extends Equatable {
   int get trackCount => trackRefs.length;
 
   Duration get totalDuration => Duration(
-        milliseconds: trackRefs.fold<int>(
-          0,
-          (sum, ref) => sum + ref.durationMsSnapshot,
-        ),
-      );
+    milliseconds: trackRefs.fold<int>(
+      0,
+      (sum, ref) => sum + ref.durationMsSnapshot,
+    ),
+  );
 
   @override
   List<Object?> get props => [id, name, createdAtMs, updatedAtMs, trackRefs];

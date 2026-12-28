@@ -4,7 +4,7 @@ import 'package:melora/shared/domain/entities/track.dart';
 
 class PlayerRepositoryImpl implements PlayerRepository {
   const PlayerRepositoryImpl({required MeloraAudioHandler audioHandler})
-      : _handler = audioHandler;
+    : _handler = audioHandler;
 
   final MeloraAudioHandler _handler;
 
@@ -49,12 +49,11 @@ class PlayerRepositoryImpl implements PlayerRepository {
     List<Track> tracks, {
     int initialIndex = 0,
     bool autoPlay = true,
-  }) =>
-      _handler.setQueueAndPlay(
-        tracks,
-        initialIndex: initialIndex,
-        autoPlay: autoPlay,
-      );
+  }) => _handler.setQueueAndPlay(
+    tracks,
+    initialIndex: initialIndex,
+    autoPlay: autoPlay,
+  );
 
   @override
   Future<void> play() => _handler.play();

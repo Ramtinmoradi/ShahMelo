@@ -26,7 +26,8 @@ Future<void> _injectPlayer() async {
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'com.ramtinmoradiii.melora.channel.audio',
       androidNotificationChannelName: 'Melora Playback',
-      androidNotificationChannelDescription: 'Local offline music playback controls',
+      androidNotificationChannelDescription:
+          'Local offline music playback controls',
       androidNotificationOngoing: true,
       androidStopForegroundOnPause: true,
     ),

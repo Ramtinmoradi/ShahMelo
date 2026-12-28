@@ -136,7 +136,11 @@ class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
       surface: Color.lerp(surface, other.surface, t)!,
       surfaceElevated: Color.lerp(surfaceElevated, other.surfaceElevated, t)!,
       surfaceSubtle: Color.lerp(surfaceSubtle, other.surfaceSubtle, t)!,
-      surfaceSecondary: Color.lerp(surfaceSecondary, other.surfaceSecondary, t)!,
+      surfaceSecondary: Color.lerp(
+        surfaceSecondary,
+        other.surfaceSecondary,
+        t,
+      )!,
       primary: Color.lerp(primary, other.primary, t)!,
       onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
@@ -156,5 +160,6 @@ class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
 
 extension MeloraThemeContext on BuildContext {
   MeloraThemeExtension get meloraColors =>
-      Theme.of(this).extension<MeloraThemeExtension>() ?? MeloraThemeExtension.light;
+      Theme.of(this).extension<MeloraThemeExtension>() ??
+      MeloraThemeExtension.light;
 }

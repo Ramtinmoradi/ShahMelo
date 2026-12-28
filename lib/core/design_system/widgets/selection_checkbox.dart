@@ -39,11 +39,7 @@ class SelectionCheckbox extends StatelessWidget {
                 borderRadius: AppRadius.checkboxRadius,
               ),
               child: selected
-                  ? Icon(
-                      Icons.check_rounded,
-                      size: 14,
-                      color: colors.onPrimary,
-                    )
+                  ? Icon(Icons.check_rounded, size: 14, color: colors.onPrimary)
                   : null,
             ),
           ),

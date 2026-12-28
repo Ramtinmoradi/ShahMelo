@@ -5,15 +5,17 @@ import 'package:melora/shared/domain/entities/track.dart';
 
 class FavoritesRepositoryImpl implements FavoritesRepository {
   const FavoritesRepositoryImpl({required AppDatabase database})
-      : _database = database;
+    : _database = database;
 
   final AppDatabase _database;
 
   @override
   Future<Set<String>> getFavoriteIds() async {
-    final rows = await _database.customSelect(
-      'SELECT track_id FROM favorites ORDER BY added_at_ms DESC',
-    ).get();
+    final rows = await _database
+        .customSelect(
+          'SELECT track_id FROM favorites ORDER BY added_at_ms DESC',
+        )
+        .get();
     return rows.map((row) => row.read<String>('track_id')).toSet();
   }
 

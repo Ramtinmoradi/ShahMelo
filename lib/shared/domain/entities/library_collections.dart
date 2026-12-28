@@ -18,10 +18,8 @@ class Album extends Equatable {
 
   int get trackCount => tracks.length;
 
-  Duration get totalDuration => tracks.fold(
-        Duration.zero,
-        (total, track) => total + track.duration,
-      );
+  Duration get totalDuration =>
+      tracks.fold(Duration.zero, (total, track) => total + track.duration);
 
   @override
   List<Object?> get props => [id, title, artist, tracks, artworkContentUri];

@@ -36,7 +36,11 @@ class HomePage extends StatelessWidget {
 
             final recentTracks = libState.recentlyPlayedTracks.take(3).toList();
             final playlists = context.watch<PlaylistBloc>().state.playlists;
-            final favCount = context.watch<FavoritesCubit>().state.favoriteIds.length;
+            final favCount = context
+                .watch<FavoritesCubit>()
+                .state
+                .favoriteIds
+                .length;
 
             return CustomScrollView(
               slivers: [
@@ -69,7 +73,9 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s20),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s20,
+                  ),
                   sliver: SliverList.list(
                     children: [
                       Row(
@@ -106,11 +112,11 @@ class HomePage extends StatelessWidget {
                               ),
                               child: GestureDetector(
                                 onTap: () => context.read<PlayerBloc>().add(
-                                      PlayerPlayTrackRequested(
-                                        track,
-                                        queue: libState.tracks,
-                                      ),
-                                    ),
+                                  PlayerPlayTrackRequested(
+                                    track,
+                                    queue: libState.tracks,
+                                  ),
+                                ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -164,7 +170,8 @@ class HomePage extends StatelessWidget {
                               icon: Icons.music_note_rounded,
                               title: 'All songs',
                               countLabel: '${libState.tracks.length}',
-                              onTap: () => context.go('${AppRoutes.library}?tab=0'),
+                              onTap: () =>
+                                  context.go('${AppRoutes.library}?tab=0'),
                             ),
                           ),
                           const SizedBox(width: AppSpacing.s12),
@@ -173,7 +180,8 @@ class HomePage extends StatelessWidget {
                               icon: Icons.album_outlined,
                               title: 'Albums',
                               countLabel: '${libState.albums.length}',
-                              onTap: () => context.go('${AppRoutes.library}?tab=1'),
+                              onTap: () =>
+                                  context.go('${AppRoutes.library}?tab=1'),
                             ),
                           ),
                         ],
@@ -186,7 +194,8 @@ class HomePage extends StatelessWidget {
                               icon: Icons.person_outline_rounded,
                               title: 'Artists',
                               countLabel: '${libState.artists.length}',
-                              onTap: () => context.go('${AppRoutes.library}?tab=2'),
+                              onTap: () =>
+                                  context.go('${AppRoutes.library}?tab=2'),
                             ),
                           ),
                           const SizedBox(width: AppSpacing.s12),
@@ -195,7 +204,8 @@ class HomePage extends StatelessWidget {
                               icon: Icons.folder_outlined,
                               title: 'Folders',
                               countLabel: '${libState.folders.length}',
-                              onTap: () => context.go('${AppRoutes.library}?tab=3'),
+                              onTap: () =>
+                                  context.go('${AppRoutes.library}?tab=3'),
                             ),
                           ),
                         ],
@@ -228,9 +238,13 @@ class HomePage extends StatelessWidget {
                         isFavorites: true,
                         onTap: () => context.push(AppRoutes.favorites),
                       ),
-                      ...playlists.take(3).map(
+                      ...playlists
+                          .take(3)
+                          .map(
                             (playlist) => Padding(
-                              padding: const EdgeInsets.only(top: AppSpacing.s12),
+                              padding: const EdgeInsets.only(
+                                top: AppSpacing.s12,
+                              ),
                               child: _PlaylistShortcutCard(
                                 title: playlist.name,
                                 subtitle:
@@ -353,7 +367,9 @@ class _PlaylistShortcutCard extends StatelessWidget {
                   borderRadius: AppRadius.smRadius,
                 ),
                 child: Icon(
-                  isFavorites ? Icons.favorite_border_rounded : Icons.queue_music_rounded,
+                  isFavorites
+                      ? Icons.favorite_border_rounded
+                      : Icons.queue_music_rounded,
                   color: isFavorites ? colors.onPrimary : colors.iconPrimary,
                   size: 22,
                 ),

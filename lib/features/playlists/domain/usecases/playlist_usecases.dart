@@ -15,10 +15,7 @@ class CreatePlaylistUseCase {
 
   final PlaylistRepository _repository;
 
-  Future<int> call({
-    required String name,
-    required List<Track> tracks,
-  }) {
+  Future<int> call({required String name, required List<Track> tracks}) {
     return _repository.createPlaylist(name: name, tracks: tracks);
   }
 }
@@ -28,10 +25,7 @@ class RenamePlaylistUseCase {
 
   final PlaylistRepository _repository;
 
-  Future<void> call({
-    required int playlistId,
-    required String name,
-  }) {
+  Future<void> call({required int playlistId, required String name}) {
     return _repository.renamePlaylist(playlistId: playlistId, name: name);
   }
 }
@@ -49,10 +43,7 @@ class AddTracksToPlaylistUseCase {
 
   final PlaylistRepository _repository;
 
-  Future<void> call({
-    required int playlistId,
-    required List<Track> tracks,
-  }) {
+  Future<void> call({required int playlistId, required List<Track> tracks}) {
     return _repository.addTracks(playlistId: playlistId, tracks: tracks);
   }
 }
@@ -62,10 +53,7 @@ class RemovePlaylistTrackUseCase {
 
   final PlaylistRepository _repository;
 
-  Future<void> call({
-    required int playlistId,
-    required String trackId,
-  }) {
+  Future<void> call({required int playlistId, required String trackId}) {
     return _repository.removeTrack(playlistId: playlistId, trackId: trackId);
   }
 }

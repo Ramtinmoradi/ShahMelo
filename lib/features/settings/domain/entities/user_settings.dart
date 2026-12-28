@@ -1,10 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-enum AppThemeMode {
-  system,
-  light,
-  dark,
-}
+enum AppThemeMode { system, light, dark }
 
 class UserSettings extends Equatable {
   const UserSettings({

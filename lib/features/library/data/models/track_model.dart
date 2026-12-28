@@ -9,8 +9,14 @@ class TrackModel {
     final displayName = _asString(map['displayName'], fallback: '');
     final rawTitle = _asString(map['title'], fallback: '');
     final title = rawTitle.isNotEmpty ? rawTitle : _fallbackTitle(displayName);
-    final artist = _normalize(_asString(map['artist'], fallback: ''), 'Unknown Artist');
-    final album = _normalize(_asString(map['album'], fallback: ''), 'Unknown Album');
+    final artist = _normalize(
+      _asString(map['artist'], fallback: ''),
+      'Unknown Artist',
+    );
+    final album = _normalize(
+      _asString(map['album'], fallback: ''),
+      'Unknown Album',
+    );
     final albumId = _asString(map['albumId'], fallback: '0');
     final artistId = _asString(map['artistId'], fallback: '0');
     final durationMs = _asInt(map['durationMs']);
@@ -19,7 +25,9 @@ class TrackModel {
     final relativePath = _asString(map['relativePath'], fallback: 'Music');
     final dateModifiedMs = _asInt(map['dateModifiedMs']);
     final trackNumber = _asInt(map['trackNumber']);
-    final artworkUri = map['artworkUri'] is String ? map['artworkUri'] as String : null;
+    final artworkUri = map['artworkUri'] is String
+        ? map['artworkUri'] as String
+        : null;
 
     return Track(
       id: id,

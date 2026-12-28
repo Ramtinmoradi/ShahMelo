@@ -5,7 +5,7 @@ import 'package:melora/shared/domain/entities/track.dart';
 
 class PlaylistRepositoryImpl implements PlaylistRepository {
   const PlaylistRepositoryImpl({required PlaylistLocalDataSource dataSource})
-      : _dataSource = dataSource;
+    : _dataSource = dataSource;
 
   final PlaylistLocalDataSource _dataSource;
 
@@ -21,10 +21,7 @@ class PlaylistRepositoryImpl implements PlaylistRepository {
   }
 
   @override
-  Future<void> renamePlaylist({
-    required int playlistId,
-    required String name,
-  }) {
+  Future<void> renamePlaylist({required int playlistId, required String name}) {
     return _dataSource.renamePlaylist(playlistId: playlistId, name: name);
   }
 
@@ -44,10 +41,7 @@ class PlaylistRepositoryImpl implements PlaylistRepository {
   }
 
   @override
-  Future<void> removeTrack({
-    required int playlistId,
-    required String trackId,
-  }) {
+  Future<void> removeTrack({required int playlistId, required String trackId}) {
     return _dataSource.removeTrackFromPlaylist(
       playlistId: playlistId,
       trackId: trackId,

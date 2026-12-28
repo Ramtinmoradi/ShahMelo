@@ -1,5 +1,1 @@
-enum RepeatModeOption {
-  off,
-  one,
-  all,
-}
+enum RepeatModeOption { off, one, all }

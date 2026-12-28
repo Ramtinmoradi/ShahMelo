@@ -14,7 +14,7 @@ import 'package:melora/shared/domain/entities/track.dart';
 
 class LibraryRepositoryImpl implements LibraryRepository {
   const LibraryRepositoryImpl({required MediaStoreDataSource dataSource})
-      : _dataSource = dataSource;
+    : _dataSource = dataSource;
 
   final MediaStoreDataSource _dataSource;
 
@@ -49,11 +49,11 @@ class LibraryRepositoryImpl implements LibraryRepository {
   @override
   Stream<ScanProgress> watchScanProgress() {
     return _dataSource.watchScanProgress().map(
-          (event) => ScanProgress(
-            scannedCount: event.scannedCount,
-            isScanning: event.isScanning,
-          ),
-        );
+      (event) => ScanProgress(
+        scannedCount: event.scannedCount,
+        isScanning: event.isScanning,
+      ),
+    );
   }
 
   @override
@@ -90,10 +90,7 @@ class LibraryRepositoryImpl implements LibraryRepository {
   List<AudioFolder> groupFolders(List<Track> tracks) => _groupFolders(tracks);
 
   @override
-  Future<List<Track>> sortTracks(
-    List<Track> tracks,
-    LibrarySortOption sort,
-  ) {
+  Future<List<Track>> sortTracks(List<Track> tracks, LibrarySortOption sort) {
     return Isolate.run(() => _sortTracks(tracks, sort));
   }
 
@@ -114,7 +111,9 @@ List<Track> _mapTrackMaps(List<Map<String, Object?>> rawTracks) {
 
   for (final raw in rawTracks) {
     final track = TrackModel.fromMediaStoreMap(raw);
-    if (track.id.isNotEmpty && track.contentUri.isNotEmpty && seen.add(track.id)) {
+    if (track.id.isNotEmpty &&
+        track.contentUri.isNotEmpty &&
+        seen.add(track.id)) {
       tracks.add(track);
     }
   }
@@ -144,24 +143,26 @@ List<Album> _groupAlbums(List<Track> tracks) {
     byAlbum.putIfAbsent(key, () => <Track>[]).add(track);
   }
 
-  final albums = byAlbum.entries.map((entry) {
-    final albumTracks = List<Track>.from(entry.value)
-      ..sort((a, b) {
-        final numCmp = a.trackNumber.compareTo(b.trackNumber);
-        return numCmp != 0
-            ? numCmp
-            : a.title.toLowerCase().compareTo(b.title.toLowerCase());
-      });
-    final first = albumTracks.first;
-    return Album(
-      id: first.albumId != '0' ? first.albumId : entry.key,
-      title: first.album,
-      artist: first.artist,
-      tracks: albumTracks,
-      artworkContentUri: first.contentUri,
-    );
-  }).toList()
-    ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+  final albums =
+      byAlbum.entries.map((entry) {
+        final albumTracks = List<Track>.from(entry.value)
+          ..sort((a, b) {
+            final numCmp = a.trackNumber.compareTo(b.trackNumber);
+            return numCmp != 0
+                ? numCmp
+                : a.title.toLowerCase().compareTo(b.title.toLowerCase());
+          });
+        final first = albumTracks.first;
+        return Album(
+          id: first.albumId != '0' ? first.albumId : entry.key,
+          title: first.album,
+          artist: first.artist,
+          tracks: albumTracks,
+          artworkContentUri: first.contentUri,
+        );
+      }).toList()..sort(
+        (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+      );
 
   return albums;
 }
@@ -173,19 +174,22 @@ List<Artist> _groupArtists(List<Track> tracks) {
     byArtist.putIfAbsent(key, () => <Track>[]).add(track);
   }
 
-  final artists = byArtist.entries.map((entry) {
-    final artistTracks = List<Track>.from(entry.value)
-      ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
-    final first = artistTracks.first;
-    return Artist(
-      id: first.artistId != '0' ? first.artistId : entry.key,
-      name: first.artist,
-      albums: _groupAlbums(artistTracks),
-      tracks: artistTracks,
-      artworkContentUri: first.contentUri,
-    );
-  }).toList()
-    ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  final artists =
+      byArtist.entries.map((entry) {
+          final artistTracks = List<Track>.from(entry.value)
+            ..sort(
+              (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+            );
+          final first = artistTracks.first;
+          return Artist(
+            id: first.artistId != '0' ? first.artistId : entry.key,
+            name: first.artist,
+            albums: _groupAlbums(artistTracks),
+            tracks: artistTracks,
+            artworkContentUri: first.contentUri,
+          );
+        }).toList()
+        ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
   return artists;
 }
@@ -197,18 +201,24 @@ List<AudioFolder> _groupFolders(List<Track> tracks) {
     byFolder.putIfAbsent(path, () => <Track>[]).add(track);
   }
 
-  final folders = byFolder.entries.map((entry) {
-    final segments = entry.key.split('/').where((segment) => segment.isNotEmpty).toList();
-    final name = segments.isNotEmpty ? segments.last : entry.key;
-    final folderTracks = List<Track>.from(entry.value)
-      ..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
-    return AudioFolder(
-      relativePath: entry.key,
-      name: name,
-      tracks: folderTracks,
-    );
-  }).toList()
-    ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  final folders =
+      byFolder.entries.map((entry) {
+          final segments = entry.key
+              .split('/')
+              .where((segment) => segment.isNotEmpty)
+              .toList();
+          final name = segments.isNotEmpty ? segments.last : entry.key;
+          final folderTracks = List<Track>.from(entry.value)
+            ..sort(
+              (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+            );
+          return AudioFolder(
+            relativePath: entry.key,
+            name: name,
+            tracks: folderTracks,
+          );
+        }).toList()
+        ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
   return folders;
 }
@@ -217,11 +227,17 @@ List<Track> _sortTracks(List<Track> tracks, LibrarySortOption sort) {
   final copy = List<Track>.from(tracks);
   switch (sort) {
     case LibrarySortOption.titleAsc:
-      copy.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+      copy.sort(
+        (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+      );
     case LibrarySortOption.artistAsc:
-      copy.sort((a, b) => a.artist.toLowerCase().compareTo(b.artist.toLowerCase()));
+      copy.sort(
+        (a, b) => a.artist.toLowerCase().compareTo(b.artist.toLowerCase()),
+      );
     case LibrarySortOption.albumAsc:
-      copy.sort((a, b) => a.album.toLowerCase().compareTo(b.album.toLowerCase()));
+      copy.sort(
+        (a, b) => a.album.toLowerCase().compareTo(b.album.toLowerCase()),
+      );
     case LibrarySortOption.recentlyAdded:
       copy.sort((a, b) => b.dateModifiedMs.compareTo(a.dateModifiedMs));
     case LibrarySortOption.durationDesc:

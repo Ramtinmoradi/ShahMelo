@@ -19,10 +19,7 @@ import 'package:melora/features/sleep_timer/presentation/bloc/sleep_timer_cubit.
 /// Protected Screen: matches `08_now_playing_light` / `08_now_playing_dark`.
 /// Do not alter layout hierarchy, artwork proportions, transport controls, or spacing.
 class NowPlayingPage extends StatelessWidget {
-  const NowPlayingPage({
-    super.key,
-    required this.libraryRepository,
-  });
+  const NowPlayingPage({super.key, required this.libraryRepository});
 
   final LibraryRepository libraryRepository;
 
@@ -35,7 +32,8 @@ class NowPlayingPage extends StatelessWidget {
       body: SafeArea(
         child: BlocConsumer<PlayerBloc, PlayerState>(
           listenWhen: (prev, curr) =>
-              curr.errorMessage != null && curr.errorMessage != prev.errorMessage,
+              curr.errorMessage != null &&
+              curr.errorMessage != prev.errorMessage,
           listener: (context, state) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -43,7 +41,9 @@ class NowPlayingPage extends StatelessWidget {
                 action: SnackBarAction(
                   label: 'Skip',
                   onPressed: () {
-                    context.read<PlayerBloc>().add(const PlayerSkipNextRequested());
+                    context.read<PlayerBloc>().add(
+                      const PlayerSkipNextRequested(),
+                    );
                   },
                 ),
               ),
@@ -81,9 +81,10 @@ class NowPlayingPage extends StatelessWidget {
             final durationMs = state.duration.inMilliseconds > 0
                 ? state.duration.inMilliseconds.toDouble()
                 : 1.0;
-            final positionMs = state.position.inMilliseconds
-                .toDouble()
-                .clamp(0.0, durationMs);
+            final positionMs = state.position.inMilliseconds.toDouble().clamp(
+              0.0,
+              durationMs,
+            );
 
             return Padding(
               padding: const EdgeInsets.symmetric(
@@ -140,12 +141,13 @@ class NowPlayingPage extends StatelessWidget {
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
-                        final maxArtwork =
-                            (constraints.maxHeight * 0.56).clamp(180.0, 353.0);
-                        final size =
-                            constraints.maxWidth < maxArtwork
-                                ? constraints.maxWidth
-                                : maxArtwork;
+                        final maxArtwork = (constraints.maxHeight * 0.56).clamp(
+                          180.0,
+                          353.0,
+                        );
+                        final size = constraints.maxWidth < maxArtwork
+                            ? constraints.maxWidth
+                            : maxArtwork;
 
                         return Center(
                           child: Container(
@@ -153,7 +155,10 @@ class NowPlayingPage extends StatelessWidget {
                             height: size,
                             decoration: BoxDecoration(
                               borderRadius: AppRadius.playerArtworkRadius,
-                              border: Border.all(color: colors.divider, width: 1),
+                              border: Border.all(
+                                color: colors.divider,
+                                width: 1,
+                              ),
                               color: colors.surface,
                             ),
                             clipBehavior: Clip.antiAlias,
@@ -212,7 +217,9 @@ class NowPlayingPage extends StatelessWidget {
                                     : Icons.favorite_border_rounded,
                                 size: AppSpacing.minTouchTarget,
                                 iconSize: 24,
-                                color: isFav ? colors.primary : colors.iconSecondary,
+                                color: isFav
+                                    ? colors.primary
+                                    : colors.iconSecondary,
                                 tooltip: isFav
                                     ? 'Remove from favorites'
                                     : 'Add to favorites',
@@ -242,15 +249,17 @@ class NowPlayingPage extends StatelessWidget {
                           max: durationMs,
                           onChanged: (value) {
                             context.read<PlayerBloc>().add(
-                                  PlayerSeekRequested(
-                                    Duration(milliseconds: value.round()),
-                                  ),
-                                );
+                              PlayerSeekRequested(
+                                Duration(milliseconds: value.round()),
+                              ),
+                            );
                           },
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.s4,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -281,9 +290,9 @@ class NowPlayingPage extends StatelessWidget {
                                 ? colors.primary
                                 : colors.iconSecondary,
                             tooltip: 'Shuffle',
-                            onPressed: () => context
-                                .read<PlayerBloc>()
-                                .add(const PlayerToggleShuffleRequested()),
+                            onPressed: () => context.read<PlayerBloc>().add(
+                              const PlayerToggleShuffleRequested(),
+                            ),
                           ),
                           AppIconButton(
                             icon: Icons.skip_previous_rounded,
@@ -291,17 +300,17 @@ class NowPlayingPage extends StatelessWidget {
                             iconSize: 32,
                             color: colors.iconPrimary,
                             tooltip: 'Previous track',
-                            onPressed: () => context
-                                .read<PlayerBloc>()
-                                .add(const PlayerSkipPreviousRequested()),
+                            onPressed: () => context.read<PlayerBloc>().add(
+                              const PlayerSkipPreviousRequested(),
+                            ),
                           ),
                           Material(
                             color: colors.primary,
                             shape: const CircleBorder(),
                             child: InkWell(
-                              onTap: () => context
-                                  .read<PlayerBloc>()
-                                  .add(const PlayerTogglePlayPauseRequested()),
+                              onTap: () => context.read<PlayerBloc>().add(
+                                const PlayerTogglePlayPauseRequested(),
+                              ),
                               customBorder: const CircleBorder(),
                               child: SizedBox(
                                 width: AppSpacing.s64,
@@ -322,9 +331,9 @@ class NowPlayingPage extends StatelessWidget {
                             iconSize: 32,
                             color: colors.iconPrimary,
                             tooltip: 'Next track',
-                            onPressed: () => context
-                                .read<PlayerBloc>()
-                                .add(const PlayerSkipNextRequested()),
+                            onPressed: () => context.read<PlayerBloc>().add(
+                              const PlayerSkipNextRequested(),
+                            ),
                           ),
                           AppIconButton(
                             icon: state.repeatMode == RepeatModeOption.one
@@ -336,9 +345,9 @@ class NowPlayingPage extends StatelessWidget {
                                 ? colors.primary
                                 : colors.iconSecondary,
                             tooltip: 'Repeat mode',
-                            onPressed: () => context
-                                .read<PlayerBloc>()
-                                .add(const PlayerCycleRepeatRequested()),
+                            onPressed: () => context.read<PlayerBloc>().add(
+                              const PlayerCycleRepeatRequested(),
+                            ),
                           ),
                         ],
                       ),
@@ -349,10 +358,13 @@ class NowPlayingPage extends StatelessWidget {
                           BlocBuilder<SleepTimerCubit, SleepTimerState>(
                             builder: (context, timerState) {
                               final label = timerState.isActive
-                                  ? DurationFormatter.format(timerState.remaining)
+                                  ? DurationFormatter.format(
+                                      timerState.remaining,
+                                    )
                                   : 'Timer';
                               return TextButton.icon(
-                                onPressed: () => context.push(AppRoutes.sleepTimer),
+                                onPressed: () =>
+                                    context.push(AppRoutes.sleepTimer),
                                 style: TextButton.styleFrom(
                                   foregroundColor: timerState.isActive
                                       ? colors.primary
@@ -362,7 +374,10 @@ class NowPlayingPage extends StatelessWidget {
                                     vertical: AppSpacing.s8,
                                   ),
                                 ),
-                                icon: const Icon(Icons.bedtime_outlined, size: 20),
+                                icon: const Icon(
+                                  Icons.bedtime_outlined,
+                                  size: 20,
+                                ),
                                 label: Text(
                                   label,
                                   style: AppTypography.labelMedium.copyWith(
@@ -387,8 +402,14 @@ class NowPlayingPage extends StatelessWidget {
                                 vertical: AppSpacing.s8,
                               ),
                             ),
-                            icon: const Icon(Icons.queue_music_rounded, size: 20),
-                            label: const Text('Queue', style: AppTypography.labelMedium),
+                            icon: const Icon(
+                              Icons.queue_music_rounded,
+                              size: 20,
+                            ),
+                            label: const Text(
+                              'Queue',
+                              style: AppTypography.labelMedium,
+                            ),
                           ),
                         ],
                       ),

@@ -32,9 +32,7 @@ class _MeloraAppState extends State<MeloraApp> {
         BlocProvider<LibraryBloc>(
           create: (_) => sl<LibraryBloc>()..add(const LibraryInitialized()),
         ),
-        BlocProvider<PlayerBloc>(
-          create: (_) => sl<PlayerBloc>(),
-        ),
+        BlocProvider<PlayerBloc>(create: (_) => sl<PlayerBloc>()),
         BlocProvider<PlaylistBloc>(
           create: (_) => sl<PlaylistBloc>()..add(const PlaylistsLoaded()),
         ),
@@ -44,12 +42,8 @@ class _MeloraAppState extends State<MeloraApp> {
         BlocProvider<SettingsCubit>(
           create: (_) => sl<SettingsCubit>()..loadSettings(),
         ),
-        BlocProvider<SleepTimerCubit>(
-          create: (_) => sl<SleepTimerCubit>(),
-        ),
-        BlocProvider<SearchCubit>(
-          create: (_) => sl<SearchCubit>(),
-        ),
+        BlocProvider<SleepTimerCubit>(create: (_) => sl<SleepTimerCubit>()),
+        BlocProvider<SearchCubit>(create: (_) => sl<SearchCubit>()),
       ],
       child: BlocBuilder<SettingsCubit, SettingsState>(
         builder: (context, settings) {

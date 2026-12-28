@@ -99,7 +99,8 @@ class LibraryState extends Equatable {
   final DateTime? lastScannedAt;
 
   List<Track> get recentlyPlayedTracks {
-    if (recentlyPlayedIds.isEmpty) return tracks.take(6).toList(growable: false);
+    if (recentlyPlayedIds.isEmpty)
+      return tracks.take(6).toList(growable: false);
     final byId = {for (final t in tracks) t.id: t};
     final result = <Track>[];
     for (final id in recentlyPlayedIds) {
@@ -140,18 +141,18 @@ class LibraryState extends Equatable {
 
   @override
   List<Object?> get props => [
-        status,
-        permissionStatus,
-        tracks,
-        albums,
-        artists,
-        folders,
-        recentlyPlayedIds,
-        sortOption,
-        scannedCount,
-        errorMessage,
-        lastScannedAt,
-      ];
+    status,
+    permissionStatus,
+    tracks,
+    albums,
+    artists,
+    folders,
+    recentlyPlayedIds,
+    sortOption,
+    scannedCount,
+    errorMessage,
+    lastScannedAt,
+  ];
 }
 
 class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
@@ -162,13 +163,13 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
     required ScanLocalAudioUseCase scanLocalAudio,
     required GroupLibraryCollectionsUseCase groupCollections,
     required LibraryRepository libraryRepository,
-  })  : _checkPermission = checkPermission,
-        _requestPermission = requestPermission,
-        _openAppSettings = openAppSettings,
-        _scanLocalAudio = scanLocalAudio,
-        _groupCollections = groupCollections,
-        _libraryRepository = libraryRepository,
-        super(const LibraryState()) {
+  }) : _checkPermission = checkPermission,
+       _requestPermission = requestPermission,
+       _openAppSettings = openAppSettings,
+       _scanLocalAudio = scanLocalAudio,
+       _groupCollections = groupCollections,
+       _libraryRepository = libraryRepository,
+       super(const LibraryState()) {
     on<LibraryInitialized>(_onInitialized);
     on<LibraryPermissionRequested>(_onPermissionRequested);
     on<LibraryAppSettingsOpened>(_onOpenAppSettings);
@@ -191,7 +192,12 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
     LibraryInitialized event,
     Emitter<LibraryState> emit,
   ) async {
-    emit(state.copyWith(status: LibraryStatus.checkingPermission, clearError: true));
+    emit(
+      state.copyWith(
+        status: LibraryStatus.checkingPermission,
+        clearError: true,
+      ),
+    );
     try {
       final permission = await _checkPermission();
       switch (permission) {
@@ -292,12 +298,9 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
     );
 
     await _progressSub?.cancel();
-    _progressSub = _libraryRepository.watchScanProgress().listen(
-      (progress) {
-        add(_LibraryScanProgressUpdated(progress.scannedCount));
-      },
-      onError: (_) {},
-    );
+    _progressSub = _libraryRepository.watchScanProgress().listen((progress) {
+      add(_LibraryScanProgressUpdated(progress.scannedCount));
+    }, onError: (_) {});
 
     try {
       final scanned = await _scanLocalAudio();
@@ -309,7 +312,9 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
 
       emit(
         state.copyWith(
-          status: snapshot.tracks.isEmpty ? LibraryStatus.empty : LibraryStatus.loaded,
+          status: snapshot.tracks.isEmpty
+              ? LibraryStatus.empty
+              : LibraryStatus.loaded,
           permissionStatus: AudioPermissionStatus.granted,
           tracks: snapshot.tracks,
           albums: snapshot.albums,
@@ -348,7 +353,10 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
     LibrarySortChanged event,
     Emitter<LibraryState> emit,
   ) async {
-    final sorted = await _libraryRepository.sortTracks(state.tracks, event.sortOption);
+    final sorted = await _libraryRepository.sortTracks(
+      state.tracks,
+      event.sortOption,
+    );
     emit(state.copyWith(sortOption: event.sortOption, tracks: sorted));
   }
 

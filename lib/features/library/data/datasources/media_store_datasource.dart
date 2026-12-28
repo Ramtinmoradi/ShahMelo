@@ -6,15 +6,17 @@ class MediaStoreDataSource {
   const MediaStoreDataSource({
     required MediaStorePlatformAdapter platformAdapter,
     required AppDatabase database,
-  })  : _platformAdapter = platformAdapter,
-        _database = database;
+  }) : _platformAdapter = platformAdapter,
+       _database = database;
 
   final MediaStorePlatformAdapter _platformAdapter;
   final AppDatabase _database;
 
-  Future<String> checkAudioPermission() => _platformAdapter.checkAudioPermission();
+  Future<String> checkAudioPermission() =>
+      _platformAdapter.checkAudioPermission();
 
-  Future<String> requestAudioPermission() => _platformAdapter.requestAudioPermission();
+  Future<String> requestAudioPermission() =>
+      _platformAdapter.requestAudioPermission();
 
   Future<bool> openAppSettings() => _platformAdapter.openAppSettings();
 
@@ -43,15 +45,19 @@ class MediaStoreDataSource {
   }
 
   Future<List<String>> fetchRecentlyPlayedIds({int limit = 12}) async {
-    final rows = await _database.customSelect(
-      '''
+    final rows = await _database
+        .customSelect(
+          '''
       SELECT track_id
       FROM recently_played
       ORDER BY played_at_ms DESC
       LIMIT ?
       ''',
-      variables: [Variable.withInt(limit)],
-    ).get();
-    return rows.map((row) => row.read<String>('track_id')).toList(growable: false);
+          variables: [Variable.withInt(limit)],
+        )
+        .get();
+    return rows
+        .map((row) => row.read<String>('track_id'))
+        .toList(growable: false);
   }
 }

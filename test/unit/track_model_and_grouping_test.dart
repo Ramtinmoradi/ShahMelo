@@ -68,7 +68,9 @@ void main() {
     test('formats mm:ss and h:mm:ss cleanly', () {
       expect(DurationFormatter.format(const Duration(seconds: 200)), '03:20');
       expect(
-        DurationFormatter.format(const Duration(hours: 1, minutes: 5, seconds: 9)),
+        DurationFormatter.format(
+          const Duration(hours: 1, minutes: 5, seconds: 9),
+        ),
         '1:05:09',
       );
       expect(
@@ -85,11 +87,17 @@ void main() {
         isNotNull,
       );
       expect(
-        PlaylistBloc.validatePlaylistInput(name: 'Late Night', selectedTrackCount: 0),
+        PlaylistBloc.validatePlaylistInput(
+          name: 'Late Night',
+          selectedTrackCount: 0,
+        ),
         isNotNull,
       );
       expect(
-        PlaylistBloc.validatePlaylistInput(name: 'Late Night', selectedTrackCount: 1),
+        PlaylistBloc.validatePlaylistInput(
+          name: 'Late Night',
+          selectedTrackCount: 1,
+        ),
         isNull,
       );
     });

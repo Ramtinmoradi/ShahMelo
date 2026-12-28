@@ -55,7 +55,9 @@ class PlaylistsPage extends StatelessWidget {
                           borderRadius: AppRadius.mdRadius,
                           clipBehavior: Clip.antiAlias,
                           child: ListTile(
-                            contentPadding: const EdgeInsets.all(AppSpacing.s12),
+                            contentPadding: const EdgeInsets.all(
+                              AppSpacing.s12,
+                            ),
                             leading: Container(
                               width: AppSpacing.s48,
                               height: AppSpacing.s48,
@@ -123,7 +125,9 @@ class PlaylistsPage extends StatelessWidget {
                             borderRadius: AppRadius.mdRadius,
                             clipBehavior: Clip.antiAlias,
                             child: Column(
-                              children: List.generate(state.playlists.length, (i) {
+                              children: List.generate(state.playlists.length, (
+                                i,
+                              ) {
                                 final playlist = state.playlists[i];
                                 return Column(
                                   children: [
@@ -147,9 +151,10 @@ class PlaylistsPage extends StatelessWidget {
                                         playlist.name,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: AppTypography.titleMedium.copyWith(
-                                          color: colors.textPrimary,
-                                        ),
+                                        style: AppTypography.titleMedium
+                                            .copyWith(
+                                              color: colors.textPrimary,
+                                            ),
                                       ),
                                       subtitle: Text(
                                         '${playlist.trackCount} tracks · ${DurationFormatter.formatTotalLabel(playlist.totalDuration)}',
@@ -162,7 +167,9 @@ class PlaylistsPage extends StatelessWidget {
                                         color: colors.iconSecondary,
                                       ),
                                       onTap: () => context.push(
-                                        AppRoutes.playlistDetailPath(playlist.id),
+                                        AppRoutes.playlistDetailPath(
+                                          playlist.id,
+                                        ),
                                       ),
                                     ),
                                     if (i < state.playlists.length - 1)

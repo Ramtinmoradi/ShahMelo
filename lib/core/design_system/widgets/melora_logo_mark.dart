@@ -2,11 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
 
 class MeloraLogoMark extends StatelessWidget {
-  const MeloraLogoMark({
-    super.key,
-    this.size = 24,
-    this.color,
-  });
+  const MeloraLogoMark({super.key, this.size = 24, this.color});
 
   final double size;
   final Color? color;
@@ -17,9 +13,7 @@ class MeloraLogoMark extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(
-        painter: _MeloraWaveformPainter(color: resolvedColor),
-      ),
+      child: CustomPaint(painter: _MeloraWaveformPainter(color: resolvedColor)),
     );
   }
 }

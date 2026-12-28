@@ -39,17 +39,17 @@ class SleepTimerState extends Equatable {
 
   @override
   List<Object?> get props => [
-        isActive,
-        selectedDuration,
-        remaining,
-        stopAfterCurrentTrack,
-      ];
+    isActive,
+    selectedDuration,
+    remaining,
+    stopAfterCurrentTrack,
+  ];
 }
 
 class SleepTimerCubit extends Cubit<SleepTimerState> {
   SleepTimerCubit({required PlayerRepository playerRepository})
-      : _playerRepository = playerRepository,
-        super(const SleepTimerState());
+    : _playerRepository = playerRepository,
+      super(const SleepTimerState());
 
   final PlayerRepository _playerRepository;
   Timer? _ticker;

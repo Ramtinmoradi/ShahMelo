@@ -25,7 +25,8 @@ class SettingsPage extends StatelessWidget {
     final permissionLabel = switch (lib.permissionStatus) {
       AudioPermissionStatus.granted => 'Audio access granted',
       AudioPermissionStatus.denied => 'Audio access denied',
-      AudioPermissionStatus.permanentlyDenied => 'Turned off in Android settings',
+      AudioPermissionStatus.permanentlyDenied =>
+        'Turned off in Android settings',
       AudioPermissionStatus.notDetermined => 'Not requested yet',
     };
 
@@ -100,17 +101,18 @@ class SettingsPage extends StatelessWidget {
                   icon: Icons.refresh_rounded,
                   title: 'Rescan local music',
                   subtitle: '${lib.tracks.length} tracks discovered',
-                  onTap: () =>
-                      context.read<LibraryBloc>().add(const LibraryScanRequested()),
+                  onTap: () => context.read<LibraryBloc>().add(
+                    const LibraryScanRequested(),
+                  ),
                 ),
                 Divider(color: colors.divider, height: 1),
                 _SettingsTile(
                   icon: Icons.folder_outlined,
                   title: 'Storage & permissions',
                   subtitle: permissionLabel,
-                  onTap: () => context
-                      .read<LibraryBloc>()
-                      .add(const LibraryAppSettingsOpened()),
+                  onTap: () => context.read<LibraryBloc>().add(
+                    const LibraryAppSettingsOpened(),
+                  ),
                 ),
               ],
             ),
@@ -118,7 +120,10 @@ class SettingsPage extends StatelessWidget {
             _SettingsGroup(
               children: [
                 ListTile(
-                  leading: Icon(Icons.info_outline_rounded, color: colors.iconPrimary),
+                  leading: Icon(
+                    Icons.info_outline_rounded,
+                    color: colors.iconPrimary,
+                  ),
                   title: Text(
                     'Melora',
                     style: AppTypography.bodyMedium.copyWith(
@@ -149,7 +154,10 @@ class _SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.s20, bottom: AppSpacing.s8),
+      padding: const EdgeInsets.only(
+        top: AppSpacing.s20,
+        bottom: AppSpacing.s8,
+      ),
       child: Text(
         text,
         style: AppTypography.labelMedium.copyWith(
