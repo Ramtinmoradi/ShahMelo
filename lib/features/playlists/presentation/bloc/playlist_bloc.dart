@@ -187,13 +187,19 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
 
   Future<void> _onRename(PlaylistRenamed event, Emitter<PlaylistState> emit) async {
     if (event.name.trim().isEmpty) return;
-    await _renamePlaylist(playlistId: event.playlistId, name: event.name);
-    add(const PlaylistsLoaded());
+    await _runMutation(
+      emit,
+      'Unable to rename playlist.',
+      () => _renamePlaylist(playlistId: event.playlistId, name: event.name),
+    );
   }
 
   Future<void> _onDelete(PlaylistDeleted event, Emitter<PlaylistState> emit) async {
-    await _deletePlaylist(event.playlistId);
-    add(const PlaylistsLoaded());
+    await _runMutation(
+      emit,
+      'Unable to delete playlist.',
+      () => _deletePlaylist(event.playlistId),
+    );
   }
 
   Future<void> _onAddTracks(
@@ -201,22 +207,28 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     Emitter<PlaylistState> emit,
   ) async {
     if (event.tracks.isEmpty) return;
-    await _addTracksToPlaylist(
-      playlistId: event.playlistId,
-      tracks: event.tracks,
+    await _runMutation(
+      emit,
+      'Unable to add tracks to playlist.',
+      () => _addTracksToPlaylist(
+        playlistId: event.playlistId,
+        tracks: event.tracks,
+      ),
     );
-    add(const PlaylistsLoaded());
   }
 
   Future<void> _onRemoveTrack(
     PlaylistTrackRemoved event,
     Emitter<PlaylistState> emit,
   ) async {
-    await _removePlaylistTrack(
-      playlistId: event.playlistId,
-      trackId: event.trackId,
+    await _runMutation(
+      emit,
+      'Unable to remove track from playlist.',
+      () => _removePlaylistTrack(
+        playlistId: event.playlistId,
+        trackId: event.trackId,
+      ),
     );
-    add(const PlaylistsLoaded());
   }
 
   Future<void> _onReorder(
@@ -225,14 +237,47 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
   ) async {
     final playlist = state.findById(event.playlistId);
     if (playlist == null) return;
-    final ids = playlist.trackRefs.map((e) => e.trackId).toList();
+
+    final ids = playlist.trackRefs.map((track) => track.trackId).toList();
     if (event.oldIndex < 0 || event.oldIndex >= ids.length) return;
+    if (event.newIndex < 0 || event.newIndex >= ids.length) return;
+
     final moved = ids.removeAt(event.oldIndex);
     ids.insert(event.newIndex.clamp(0, ids.length), moved);
-    await _reorderPlaylistTracks(
-      playlistId: event.playlistId,
-      orderedTrackIds: ids,
+
+    await _runMutation(
+      emit,
+      'Unable to reorder playlist tracks.',
+      () => _reorderPlaylistTracks(
+        playlistId: event.playlistId,
+        orderedTrackIds: ids,
+      ),
     );
-    add(const PlaylistsLoaded());
   }
+
+  Future<void> _runMutation(
+    Emitter<PlaylistState> emit,
+    String errorMessage,
+    Future<void> Function() mutation,
+  ) async {
+    try {
+      await mutation();
+      final playlists = await _getPlaylists();
+      emit(
+        state.copyWith(
+          status: PlaylistStatus.loaded,
+          playlists: playlists,
+          clearError: true,
+        ),
+      );
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: PlaylistStatus.failure,
+          errorMessage: errorMessage,
+        ),
+      );
+    }
+  }
+}
 }
