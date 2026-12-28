@@ -1,10 +1,40 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:melora/core/platform/media_store_channel_contract.dart';
 import 'package:melora/core/utils/duration_formatter.dart';
+import 'package:melora/features/library/data/datasources/media_store_datasource.dart';
 import 'package:melora/features/library/data/models/track_model.dart';
 import 'package:melora/features/library/data/repositories/library_repository_impl.dart';
 import 'package:melora/features/playlists/presentation/bloc/playlist_bloc.dart';
 import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
+import 'package:melora/shared/domain/entities/track.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _FakeMediaStoreDataSource extends Fake implements MediaStoreDataSource {}
+
+Track _track({
+  required String id,
+  required String title,
+  required String artist,
+  required String album,
+  required String albumId,
+  required String artistId,
+}) {
+  return Track(
+    id: id,
+    contentUri: 'content://media/external/audio/media/$id',
+    title: title,
+    artist: artist,
+    album: album,
+    albumId: albumId,
+    artistId: artistId,
+    duration: const Duration(minutes: 3),
+    fileSize: 1024,
+    mimeType: 'audio/mpeg',
+    displayName: '$title.mp3',
+    relativePath: 'Music',
+    dateModifiedMs: 1700000000000,
+  );
+}
 
 void main() {
   group('TrackModel', () {
@@ -55,6 +85,58 @@ void main() {
 
       expect(first.artworkCacheKey, 'album:42');
       expect(second.artworkCacheKey, first.artworkCacheKey);
+    });
+  });
+
+  group('Library collection grouping', () {
+    test('groups artist albums in one pass without mixing artists', () {
+      final repository = LibraryRepositoryImpl(
+        dataSource: _FakeMediaStoreDataSource(),
+      );
+      final tracks = [
+        _track(
+          id: '1',
+          title: 'First Track',
+          artist: 'Artist A',
+          album: 'Album One',
+          albumId: '10',
+          artistId: '1',
+        ),
+        _track(
+          id: '2',
+          title: 'Second Track',
+          artist: 'Artist A',
+          album: 'Album One',
+          albumId: '10',
+          artistId: '1',
+        ),
+        _track(
+          id: '3',
+          title: 'Third Track',
+          artist: 'Artist A',
+          album: 'Album Two',
+          albumId: '20',
+          artistId: '1',
+        ),
+        _track(
+          id: '4',
+          title: 'Another Artist Track',
+          artist: 'Artist B',
+          album: 'Album One',
+          albumId: '10',
+          artistId: '2',
+        ),
+      ];
+
+      final artists = repository.groupArtists(tracks);
+
+      expect(artists.map((artist) => artist.name), ['Artist A', 'Artist B']);
+      expect(artists[0].albumCount, 2);
+      expect(artists[0].albums.map((album) => album.trackCount), [2, 1]);
+      expect(artists[0].albums.first.tracks.map((track) => track.artist).toSet(),
+          {'Artist A'});
+      expect(artists[1].albumCount, 1);
+      expect(artists[1].albums.single.trackCount, 1);
     });
   });
 

@@ -137,55 +137,78 @@ LibrarySnapshot _buildLibrarySnapshot(
 List<Album> _groupAlbums(List<Track> tracks) {
   final byAlbum = <String, List<Track>>{};
   for (final track in tracks) {
-    final key = track.albumId != '0'
-        ? 'id:${track.albumId}'
-        : 'meta:${track.album.toLowerCase()}|${track.artist.toLowerCase()}';
+    final key = _albumGroupingKey(track);
     byAlbum.putIfAbsent(key, () => <Track>[]).add(track);
   }
 
-  final albums = byAlbum.entries.map((entry) {
-    final keyedTracks =
-        entry.value
-            .map((track) => (track: track, title: track.title.toLowerCase()))
-            .toList()
-          ..sort((a, b) {
-            final numCmp = a.track.trackNumber.compareTo(b.track.trackNumber);
-            return numCmp != 0 ? numCmp : a.title.compareTo(b.title);
-          });
-    final albumTracks = keyedTracks
-        .map((entry) => entry.track)
-        .toList(growable: false);
-    final first = albumTracks.first;
-    return Album(
-      id: first.albumId != '0' ? first.albumId : entry.key,
-      title: first.album,
-      artist: first.artist,
-      tracks: albumTracks,
-      artworkContentUri: first.contentUri,
-    );
-  }).toList();
+  final albums = byAlbum.entries
+      .map((entry) => _createAlbum(entry.key, entry.value))
+      .toList(growable: false);
 
   return _sortByText(albums, (album) => album.title);
 }
 
+String _albumGroupingKey(Track track) {
+  if (track.albumId != '0') return 'id:${track.albumId}';
+  return 'meta:${track.album.toLowerCase()}|${track.artist.toLowerCase()}';
+}
+
+Album _createAlbum(String key, List<Track> tracks) {
+  final keyedTracks =
+      tracks
+          .map((track) => (track: track, title: track.title.toLowerCase()))
+          .toList()
+        ..sort((a, b) {
+          final numberComparison = a.track.trackNumber.compareTo(
+            b.track.trackNumber,
+          );
+          return numberComparison != 0
+              ? numberComparison
+              : a.title.compareTo(b.title);
+        });
+  final albumTracks = keyedTracks
+      .map((entry) => entry.track)
+      .toList(growable: false);
+  final first = albumTracks.first;
+
+  return Album(
+    id: first.albumId != '0' ? first.albumId : key,
+    title: first.album,
+    artist: first.artist,
+    tracks: albumTracks,
+    artworkContentUri: first.contentUri,
+  );
+}
+
 List<Artist> _groupArtists(List<Track> tracks) {
   final byArtist = <String, List<Track>>{};
+  final albumsByArtist = <String, Map<String, List<Track>>>{};
+
   for (final track in tracks) {
-    final key = track.artist.toLowerCase();
-    byArtist.putIfAbsent(key, () => <Track>[]).add(track);
+    final artistKey = track.artist.toLowerCase();
+    byArtist.putIfAbsent(artistKey, () => <Track>[]).add(track);
+    final albumKey = _albumGroupingKey(track);
+    albumsByArtist
+        .putIfAbsent(artistKey, () => <String, List<Track>>{})
+        .putIfAbsent(albumKey, () => <Track>[])
+        .add(track);
   }
 
   final artists = byArtist.entries.map((entry) {
     final artistTracks = _sortByText(entry.value, (track) => track.title);
     final first = artistTracks.first;
+    final artistAlbums = albumsByArtist[entry.key]!.entries
+        .map((albumEntry) => _createAlbum(albumEntry.key, albumEntry.value))
+        .toList(growable: false);
+
     return Artist(
       id: first.artistId != '0' ? first.artistId : entry.key,
       name: first.artist,
-      albums: _groupAlbums(artistTracks),
+      albums: _sortByText(artistAlbums, (album) => album.title),
       tracks: artistTracks,
       artworkContentUri: first.contentUri,
     );
-  }).toList();
+  }).toList(growable: false);
 
   return _sortByText(artists, (artist) => artist.name);
 }
