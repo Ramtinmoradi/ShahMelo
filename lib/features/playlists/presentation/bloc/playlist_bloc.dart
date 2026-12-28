@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:melora/features/playlists/data/datasources/playlist_local_datasource.dart';
+import 'package:melora/features/playlists/domain/usecases/playlist_usecases.dart';
 import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
 import 'package:melora/shared/domain/entities/track.dart';
 
@@ -104,8 +104,21 @@ class PlaylistState extends Equatable {
 }
 
 class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
-  PlaylistBloc({required PlaylistLocalDataSource dataSource})
-      : _dataSource = dataSource,
+  PlaylistBloc({
+    required GetPlaylistsUseCase getPlaylists,
+    required CreatePlaylistUseCase createPlaylist,
+    required RenamePlaylistUseCase renamePlaylist,
+    required DeletePlaylistUseCase deletePlaylist,
+    required AddTracksToPlaylistUseCase addTracksToPlaylist,
+    required RemovePlaylistTrackUseCase removePlaylistTrack,
+    required ReorderPlaylistTracksUseCase reorderPlaylistTracks,
+  })  : _getPlaylists = getPlaylists,
+        _createPlaylist = createPlaylist,
+        _renamePlaylist = renamePlaylist,
+        _deletePlaylist = deletePlaylist,
+        _addTracksToPlaylist = addTracksToPlaylist,
+        _removePlaylistTrack = removePlaylistTrack,
+        _reorderPlaylistTracks = reorderPlaylistTracks,
         super(const PlaylistState()) {
     on<PlaylistsLoaded>(_onLoad);
     on<PlaylistCreated>(_onCreate);
@@ -116,7 +129,13 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     on<PlaylistTracksReordered>(_onReorder);
   }
 
-  final PlaylistLocalDataSource _dataSource;
+  final GetPlaylistsUseCase _getPlaylists;
+  final CreatePlaylistUseCase _createPlaylist;
+  final RenamePlaylistUseCase _renamePlaylist;
+  final DeletePlaylistUseCase _deletePlaylist;
+  final AddTracksToPlaylistUseCase _addTracksToPlaylist;
+  final RemovePlaylistTrackUseCase _removePlaylistTrack;
+  final ReorderPlaylistTracksUseCase _reorderPlaylistTracks;
 
   static String? validatePlaylistInput({
     required String name,
@@ -130,7 +149,7 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
   Future<void> _onLoad(PlaylistsLoaded event, Emitter<PlaylistState> emit) async {
     emit(state.copyWith(status: PlaylistStatus.loading, clearError: true));
     try {
-      final playlists = await _dataSource.fetchAllPlaylists();
+      final playlists = await _getPlaylists();
       emit(state.copyWith(status: PlaylistStatus.loaded, playlists: playlists));
     } catch (_) {
       emit(
@@ -152,7 +171,7 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
       return;
     }
     try {
-      await _dataSource.createPlaylist(name: event.name, tracks: event.tracks);
+      await _createPlaylist(name: event.name, tracks: event.tracks);
       final playlists = await _dataSource.fetchAllPlaylists();
       emit(
         state.copyWith(
@@ -168,12 +187,12 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
 
   Future<void> _onRename(PlaylistRenamed event, Emitter<PlaylistState> emit) async {
     if (event.name.trim().isEmpty) return;
-    await _dataSource.renamePlaylist(playlistId: event.playlistId, name: event.name);
+    await _renamePlaylist(playlistId: event.playlistId, name: event.name);
     add(const PlaylistsLoaded());
   }
 
   Future<void> _onDelete(PlaylistDeleted event, Emitter<PlaylistState> emit) async {
-    await _dataSource.deletePlaylist(event.playlistId);
+    await _deletePlaylist(event.playlistId);
     add(const PlaylistsLoaded());
   }
 
@@ -182,7 +201,7 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     Emitter<PlaylistState> emit,
   ) async {
     if (event.tracks.isEmpty) return;
-    await _dataSource.addTracksToPlaylist(
+    await _addTracksToPlaylist(
       playlistId: event.playlistId,
       tracks: event.tracks,
     );
@@ -193,7 +212,7 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     PlaylistTrackRemoved event,
     Emitter<PlaylistState> emit,
   ) async {
-    await _dataSource.removeTrackFromPlaylist(
+    await _removePlaylistTrack(
       playlistId: event.playlistId,
       trackId: event.trackId,
     );
@@ -210,7 +229,7 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     if (event.oldIndex < 0 || event.oldIndex >= ids.length) return;
     final moved = ids.removeAt(event.oldIndex);
     ids.insert(event.newIndex.clamp(0, ids.length), moved);
-    await _dataSource.reorderTracks(
+    await _reorderPlaylistTracks(
       playlistId: event.playlistId,
       orderedTrackIds: ids,
     );
