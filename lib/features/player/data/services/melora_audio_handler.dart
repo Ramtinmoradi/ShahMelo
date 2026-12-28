@@ -1,20 +1,34 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
 import 'package:melora/shared/domain/entities/track.dart';
 
+typedef MediaArtworkLoader = Future<Uint8List?> Function(String contentUri);
+
 class MeloraAudioHandler extends BaseAudioHandler
     with QueueHandler, SeekHandler {
-  MeloraAudioHandler({AudioPlayer? audioPlayer})
-    : _player = audioPlayer ?? AudioPlayer() {
+  MeloraAudioHandler({
+    AudioPlayer? audioPlayer,
+    required MediaArtworkLoader artworkLoader,
+  }) : _player = audioPlayer ?? AudioPlayer(),
+       _artworkLoader = artworkLoader {
     _initAudioSession();
     _bindPlayerStreams();
   }
 
+  static const int _maxArtworkCacheFiles = 24;
+  static const String _artworkCacheFilePrefix = 'melora-artwork-';
+
   final AudioPlayer _player;
+  final MediaArtworkLoader _artworkLoader;
+  final Map<String, Future<String?>> _pendingArtworkLoads = {};
+  int _mediaItemUpdateSequence = 0;
   final List<Track> _queueTracks = <Track>[];
   final StreamController<String?> _errorController =
       StreamController<String?>.broadcast();
@@ -109,10 +123,12 @@ class MeloraAudioHandler extends BaseAudioHandler
     _player.currentIndexStream.listen((index) {
       if (index != null && index >= 0 && index < _queueTracks.length) {
         final track = _queueTracks[index];
-        mediaItem.add(_toMediaItem(track));
         _currentTrackController.add(track);
+        unawaited(_publishMediaItem(track));
       } else {
+        _mediaItemUpdateSequence++;
         _currentTrackController.add(null);
+        mediaItem.add(null);
       }
       _broadcastPlaybackState();
     });
@@ -141,6 +157,7 @@ class MeloraAudioHandler extends BaseAudioHandler
     _queueTracksController.add(currentQueue);
 
     if (tracks.isEmpty) {
+      _mediaItemUpdateSequence++;
       await _player.stop();
       await _player.clearAudioSources();
       _currentTrackController.add(null);
@@ -161,8 +178,8 @@ class MeloraAudioHandler extends BaseAudioHandler
     try {
       await _player.setAudioSources(sources, initialIndex: safeIndex);
       final active = tracks[safeIndex];
-      mediaItem.add(_toMediaItem(active));
       _currentTrackController.add(active);
+      unawaited(_publishMediaItem(active));
       if (autoPlay) {
         await play();
       }
@@ -195,6 +212,7 @@ class MeloraAudioHandler extends BaseAudioHandler
       await _player.removeAudioSourceAt(index);
     }
     if (_queueTracks.isEmpty) {
+      _mediaItemUpdateSequence++;
       await stop();
       await _player.clearAudioSources();
       _currentTrackController.add(null);
@@ -218,6 +236,7 @@ class MeloraAudioHandler extends BaseAudioHandler
   }
 
   Future<void> clearQueue() async {
+    _mediaItemUpdateSequence++;
     _queueTracks.clear();
     queue.add(const []);
     _queueTracksController.add(const []);
@@ -329,17 +348,99 @@ class MeloraAudioHandler extends BaseAudioHandler
     _broadcastPlaybackState();
   }
 
-  MediaItem _toMediaItem(Track track) {
+  Future<void> _publishMediaItem(Track track) async {
+    final updateSequence = ++_mediaItemUpdateSequence;
+    mediaItem.add(_toMediaItem(track));
+
+    final artworkFilePath = await _loadArtworkFile(track);
+    if (artworkFilePath == null ||
+        updateSequence != _mediaItemUpdateSequence ||
+        currentTrack?.id != track.id) {
+      return;
+    }
+
+    mediaItem.add(_toMediaItem(track, artworkFilePath: artworkFilePath));
+  }
+
+  Future<String?> _loadArtworkFile(Track track) async {
+    final cacheKey = '${track.id}-${track.dateModifiedMs}';
+    final pending = _pendingArtworkLoads.putIfAbsent(
+      cacheKey,
+      () => _writeArtworkFile(track, cacheKey),
+    );
+
+    try {
+      return await pending;
+    } finally {
+      if (identical(_pendingArtworkLoads[cacheKey], pending)) {
+        _pendingArtworkLoads.remove(cacheKey);
+      }
+    }
+  }
+
+  Future<String?> _writeArtworkFile(Track track, String cacheKey) async {
+    try {
+      final cacheDirectory = await getTemporaryDirectory();
+      await cacheDirectory.create(recursive: true);
+      final encodedKey = Uri.encodeComponent(cacheKey);
+      final file = File(
+        '${cacheDirectory.path}/$_artworkCacheFilePrefix$encodedKey.jpg',
+      );
+
+      if (await file.exists() && await file.length() > 0) {
+        await file.setLastModified(DateTime.now());
+        return file.path;
+      }
+
+      final bytes = await _artworkLoader(track.contentUri);
+      if (bytes == null || bytes.isEmpty) return null;
+
+      await file.writeAsBytes(bytes, flush: true);
+      await _trimArtworkCache(cacheDirectory);
+      return file.path;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _trimArtworkCache(Directory cacheDirectory) async {
+    final artworkFiles = await cacheDirectory
+        .list()
+        .where(
+          (entry) =>
+              entry is File &&
+              entry.uri.pathSegments.last.startsWith(_artworkCacheFilePrefix),
+        )
+        .cast<File>()
+        .toList();
+
+    if (artworkFiles.length <= _maxArtworkCacheFiles) return;
+
+    final modifiedAt = <File, DateTime>{};
+    for (final file in artworkFiles) {
+      modifiedAt[file] = await file.lastModified();
+    }
+    artworkFiles.sort(
+      (a, b) => modifiedAt[b]!.compareTo(modifiedAt[a]!),
+    );
+
+    for (final staleFile in artworkFiles.skip(_maxArtworkCacheFiles)) {
+      await staleFile.delete();
+    }
+  }
+
+  MediaItem _toMediaItem(Track track, {String? artworkFilePath}) {
     return MediaItem(
       id: track.id,
       title: track.title,
       artist: track.artist,
       album: track.album,
       duration: track.duration,
-      // MediaStore album-art URIs can exist without a decodable bitmap.
-      // Do not pass unverified artwork to audio_service; the UI loads artwork separately.
       artUri: null,
-      extras: {'contentUri': track.contentUri},
+      extras: {
+        'contentUri': track.contentUri,
+        if (artworkFilePath != null) 'artCacheFile': artworkFilePath,
+      },
     );
   }
 
@@ -385,6 +486,7 @@ class MeloraAudioHandler extends BaseAudioHandler
   }
 
   Future<void> dispose() async {
+    _mediaItemUpdateSequence++;
     await _interruptionSub?.cancel();
     await _noisySub?.cancel();
     await _errorController.close();

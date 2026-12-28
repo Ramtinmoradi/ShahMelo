@@ -1,3 +1,5 @@
+import 'package:melora/core/design_system/colors/app_colors.dart';
+
 import 'service_locator_imports.dart';
 
 final GetIt sl = GetIt.instance;
@@ -22,7 +24,9 @@ void _injectCore() {
 
 Future<void> _injectPlayer() async {
   final handler = await AudioService.init<MeloraAudioHandler>(
-    builder: () => MeloraAudioHandler(),
+    builder: () => MeloraAudioHandler(
+      artworkLoader: sl<LibraryRepository>().loadArtwork,
+    ),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'com.ramtinmoradiii.melora.channel.audio',
       androidNotificationChannelName: 'Melora Playback',
@@ -30,6 +34,9 @@ Future<void> _injectPlayer() async {
           'Local offline music playback controls',
       androidNotificationOngoing: true,
       androidStopForegroundOnPause: true,
+      notificationColor: AppColors.mono850,
+      artDownscaleWidth: 512,
+      artDownscaleHeight: 512,
     ),
   );
   sl.registerSingleton<MeloraAudioHandler>(handler);
