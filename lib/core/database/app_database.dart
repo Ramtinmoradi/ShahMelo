@@ -4,7 +4,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 class AppDatabase extends GeneratedDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
-  static const int currentSchemaVersion = 1;
+  static const int currentSchemaVersion = 2;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -41,10 +41,6 @@ class AppDatabase extends GeneratedDatabase {
             );
           ''');
           await customStatement('''
-            CREATE INDEX IF NOT EXISTS idx_playlist_tracks_order
-            ON playlist_tracks(playlist_id, position);
-          ''');
-          await customStatement('''
             CREATE TABLE IF NOT EXISTS favorites (
               track_id TEXT PRIMARY KEY,
               added_at_ms INTEGER NOT NULL,
@@ -66,11 +62,36 @@ class AppDatabase extends GeneratedDatabase {
               setting_value TEXT NOT NULL
             );
           ''');
+          await _createIndexes();
+        },
+        onUpgrade: (migrator, from, to) async {
+          if (from < 2 && to >= 2) {
+            await _createIndexes();
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON;');
         },
       );
+
+  Future<void> _createIndexes() async {
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_playlist_tracks_order
+      ON playlist_tracks(playlist_id, position);
+    ''');
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_playlists_updated_at
+      ON playlists(updated_at_ms DESC);
+    ''');
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_favorites_added_at
+      ON favorites(added_at_ms DESC);
+    ''');
+    await customStatement('''
+      CREATE INDEX IF NOT EXISTS idx_recently_played_at
+      ON recently_played(played_at_ms DESC);
+    ''');
+  }
 
   static QueryExecutor _openConnection() {
     return driftDatabase(name: 'melora_local_db');
