@@ -200,6 +200,7 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
     }
     if (_queueTracks.isEmpty) {
       await stop();
+      await _player.clearAudioSources();
       _currentTrackController.add(null);
       mediaItem.add(null);
     }
