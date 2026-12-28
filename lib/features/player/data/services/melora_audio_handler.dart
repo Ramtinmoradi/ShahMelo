@@ -146,6 +146,7 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
 
     if (tracks.isEmpty) {
       await _player.stop();
+      await _player.clearAudioSources();
       _currentTrackController.add(null);
       mediaItem.add(null);
       return;
@@ -162,8 +163,8 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
         .toList(growable: false);
 
     try {
-      await _player.setAudioSource(
-        ConcatenatingAudioSource(children: sources),
+      await _player.setAudioSources(
+        sources,
         initialIndex: safeIndex,
       );
       final active = tracks[safeIndex];
@@ -182,9 +183,8 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
     queue.add(_queueTracks.map(_toMediaItem).toList(growable: false));
     _queueTracksController.add(currentQueue);
 
-    final source = _player.audioSource;
-    if (source is ConcatenatingAudioSource) {
-      await source.add(
+    if (_player.audioSources.isNotEmpty) {
+      await _player.addAudioSource(
         AudioSource.uri(
           Uri.parse(track.contentUri),
           tag: _toMediaItem(track),
@@ -201,9 +201,8 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
     queue.add(_queueTracks.map(_toMediaItem).toList(growable: false));
     _queueTracksController.add(currentQueue);
 
-    final source = _player.audioSource;
-    if (source is ConcatenatingAudioSource && index < source.length) {
-      await source.removeAt(index);
+    if (index < _player.audioSources.length) {
+      await _player.removeAudioSourceAt(index);
     }
     if (_queueTracks.isEmpty) {
       await stop();
@@ -214,17 +213,16 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
 
   Future<void> reorderQueue(int oldIndex, int newIndex) async {
     if (oldIndex < 0 || oldIndex >= _queueTracks.length) return;
-    final adjustedNew = newIndex > oldIndex ? newIndex - 1 : newIndex;
-    if (adjustedNew < 0 || adjustedNew >= _queueTracks.length) return;
+    if (newIndex < 0 || newIndex >= _queueTracks.length) return;
 
     final moved = _queueTracks.removeAt(oldIndex);
-    _queueTracks.insert(adjustedNew, moved);
+    _queueTracks.insert(newIndex, moved);
     queue.add(_queueTracks.map(_toMediaItem).toList(growable: false));
     _queueTracksController.add(currentQueue);
 
-    final source = _player.audioSource;
-    if (source is ConcatenatingAudioSource) {
-      await source.move(oldIndex, adjustedNew);
+    if (oldIndex < _player.audioSources.length &&
+        newIndex < _player.audioSources.length) {
+      await _player.moveAudioSource(oldIndex, newIndex);
     }
   }
 
@@ -233,6 +231,7 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
     queue.add(const []);
     _queueTracksController.add(const []);
     await stop();
+    await _player.clearAudioSources();
     _currentTrackController.add(null);
     mediaItem.add(null);
   }
