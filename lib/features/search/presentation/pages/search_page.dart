@@ -75,7 +75,7 @@ class _SearchPageState extends State<SearchPage> {
       body: BlocBuilder<SearchCubit, SearchState>(
         builder: (context, state) {
           if (!state.hasQuery) {
-            return EmptyStateWidget(
+            return const EmptyStateWidget(
               icon: Icons.search_rounded,
               title: 'Search local music',
               message: 'Find songs, albums, and artists stored on your device.',
