@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:melora/core/database/app_database.dart';
@@ -71,7 +72,9 @@ void main() {
       expect(indexNames, contains('idx_playlists_updated_at'));
       expect(indexNames, contains('idx_favorites_added_at'));
       expect(indexNames, contains('idx_recently_played_at'));
-      final schemaVersion = await database.customSelect('PRAGMA user_version').getSingle();
+      final schemaVersion = await database
+          .customSelect('PRAGMA user_version')
+          .getSingle();
       expect(schemaVersion.read<int>('user_version'), 2);
     } finally {
       await database.close();
