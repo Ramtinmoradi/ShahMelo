@@ -1,5 +1,5 @@
-import 'package:melora/features/favorites/domain/repositories/favorites_repository.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/favorites/domain/repositories/favorites_repository.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class GetFavoriteIdsUseCase {
   const GetFavoriteIdsUseCase(this._repository);

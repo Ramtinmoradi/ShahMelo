@@ -1,4 +1,4 @@
-package com.ramtinmoradiii.melora
+package com.ramtinmoradiii.shahmelo
 
 import android.os.Handler
 import android.os.Looper
@@ -19,8 +19,8 @@ class MediaStoreChannel(
 ) : MethodChannel.MethodCallHandler, EventChannel.StreamHandler {
 
     companion object {
-        const val METHOD_CHANNEL_NAME = "melora/media_store"
-        const val PROGRESS_CHANNEL_NAME = "melora/media_store/scan_progress"
+        const val METHOD_CHANNEL_NAME = "shahmelo/media_store"
+        const val PROGRESS_CHANNEL_NAME = "shahmelo/media_store/scan_progress"
 
         const val METHOD_CHECK_PERMISSION = "checkAudioPermission"
         const val METHOD_REQUEST_PERMISSION = "requestAudioPermission"

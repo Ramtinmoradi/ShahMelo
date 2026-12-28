@@ -1,23 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/app/router/app_routes.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/utils/duration_formatter.dart';
-import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
-import 'package:melora/features/settings/presentation/bloc/settings_cubit.dart';
-import 'package:melora/features/sleep_timer/presentation/bloc/sleep_timer_cubit.dart';
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/app/router/app_routes.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/utils/duration_formatter.dart';
+import 'package:shahmelo/features/library/presentation/bloc/library_bloc.dart';
+import 'package:shahmelo/features/settings/presentation/bloc/settings_cubit.dart';
+import 'package:shahmelo/features/sleep_timer/presentation/bloc/sleep_timer_cubit.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     final settings = context.watch<SettingsCubit>().state;
     final timer = context.watch<SleepTimerCubit>().state;
     final lib = context.watch<LibraryBloc>().state;
@@ -125,7 +125,7 @@ class SettingsPage extends StatelessWidget {
                     color: colors.iconPrimary,
                   ),
                   title: Text(
-                    'Melora',
+                    'Shahmelo',
                     style: AppTypography.bodyMedium.copyWith(
                       color: colors.textPrimary,
                     ),
@@ -161,7 +161,7 @@ class _SectionLabel extends StatelessWidget {
       child: Text(
         text,
         style: AppTypography.labelMedium.copyWith(
-          color: context.meloraColors.textSecondary,
+          color: context.shahmeloColors.textSecondary,
           letterSpacing: 0.6,
         ),
       ),
@@ -176,7 +176,7 @@ class _SettingsGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: context.meloraColors.surface,
+      color: context.shahmeloColors.surface,
       borderRadius: AppRadius.mdRadius,
       clipBehavior: Clip.antiAlias,
       child: Column(children: children),
@@ -199,7 +199,7 @@ class _SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     return ListTile(
       leading: Icon(icon, color: colors.iconPrimary),
       title: Text(

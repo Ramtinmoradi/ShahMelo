@@ -1,7 +1,7 @@
-import 'package:melora/features/playlists/data/datasources/playlist_local_datasource.dart';
-import 'package:melora/features/playlists/domain/repositories/playlist_repository.dart';
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/playlists/data/datasources/playlist_local_datasource.dart';
+import 'package:shahmelo/features/playlists/domain/repositories/playlist_repository.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class PlaylistRepositoryImpl implements PlaylistRepository {
   const PlaylistRepositoryImpl({required PlaylistLocalDataSource dataSource})

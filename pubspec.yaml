@@ -1,4 +1,4 @@
-name: melora
+name: shahmelo
 description: Offline-first local Android music player built with Feature-First Clean Architecture.
 publish_to: "none"
 version: 0.0.1+1

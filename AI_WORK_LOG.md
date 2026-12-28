@@ -4,7 +4,7 @@
 
 ### Scope
 
-Applied the Coach project engineering rules to Melora without changing the
+Applied the Coach project engineering rules to Shahmelo without changing the
 approved Now Playing or Mini Player layout.
 
 ### Completed changes

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/design_system/widgets/app_buttons.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/widgets/app_buttons.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   const EmptyStateWidget({
@@ -27,7 +27,7 @@ class EmptyStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.s24),
@@ -121,7 +121,7 @@ class LoadingStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.s24),
@@ -147,11 +147,11 @@ class LoadingStateWidget extends StatelessWidget {
   }
 }
 
-Future<T?> showMeloraBottomSheet<T>({
+Future<T?> showShahmeloBottomSheet<T>({
   required BuildContext context,
   required Widget child,
 }) {
-  final colors = context.meloraColors;
+  final colors = context.shahmeloColors;
   return showModalBottomSheet<T>(
     context: context,
     backgroundColor: colors.surfaceElevated,

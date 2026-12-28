@@ -1,16 +1,16 @@
 import 'dart:isolate';
 import 'dart:typed_data';
 
-import 'package:melora/core/error/exceptions.dart';
-import 'package:melora/core/platform/media_store_channel_contract.dart';
-import 'package:melora/features/library/data/datasources/media_store_datasource.dart';
-import 'package:melora/features/library/data/models/track_model.dart';
-import 'package:melora/features/library/domain/entities/scan_progress.dart';
-import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/shared/domain/entities/library_collections.dart';
-import 'package:melora/shared/domain/entities/library_snapshot.dart';
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/core/error/exceptions.dart';
+import 'package:shahmelo/core/platform/media_store_channel_contract.dart';
+import 'package:shahmelo/features/library/data/datasources/media_store_datasource.dart';
+import 'package:shahmelo/features/library/data/models/track_model.dart';
+import 'package:shahmelo/features/library/domain/entities/scan_progress.dart';
+import 'package:shahmelo/features/library/domain/repositories/library_repository.dart';
+import 'package:shahmelo/shared/domain/entities/library_collections.dart';
+import 'package:shahmelo/shared/domain/entities/library_snapshot.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class LibraryRepositoryImpl implements LibraryRepository {
   const LibraryRepositoryImpl({required MediaStoreDataSource dataSource})

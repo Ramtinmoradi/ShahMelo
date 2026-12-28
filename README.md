@@ -1,6 +1,6 @@
-# Melora
+# Shahmelo
 
-Melora is an offline-first Android music player built with Flutter and Kotlin.
+Shahmelo is an offline-first Android music player built with Flutter and Kotlin.
 It discovers audio stored on the device through Android MediaStore and plays
 local files without requiring an account, streaming service, or network
 connection.
@@ -39,7 +39,7 @@ flutter pub get
 flutter run
 ```
 
-Melora asks only for the Android audio-library permission required to discover
+Shahmelo asks only for the Android audio-library permission required to discover
 local music. It does not request broad all-files access.
 
 ## Quality checks

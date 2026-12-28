@@ -1,5 +1,5 @@
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 abstract interface class PlaylistRepository {
   Future<List<Playlist>> getPlaylists();

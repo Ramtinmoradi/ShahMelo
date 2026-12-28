@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/core/design_system/colors/app_colors.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/features/settings/presentation/bloc/settings_cubit.dart';
+import 'package:shahmelo/core/design_system/colors/app_colors.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/features/settings/presentation/bloc/settings_cubit.dart';
 
 class AppearanceSettingsPage extends StatelessWidget {
   const AppearanceSettingsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     final settings = context.watch<SettingsCubit>().state;
     final followSystem = settings.themeMode == ThemeMode.system;
 
@@ -143,7 +143,7 @@ class _ThemePreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     return Material(
       color: colors.surface,
       borderRadius: AppRadius.mdRadius,

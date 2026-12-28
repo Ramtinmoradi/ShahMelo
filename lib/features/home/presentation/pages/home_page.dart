@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/app/router/app_routes.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/design_system/widgets/app_buttons.dart';
-import 'package:melora/core/design_system/widgets/artwork_widget.dart';
-import 'package:melora/core/design_system/widgets/melora_logo_mark.dart';
-import 'package:melora/core/utils/duration_formatter.dart';
-import 'package:melora/features/favorites/presentation/bloc/favorites_cubit.dart';
-import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
-import 'package:melora/features/library/presentation/widgets/library_state_views.dart';
-import 'package:melora/features/player/presentation/bloc/player_bloc.dart';
-import 'package:melora/features/playlists/presentation/bloc/playlist_bloc.dart';
+import 'package:shahmelo/app/router/app_routes.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/widgets/app_buttons.dart';
+import 'package:shahmelo/core/design_system/widgets/artwork_widget.dart';
+import 'package:shahmelo/core/design_system/widgets/shahmelo_logo_mark.dart';
+import 'package:shahmelo/core/utils/duration_formatter.dart';
+import 'package:shahmelo/features/favorites/presentation/bloc/favorites_cubit.dart';
+import 'package:shahmelo/features/library/domain/repositories/library_repository.dart';
+import 'package:shahmelo/features/library/presentation/bloc/library_bloc.dart';
+import 'package:shahmelo/features/library/presentation/widgets/library_state_views.dart';
+import 'package:shahmelo/features/player/presentation/bloc/player_bloc.dart';
+import 'package:shahmelo/features/playlists/presentation/bloc/playlist_bloc.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.libraryRepository});
@@ -24,7 +24,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
 
     return Scaffold(
       body: SafeArea(
@@ -54,10 +54,10 @@ class HomePage extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        const MeloraLogoMark(size: 24),
+                        const ShahmeloLogoMark(size: 24),
                         const SizedBox(width: AppSpacing.s12),
                         Text(
-                          'Melora',
+                          'Shahmelo',
                           style: AppTypography.headlineLarge.copyWith(
                             color: colors.textPrimary,
                           ),
@@ -283,7 +283,7 @@ class _LibrarySummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     return Material(
       color: colors.surface,
       borderRadius: AppRadius.mdRadius,
@@ -348,7 +348,7 @@ class _PlaylistShortcutCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     return Material(
       color: colors.surface,
       borderRadius: AppRadius.mdRadius,

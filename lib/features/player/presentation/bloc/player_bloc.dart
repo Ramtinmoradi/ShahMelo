@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
-import 'package:melora/features/player/domain/repositories/player_repository.dart';
-import 'package:melora/features/player/domain/usecases/player_usecases.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/player/domain/entities/repeat_mode_option.dart';
+import 'package:shahmelo/features/player/domain/repositories/player_repository.dart';
+import 'package:shahmelo/features/player/domain/usecases/player_usecases.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 sealed class PlayerEvent extends Equatable {
   const PlayerEvent();

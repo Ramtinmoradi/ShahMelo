@@ -1,14 +1,14 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:melora/core/error/exceptions.dart';
-import 'package:melora/features/library/domain/entities/scan_progress.dart';
-import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/features/library/domain/usecases/library_usecases.dart';
-import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
-import 'package:melora/features/search/presentation/bloc/search_cubit.dart';
-import 'package:melora/shared/domain/entities/library_snapshot.dart';
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/core/error/exceptions.dart';
+import 'package:shahmelo/features/library/domain/entities/scan_progress.dart';
+import 'package:shahmelo/features/library/domain/repositories/library_repository.dart';
+import 'package:shahmelo/features/library/domain/usecases/library_usecases.dart';
+import 'package:shahmelo/features/library/presentation/bloc/library_bloc.dart';
+import 'package:shahmelo/features/search/presentation/bloc/search_cubit.dart';
+import 'package:shahmelo/shared/domain/entities/library_snapshot.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockLibraryRepository extends Mock implements LibraryRepository {}

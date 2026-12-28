@@ -94,6 +94,6 @@ class AppDatabase extends GeneratedDatabase {
   }
 
   static QueryExecutor _openConnection() {
-    return driftDatabase(name: 'melora_local_db');
+    return driftDatabase(name: 'shahmelo_local_db');
   }
 }

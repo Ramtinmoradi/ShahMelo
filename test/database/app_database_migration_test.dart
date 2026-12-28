@@ -3,12 +3,12 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:melora/core/database/app_database.dart';
+import 'package:shahmelo/core/database/app_database.dart';
 
 void main() {
   test('upgrades schema version 1 without losing persisted data', () async {
     final directory = await Directory.systemTemp.createTemp(
-      'melora_db_migration',
+      'shahmelo_db_migration',
     );
     final file = File('${directory.path}/legacy.db');
     var database = AppDatabase(NativeDatabase(file));

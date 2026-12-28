@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:melora/features/favorites/domain/usecases/favorites_usecases.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/favorites/domain/usecases/favorites_usecases.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class FavoritesState extends Equatable {
   const FavoritesState({this.favoriteIds = const {}});

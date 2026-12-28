@@ -1,4 +1,4 @@
-package com.ramtinmoradiii.melora
+package com.ramtinmoradiii.shahmelo
 
 import android.Manifest
 import android.app.Activity
@@ -15,7 +15,7 @@ class AudioPermissionManager(private val activity: Activity) {
 
     companion object {
         const val REQUEST_CODE_AUDIO_PERMISSION = 4102
-        private const val PREFS_NAME = "melora_permission_prefs"
+        private const val PREFS_NAME = "shahmelo_permission_prefs"
         private const val KEY_AUDIO_PERMISSION_REQUESTED = "audio_permission_requested"
 
         const val STATUS_GRANTED = "granted"

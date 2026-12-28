@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/design_system/widgets/app_buttons.dart';
-import 'package:melora/core/design_system/widgets/track_tile.dart';
-import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
-import 'package:melora/features/playlists/presentation/bloc/playlist_bloc.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/widgets/app_buttons.dart';
+import 'package:shahmelo/core/design_system/widgets/track_tile.dart';
+import 'package:shahmelo/features/library/domain/repositories/library_repository.dart';
+import 'package:shahmelo/features/library/presentation/bloc/library_bloc.dart';
+import 'package:shahmelo/features/playlists/presentation/bloc/playlist_bloc.dart';
 
 class CreatePlaylistPage extends StatefulWidget {
   const CreatePlaylistPage({super.key, required this.libraryRepository});
@@ -58,7 +58,7 @@ class _CreatePlaylistPageState extends State<CreatePlaylistPage> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     final allTracks = context.watch<LibraryBloc>().state.tracks;
     final query = _searchController.text.trim().toLowerCase();
     final filtered = query.isEmpty

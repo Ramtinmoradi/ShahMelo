@@ -1,5 +1,5 @@
-import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/player/domain/entities/repeat_mode_option.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 abstract interface class PlayerRepository {
   List<Track> get currentQueue;

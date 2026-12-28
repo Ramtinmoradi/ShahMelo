@@ -1,6 +1,6 @@
 # Implementation Report
 
-- **Project:** Melora offline Android music player.
+- **Project:** Shahmelo offline Android music player.
 - **Architecture:** Feature-first Clean Architecture, BLoC/Cubit, GetIt,
   Repository contracts, and UseCases.
 - **Platforms:** Flutter/Dart UI with Kotlin Android MediaStore integration.

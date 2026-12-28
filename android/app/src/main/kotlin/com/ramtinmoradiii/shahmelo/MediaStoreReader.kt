@@ -1,4 +1,4 @@
-package com.ramtinmoradiii.melora
+package com.ramtinmoradiii.shahmelo
 
 import android.content.ContentUris
 import android.content.Context

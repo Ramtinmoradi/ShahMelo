@@ -1,4 +1,4 @@
-import 'package:melora/features/settings/domain/entities/user_settings.dart';
+import 'package:shahmelo/features/settings/domain/entities/user_settings.dart';
 
 abstract interface class SettingsRepository {
   Future<UserSettings> loadSettings();

@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
-import 'package:melora/core/error/exceptions.dart';
-import 'package:melora/core/platform/media_store_channel_contract.dart';
+import 'package:shahmelo/core/error/exceptions.dart';
+import 'package:shahmelo/core/platform/media_store_channel_contract.dart';
 
 class ScanProgressEvent {
   const ScanProgressEvent({

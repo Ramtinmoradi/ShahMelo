@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
 
-class MeloraLogoMark extends StatelessWidget {
-  const MeloraLogoMark({super.key, this.size = 24, this.color});
+class ShahmeloLogoMark extends StatelessWidget {
+  const ShahmeloLogoMark({super.key, this.size = 24, this.color});
 
   final double size;
   final Color? color;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     return SizedBox(
       width: size,
       height: size,

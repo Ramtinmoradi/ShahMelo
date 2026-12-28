@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
-import 'package:melora/core/database/app_database.dart';
-import 'package:melora/features/settings/domain/entities/user_settings.dart';
-import 'package:melora/features/settings/domain/repositories/settings_repository.dart';
+import 'package:shahmelo/core/database/app_database.dart';
+import 'package:shahmelo/features/settings/domain/entities/user_settings.dart';
+import 'package:shahmelo/features/settings/domain/repositories/settings_repository.dart';
 
 class SettingsRepositoryImpl implements SettingsRepository {
   const SettingsRepositoryImpl({required AppDatabase database})

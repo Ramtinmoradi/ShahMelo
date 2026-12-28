@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class Album extends Equatable {
   const Album({

@@ -1,20 +1,20 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:melora/app/router/app_routes.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/design_system/widgets/app_buttons.dart';
-import 'package:melora/core/design_system/widgets/artwork_widget.dart';
-import 'package:melora/core/utils/duration_formatter.dart';
-import 'package:melora/features/favorites/presentation/bloc/favorites_cubit.dart';
-import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
-import 'package:melora/features/player/presentation/bloc/player_bloc.dart';
-import 'package:melora/features/player/presentation/widgets/track_options_sheet.dart';
-import 'package:melora/features/sleep_timer/presentation/bloc/sleep_timer_cubit.dart';
+import 'package:shahmelo/app/router/app_routes.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/widgets/app_buttons.dart';
+import 'package:shahmelo/core/design_system/widgets/artwork_widget.dart';
+import 'package:shahmelo/core/utils/duration_formatter.dart';
+import 'package:shahmelo/features/favorites/presentation/bloc/favorites_cubit.dart';
+import 'package:shahmelo/features/library/domain/repositories/library_repository.dart';
+import 'package:shahmelo/features/player/domain/entities/repeat_mode_option.dart';
+import 'package:shahmelo/features/player/presentation/bloc/player_bloc.dart';
+import 'package:shahmelo/features/player/presentation/widgets/track_options_sheet.dart';
+import 'package:shahmelo/features/sleep_timer/presentation/bloc/sleep_timer_cubit.dart';
 
 /// Protected Screen: matches `08_now_playing_light` / `08_now_playing_dark`.
 /// Do not alter layout hierarchy, artwork proportions, transport controls, or spacing.
@@ -25,7 +25,7 @@ class NowPlayingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
 
     return Scaffold(
       backgroundColor: colors.background,

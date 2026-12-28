@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:melora/core/design_system/colors/app_colors.dart';
+import 'package:shahmelo/core/design_system/colors/app_colors.dart';
 
 @immutable
-class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
-  const MeloraThemeExtension({
+class ShahmeloThemeExtension extends ThemeExtension<ShahmeloThemeExtension> {
+  const ShahmeloThemeExtension({
     required this.background, required this.surface, required this.surfaceElevated,
     required this.surfaceSubtle, required this.surfaceSecondary, required this.primary,
     required this.onPrimary, required this.brandTealSoft, required this.brandTealMist,
@@ -19,7 +19,7 @@ class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
   final Color textPrimary, textSecondary, textTertiary, iconPrimary, iconSecondary;
   final Color divider, borderStrong, progressActive, progressTrack, navSelected, navUnselected;
 
-  static const light = MeloraThemeExtension(
+  static const light = ShahmeloThemeExtension(
     background: AppColors.lightBackground, surface: AppColors.lightSurface,
     surfaceElevated: AppColors.lightSurfaceElevated, surfaceSubtle: AppColors.lightSurfaceSubtle,
     surfaceSecondary: AppColors.lightSurfaceSecondary, primary: AppColors.lightPrimary,
@@ -33,7 +33,7 @@ class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
     navSelected: AppColors.lightNavSelected, navUnselected: AppColors.lightNavUnselected,
   );
 
-  static const dark = MeloraThemeExtension(
+  static const dark = ShahmeloThemeExtension(
     background: AppColors.darkBackground, surface: AppColors.darkSurface,
     surfaceElevated: AppColors.darkSurfaceElevated, surfaceSubtle: AppColors.darkSurfaceSubtle,
     surfaceSecondary: AppColors.darkSurfaceSecondary, primary: AppColors.darkPrimary,
@@ -48,14 +48,14 @@ class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
   );
 
   @override
-  MeloraThemeExtension copyWith({
+  ShahmeloThemeExtension copyWith({
     Color? background, Color? surface, Color? surfaceElevated, Color? surfaceSubtle,
     Color? surfaceSecondary, Color? primary, Color? onPrimary, Color? brandTealSoft,
     Color? brandTealMist, Color? accentCoral, Color? accentSand, Color? textPrimary,
     Color? textSecondary, Color? textTertiary, Color? iconPrimary, Color? iconSecondary,
     Color? divider, Color? borderStrong, Color? progressActive, Color? progressTrack,
     Color? navSelected, Color? navUnselected,
-  }) => MeloraThemeExtension(
+  }) => ShahmeloThemeExtension(
     background: background ?? this.background, surface: surface ?? this.surface,
     surfaceElevated: surfaceElevated ?? this.surfaceElevated,
     surfaceSubtle: surfaceSubtle ?? this.surfaceSubtle,
@@ -73,9 +73,9 @@ class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
   );
 
   @override
-  MeloraThemeExtension lerp(covariant MeloraThemeExtension? other, double t) {
+  ShahmeloThemeExtension lerp(covariant ShahmeloThemeExtension? other, double t) {
     if (other == null) return this;
-    return MeloraThemeExtension(
+    return ShahmeloThemeExtension(
       background: Color.lerp(background, other.background, t)!,
       surface: Color.lerp(surface, other.surface, t)!,
       surfaceElevated: Color.lerp(surfaceElevated, other.surfaceElevated, t)!,
@@ -102,7 +102,7 @@ class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
   }
 }
 
-extension MeloraThemeContext on BuildContext {
-  MeloraThemeExtension get meloraColors =>
-      Theme.of(this).extension<MeloraThemeExtension>() ?? MeloraThemeExtension.light;
+extension ShahmeloThemeContext on BuildContext {
+  ShahmeloThemeExtension get shahmeloColors =>
+      Theme.of(this).extension<ShahmeloThemeExtension>() ?? ShahmeloThemeExtension.light;
 }

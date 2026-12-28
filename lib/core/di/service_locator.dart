@@ -1,4 +1,4 @@
-import 'package:melora/core/design_system/colors/app_colors.dart';
+import 'package:shahmelo/core/design_system/colors/app_colors.dart';
 
 import 'service_locator_imports.dart';
 
@@ -23,12 +23,12 @@ void _injectCore() {
 }
 
 Future<void> _injectPlayer() async {
-  final handler = await AudioService.init<MeloraAudioHandler>(
+  final handler = await AudioService.init<ShahmeloAudioHandler>(
     builder: () =>
-        MeloraAudioHandler(artworkLoader: sl<LibraryRepository>().loadArtwork),
+        ShahmeloAudioHandler(artworkLoader: sl<LibraryRepository>().loadArtwork),
     config: const AudioServiceConfig(
-      androidNotificationChannelId: 'com.ramtinmoradiii.melora.channel.audio',
-      androidNotificationChannelName: 'Melora Playback',
+      androidNotificationChannelId: 'com.ramtinmoradiii.shahmelo.channel.audio',
+      androidNotificationChannelName: 'Shahmelo Playback',
       androidNotificationChannelDescription:
           'Local offline music playback controls',
       androidNotificationOngoing: true,
@@ -38,10 +38,10 @@ Future<void> _injectPlayer() async {
       artDownscaleHeight: 512,
     ),
   );
-  sl.registerSingleton<MeloraAudioHandler>(handler);
+  sl.registerSingleton<ShahmeloAudioHandler>(handler);
 
   sl.registerLazySingleton<PlayerRepository>(
-    () => PlayerRepositoryImpl(audioHandler: sl<MeloraAudioHandler>()),
+    () => PlayerRepositoryImpl(audioHandler: sl<ShahmeloAudioHandler>()),
   );
   sl.registerLazySingleton<PlayQueueUseCase>(
     () => PlayQueueUseCase(sl<PlayerRepository>()),

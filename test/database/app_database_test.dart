@@ -1,8 +1,8 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:melora/core/database/app_database.dart';
-import 'package:melora/features/playlists/data/datasources/playlist_local_datasource.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/core/database/app_database.dart';
+import 'package:shahmelo/features/playlists/data/datasources/playlist_local_datasource.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 Track _track(String id, String title) => Track(
   id: id,

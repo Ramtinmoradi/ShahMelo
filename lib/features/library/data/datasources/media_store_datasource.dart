@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
-import 'package:melora/core/database/app_database.dart';
-import 'package:melora/core/platform/media_store_platform_adapter.dart';
+import 'package:shahmelo/core/database/app_database.dart';
+import 'package:shahmelo/core/platform/media_store_platform_adapter.dart';
 
 class MediaStoreDataSource {
   const MediaStoreDataSource({

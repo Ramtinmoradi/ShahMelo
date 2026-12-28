@@ -1,4 +1,4 @@
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class TrackModel {
   const TrackModel._();

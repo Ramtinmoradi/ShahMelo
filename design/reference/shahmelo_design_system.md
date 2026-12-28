@@ -1,17 +1,17 @@
 ---
-name: "Melora Design System"
+name: "Shahmelo Design System"
 description: "Monochromatic, minimal, offline-first Android music player design system with balanced Light and Dark themes."
 ---
 
 ## Overview
 
-Melora is an offline-first local music player for Android smartphones. Its visual identity combines **Balanced Premium + Minimal Modern + Monochrome** principles: content-first hierarchy, crisp DM Sans typography, disciplined 8-point spacing, and a strictly monochromatic grayscale interface that lets local album artwork stand out naturally.
+Shahmelo is an offline-first local music player for Android smartphones. Its visual identity combines **Balanced Premium + Minimal Modern + Monochrome** principles: content-first hierarchy, crisp DM Sans typography, disciplined 8-point spacing, and a strictly monochromatic grayscale interface that lets local album artwork stand out naturally.
 
-The brand personality is minimal, premium, elegant, calm, modern, and reliable. The Melora mark pairs a minimal 4-bar audio waveform emblem with a clean geometric wordmark—rendered in pure black (`#0C0C0C`) on light surfaces and pure white (`#FCFCFC`) on dark surfaces, never with gradients.
+The brand personality is minimal, premium, elegant, calm, modern, and reliable. The Shahmelo mark pairs a minimal 4-bar audio waveform emblem with a clean geometric wordmark—rendered in pure black (`#0C0C0C`) on light surfaces and pure white (`#FCFCFC`) on dark surfaces, never with gradients.
 
 ## Colors
 
-Melora uses a strictly monochromatic grayscale palette (`Mono 0` through `Mono 1000`). Both Light and Dark themes are crafted independently with equal precision—Light mode uses warm-neutral canvas contrast (`#F7F7F7` canvas with `#FFFFFF` elevated surfaces), while Dark mode uses deep charcoal surfaces (`#0C0C0C` canvas, `#181818` surface, `#242424` elevated) rather than pure `#000000` halation.
+Shahmelo uses a strictly monochromatic grayscale palette (`Mono 0` through `Mono 1000`). Both Light and Dark themes are crafted independently with equal precision—Light mode uses warm-neutral canvas contrast (`#F7F7F7` canvas with `#FFFFFF` elevated surfaces), while Dark mode uses deep charcoal surfaces (`#0C0C0C` canvas, `#181818` surface, `#242424` elevated) rather than pure `#000000` halation.
 
 Album artwork discovered from the user's device retains its original colors; all application chrome, controls, icons, navigation, and typography remain strictly monochromatic.
 
@@ -135,7 +135,7 @@ typography:
 
 ## Layout & Spacing
 
-Melora is designed Android-first for a primary `393 × 852 px` viewport, with fluid responsive layouts adaptable to `360 × 800 px` and `412 × 915 px`. Horizontal page padding is `16px` (`space-16`) or `20px` (`space-20`), with an Android status bar (`28px`–`32px` safe top inset) and system gesture navigation bar (`20px`–`24px` bottom inset). Touch targets are a minimum of `44px × 44px` (`48px` for primary controls).
+Shahmelo is designed Android-first for a primary `393 × 852 px` viewport, with fluid responsive layouts adaptable to `360 × 800 px` and `412 × 915 px`. Horizontal page padding is `16px` (`space-16`) or `20px` (`space-20`), with an Android status bar (`28px`–`32px` safe top inset) and system gesture navigation bar (`20px`–`24px` bottom inset). Touch targets are a minimum of `44px × 44px` (`48px` for primary controls).
 
 ```yaml
 spacing:
@@ -157,7 +157,7 @@ Hierarchy relies on tonal surface separation (`background` → `surface` → `su
 
 ## Shapes
 
-Melora uses a simplified, restrained corner radius scale for all ordinary non-player UI components:
+Shahmelo uses a simplified, restrained corner radius scale for all ordinary non-player UI components:
 
 - **Song artwork, small controls, input fields**: `8px` (`rounded-sm`)
 - **Standard cards & grouped lists**: `12px` (`rounded-md`)

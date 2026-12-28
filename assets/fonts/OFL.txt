@@ -13,4 +13,4 @@ Bundle the following static TTF binaries locally into assets/fonts/:
 Note: In this offline sandbox environment, outbound internet downloads are disabled,
 so the TTF binaries cannot be fetched automatically here. Obtain them from the
 official Google Fonts DM Sans release (SIL OFL 1.1) before running `flutter build`.
-No runtime network font fetching is configured anywhere in Melora.
+No runtime network font fetching is configured anywhere in Shahmelo.

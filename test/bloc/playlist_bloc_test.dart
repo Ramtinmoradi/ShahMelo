@@ -1,7 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:melora/features/playlists/domain/usecases/playlist_usecases.dart';
-import 'package:melora/features/playlists/presentation/bloc/playlist_bloc.dart';
+import 'package:shahmelo/features/playlists/domain/usecases/playlist_usecases.dart';
+import 'package:shahmelo/features/playlists/presentation/bloc/playlist_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockGetPlaylistsUseCase extends Mock implements GetPlaylistsUseCase {}
