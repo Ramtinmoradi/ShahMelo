@@ -26,7 +26,7 @@ class MeloraAudioHandler extends BaseAudioHandler
   }
 
   static const int _maxArtworkCacheFiles = 24;
-  static const String _artworkCacheFilePrefix = 'melora-artwork-';
+  static const String _artworkCacheFilePrefix = 'melora-artwork-v2-';
 
   final AudioPlayer _player;
   final MediaArtworkLoader _artworkLoader;
