@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:melora/app/router/app_routes.dart';
 import 'package:melora/core/design_system/radius/app_radius.dart';
 import 'package:melora/core/design_system/spacing/app_spacing.dart';
@@ -11,7 +11,7 @@ import 'package:melora/core/design_system/widgets/artwork_widget.dart';
 import 'package:melora/core/utils/duration_formatter.dart';
 import 'package:melora/features/favorites/presentation/bloc/favorites_cubit.dart';
 import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/features/player/data/services/melora_audio_handler.dart';
+import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
 import 'package:melora/features/player/presentation/bloc/player_bloc.dart';
 import 'package:melora/features/player/presentation/widgets/track_options_sheet.dart';
 import 'package:melora/features/sleep_timer/presentation/bloc/sleep_timer_cubit.dart';
@@ -32,8 +32,7 @@ class NowPlayingPage extends StatelessWidget {
       body: SafeArea(
         child: BlocConsumer<PlayerBloc, PlayerState>(
           listenWhen: (prev, curr) =>
-              curr.errorMessage != null &&
-              curr.errorMessage != prev.errorMessage,
+              curr.errorMessage != null && curr.errorMessage != prev.errorMessage,
           listener: (context, state) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -41,9 +40,7 @@ class NowPlayingPage extends StatelessWidget {
                 action: SnackBarAction(
                   label: 'Skip',
                   onPressed: () {
-                    context.read<PlayerBloc>().add(
-                      const PlayerSkipNextRequested(),
-                    );
+                    context.read<PlayerBloc>().add(const PlayerSkipNextRequested());
                   },
                 ),
               ),
@@ -56,17 +53,11 @@ class NowPlayingPage extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.music_note_rounded,
-                      size: 40,
-                      color: colors.iconSecondary,
-                    ),
+                    Icon(Icons.music_note_rounded, size: 40, color: colors.iconSecondary),
                     const SizedBox(height: AppSpacing.s12),
                     Text(
                       'No track playing',
-                      style: AppTypography.titleMedium.copyWith(
-                        color: colors.textPrimary,
-                      ),
+                      style: AppTypography.titleMedium.copyWith(color: colors.textPrimary),
                     ),
                     const SizedBox(height: AppSpacing.s16),
                     SecondaryButton(
@@ -81,10 +72,7 @@ class NowPlayingPage extends StatelessWidget {
             final durationMs = state.duration.inMilliseconds > 0
                 ? state.duration.inMilliseconds.toDouble()
                 : 1.0;
-            final positionMs = state.position.inMilliseconds.toDouble().clamp(
-              0.0,
-              durationMs,
-            );
+            final positionMs = state.position.inMilliseconds.toDouble().clamp(0.0, durationMs);
 
             return Padding(
               padding: const EdgeInsets.symmetric(
@@ -131,20 +119,14 @@ class NowPlayingPage extends StatelessWidget {
                         iconSize: 22,
                         size: AppSpacing.s40,
                         tooltip: 'Track options',
-                        onPressed: () => showTrackOptionsSheet(
-                          context: context,
-                          track: track,
-                        ),
+                        onPressed: () => showTrackOptionsSheet(context: context, track: track),
                       ),
                     ],
                   ),
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
-                        final maxArtwork = (constraints.maxHeight * 0.56).clamp(
-                          180.0,
-                          353.0,
-                        );
+                        final maxArtwork = (constraints.maxHeight * 0.56).clamp(180.0, 353.0);
                         final size = constraints.maxWidth < maxArtwork
                             ? constraints.maxWidth
                             : maxArtwork;
@@ -155,10 +137,7 @@ class NowPlayingPage extends StatelessWidget {
                             height: size,
                             decoration: BoxDecoration(
                               borderRadius: AppRadius.playerArtworkRadius,
-                              border: Border.all(
-                                color: colors.divider,
-                                width: 1,
-                              ),
+                              border: Border.all(color: colors.divider, width: 1),
                               color: colors.surface,
                             ),
                             clipBehavior: Clip.antiAlias,
@@ -192,9 +171,8 @@ class NowPlayingPage extends StatelessWidget {
                                 ),
                                 const SizedBox(height: AppSpacing.s4),
                                 GestureDetector(
-                                  onTap: () => context.push(
-                                    AppRoutes.artistDetailPath(track.artistId),
-                                  ),
+                                  onTap: () =>
+                                      context.push(AppRoutes.artistDetailPath(track.artistId)),
                                   child: Text(
                                     track.artist,
                                     maxLines: 1,
@@ -217,15 +195,10 @@ class NowPlayingPage extends StatelessWidget {
                                     : Icons.favorite_border_rounded,
                                 size: AppSpacing.minTouchTarget,
                                 iconSize: 24,
-                                color: isFav
-                                    ? colors.primary
-                                    : colors.iconSecondary,
-                                tooltip: isFav
-                                    ? 'Remove from favorites'
-                                    : 'Add to favorites',
-                                onPressed: () => context
-                                    .read<FavoritesCubit>()
-                                    .toggleFavorite(track),
+                                color: isFav ? colors.primary : colors.iconSecondary,
+                                tooltip: isFav ? 'Remove from favorites' : 'Add to favorites',
+                                onPressed: () =>
+                                    context.read<FavoritesCubit>().toggleFavorite(track),
                               );
                             },
                           ),
@@ -239,9 +212,7 @@ class NowPlayingPage extends StatelessWidget {
                           inactiveTrackColor: colors.progressTrack,
                           thumbColor: colors.primary,
                           overlayColor: colors.primary.withValues(alpha: 0.12),
-                          thumbShape: const RoundSliderThumbShape(
-                            enabledThumbRadius: 6,
-                          ),
+                          thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                         ),
                         child: Slider(
                           value: positionMs,
@@ -249,31 +220,23 @@ class NowPlayingPage extends StatelessWidget {
                           max: durationMs,
                           onChanged: (value) {
                             context.read<PlayerBloc>().add(
-                              PlayerSeekRequested(
-                                Duration(milliseconds: value.round()),
-                              ),
+                              PlayerSeekRequested(Duration(milliseconds: value.round())),
                             );
                           },
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.s4,
-                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
                               DurationFormatter.format(state.position),
-                              style: AppTypography.duration.copyWith(
-                                color: colors.textSecondary,
-                              ),
+                              style: AppTypography.duration.copyWith(color: colors.textSecondary),
                             ),
                             Text(
                               DurationFormatter.format(state.duration),
-                              style: AppTypography.duration.copyWith(
-                                color: colors.textSecondary,
-                              ),
+                              style: AppTypography.duration.copyWith(color: colors.textSecondary),
                             ),
                           ],
                         ),
@@ -286,9 +249,7 @@ class NowPlayingPage extends StatelessWidget {
                             icon: Icons.shuffle_rounded,
                             size: AppSpacing.minTouchTarget,
                             iconSize: 22,
-                            color: state.shuffleEnabled
-                                ? colors.primary
-                                : colors.iconSecondary,
+                            color: state.shuffleEnabled ? colors.primary : colors.iconSecondary,
                             tooltip: 'Shuffle',
                             onPressed: () => context.read<PlayerBloc>().add(
                               const PlayerToggleShuffleRequested(),
@@ -300,9 +261,8 @@ class NowPlayingPage extends StatelessWidget {
                             iconSize: 32,
                             color: colors.iconPrimary,
                             tooltip: 'Previous track',
-                            onPressed: () => context.read<PlayerBloc>().add(
-                              const PlayerSkipPreviousRequested(),
-                            ),
+                            onPressed: () =>
+                                context.read<PlayerBloc>().add(const PlayerSkipPreviousRequested()),
                           ),
                           Material(
                             color: colors.primary,
@@ -316,9 +276,7 @@ class NowPlayingPage extends StatelessWidget {
                                 width: AppSpacing.s64,
                                 height: AppSpacing.s64,
                                 child: Icon(
-                                  state.isPlaying
-                                      ? Icons.pause_rounded
-                                      : Icons.play_arrow_rounded,
+                                  state.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                                   color: colors.onPrimary,
                                   size: 32,
                                 ),
@@ -331,9 +289,8 @@ class NowPlayingPage extends StatelessWidget {
                             iconSize: 32,
                             color: colors.iconPrimary,
                             tooltip: 'Next track',
-                            onPressed: () => context.read<PlayerBloc>().add(
-                              const PlayerSkipNextRequested(),
-                            ),
+                            onPressed: () =>
+                                context.read<PlayerBloc>().add(const PlayerSkipNextRequested()),
                           ),
                           AppIconButton(
                             icon: state.repeatMode == RepeatModeOption.one
@@ -345,9 +302,8 @@ class NowPlayingPage extends StatelessWidget {
                                 ? colors.primary
                                 : colors.iconSecondary,
                             tooltip: 'Repeat mode',
-                            onPressed: () => context.read<PlayerBloc>().add(
-                              const PlayerCycleRepeatRequested(),
-                            ),
+                            onPressed: () =>
+                                context.read<PlayerBloc>().add(const PlayerCycleRepeatRequested()),
                           ),
                         ],
                       ),
@@ -358,13 +314,10 @@ class NowPlayingPage extends StatelessWidget {
                           BlocBuilder<SleepTimerCubit, SleepTimerState>(
                             builder: (context, timerState) {
                               final label = timerState.isActive
-                                  ? DurationFormatter.format(
-                                      timerState.remaining,
-                                    )
+                                  ? DurationFormatter.format(timerState.remaining)
                                   : 'Timer';
                               return TextButton.icon(
-                                onPressed: () =>
-                                    context.push(AppRoutes.sleepTimer),
+                                onPressed: () => context.push(AppRoutes.sleepTimer),
                                 style: TextButton.styleFrom(
                                   foregroundColor: timerState.isActive
                                       ? colors.primary
@@ -374,10 +327,7 @@ class NowPlayingPage extends StatelessWidget {
                                     vertical: AppSpacing.s8,
                                   ),
                                 ),
-                                icon: const Icon(
-                                  Icons.bedtime_outlined,
-                                  size: 20,
-                                ),
+                                icon: const Icon(Icons.bedtime_outlined, size: 20),
                                 label: Text(
                                   label,
                                   style: AppTypography.labelMedium.copyWith(
@@ -389,9 +339,7 @@ class NowPlayingPage extends StatelessWidget {
                           ),
                           Text(
                             DurationFormatter.formatAudioBadge(track.mimeType),
-                            style: AppTypography.duration.copyWith(
-                              color: colors.textSecondary,
-                            ),
+                            style: AppTypography.duration.copyWith(color: colors.textSecondary),
                           ),
                           TextButton.icon(
                             onPressed: () => context.push(AppRoutes.queue),
@@ -402,14 +350,8 @@ class NowPlayingPage extends StatelessWidget {
                                 vertical: AppSpacing.s8,
                               ),
                             ),
-                            icon: const Icon(
-                              Icons.queue_music_rounded,
-                              size: 20,
-                            ),
-                            label: const Text(
-                              'Queue',
-                              style: AppTypography.labelMedium,
-                            ),
+                            icon: const Icon(Icons.queue_music_rounded, size: 20),
+                            label: const Text('Queue', style: AppTypography.labelMedium),
                           ),
                         ],
                       ),
