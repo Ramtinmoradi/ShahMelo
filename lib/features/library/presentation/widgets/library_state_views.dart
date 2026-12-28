@@ -138,7 +138,7 @@ class _PermissionRationaleView extends StatelessWidget {
                     subtitle:
                         'No internet connection, account, or cloud sync required.',
                   ),
-                  const SizedBox(height: AppSpacing.s16),
+                  SizedBox(height: AppSpacing.s16),
                   _RationaleRow(
                     icon: Icons.folder_outlined,
                     title: 'Audio folders only',
