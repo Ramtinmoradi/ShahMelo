@@ -3,13 +3,8 @@ import 'dart:async';
 import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
 import 'package:melora/shared/domain/entities/track.dart';
-
-enum RepeatModeOption {
-  off,
-  one,
-  all,
-}
 
 class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   MeloraAudioHandler({AudioPlayer? audioPlayer})
