@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
-import 'package:drift/drift.dart';
 import 'package:equatable/equatable.dart';
-import 'package:melora/core/database/app_database.dart';
+import 'package:melora/features/favorites/domain/usecases/favorites_usecases.dart';
 import 'package:melora/shared/domain/entities/track.dart';
 
 class FavoritesState extends Equatable {
@@ -16,50 +15,23 @@ class FavoritesState extends Equatable {
 }
 
 class FavoritesCubit extends Cubit<FavoritesState> {
-  FavoritesCubit({required AppDatabase database})
-      : _database = database,
+  FavoritesCubit({
+    required GetFavoriteIdsUseCase getFavoriteIds,
+    required ToggleFavoriteUseCase toggleFavorite,
+  })  : _getFavoriteIds = getFavoriteIds,
+        _toggleFavorite = toggleFavorite,
         super(const FavoritesState());
 
-  final AppDatabase _database;
+  final GetFavoriteIdsUseCase _getFavoriteIds;
+  final ToggleFavoriteUseCase _toggleFavorite;
 
   Future<void> loadFavorites() async {
-    final rows = await _database.customSelect(
-      'SELECT track_id FROM favorites ORDER BY added_at_ms DESC',
-    ).get();
-    emit(
-      FavoritesState(
-        favoriteIds: rows.map((r) => r.read<String>('track_id')).toSet(),
-      ),
-    );
+    final favoriteIds = await _getFavoriteIds();
+    emit(FavoritesState(favoriteIds: favoriteIds));
   }
 
   Future<void> toggleFavorite(Track track) async {
-    final next = Set<String>.from(state.favoriteIds);
-    if (next.contains(track.id)) {
-      await _database.customUpdate(
-        'DELETE FROM favorites WHERE track_id = ?',
-        variables: [Variable.withString(track.id)],
-      );
-      next.remove(track.id);
-    } else {
-      await _database.customInsert(
-        '''
-        INSERT OR REPLACE INTO favorites (
-          track_id, added_at_ms, title_snapshot, artist_snapshot,
-          duration_ms_snapshot, content_uri_snapshot
-        ) VALUES (?, ?, ?, ?, ?, ?)
-        ''',
-        variables: [
-          Variable.withString(track.id),
-          Variable.withInt(DateTime.now().millisecondsSinceEpoch),
-          Variable.withString(track.title),
-          Variable.withString(track.artist),
-          Variable.withInt(track.duration.inMilliseconds),
-          Variable.withString(track.contentUri),
-        ],
-      );
-      next.add(track.id);
-    }
-    emit(FavoritesState(favoriteIds: next));
+    final favoriteIds = await _toggleFavorite(track);
+    emit(FavoritesState(favoriteIds: favoriteIds));
   }
 }
