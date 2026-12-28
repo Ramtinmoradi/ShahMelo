@@ -301,20 +301,22 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
 
     try {
       final scanned = await _scanLocalAudio();
-      final sorted = _libraryRepository.sortTracks(scanned, state.sortOption);
-      final collections = _groupCollections(sorted);
+      final snapshot = await _groupCollections(
+        scanned,
+        sortOption: state.sortOption,
+      );
       final recentIds = await _libraryRepository.getRecentlyPlayedIds();
 
       emit(
         state.copyWith(
-          status: sorted.isEmpty ? LibraryStatus.empty : LibraryStatus.loaded,
+          status: snapshot.tracks.isEmpty ? LibraryStatus.empty : LibraryStatus.loaded,
           permissionStatus: AudioPermissionStatus.granted,
-          tracks: sorted,
-          albums: collections.albums,
-          artists: collections.artists,
-          folders: collections.folders,
+          tracks: snapshot.tracks,
+          albums: snapshot.albums,
+          artists: snapshot.artists,
+          folders: snapshot.folders,
           recentlyPlayedIds: recentIds,
-          scannedCount: sorted.length,
+          scannedCount: snapshot.tracks.length,
           lastScannedAt: DateTime.now(),
           clearError: true,
         ),
@@ -342,11 +344,11 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
     }
   }
 
-  void _onSortChanged(
+  Future<void> _onSortChanged(
     LibrarySortChanged event,
     Emitter<LibraryState> emit,
-  ) {
-    final sorted = _libraryRepository.sortTracks(state.tracks, event.sortOption);
+  ) async {
+    final sorted = await _libraryRepository.sortTracks(state.tracks, event.sortOption);
     emit(state.copyWith(sortOption: event.sortOption, tracks: sorted));
   }
 
