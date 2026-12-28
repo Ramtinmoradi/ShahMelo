@@ -85,7 +85,7 @@ class AppearanceSettingsPage extends StatelessWidget {
                   ),
                   trailing: Switch(
                     value: followSystem,
-                    activeColor: colors.onPrimary,
+                    activeThumbColor: colors.onPrimary,
                     activeTrackColor: colors.primary,
                     onChanged: (enabled) {
                       context.read<SettingsCubit>().setThemeMode(
