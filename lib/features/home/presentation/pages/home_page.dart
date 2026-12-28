@@ -363,14 +363,14 @@ class _PlaylistShortcutCard extends StatelessWidget {
                 width: AppSpacing.s48,
                 height: AppSpacing.s48,
                 decoration: BoxDecoration(
-                  color: isFavorites ? colors.primary : colors.surfaceSubtle,
+                  color: isFavorites ? colors.accentCoral.withValues(alpha: 0.14) : colors.surfaceSubtle,
                   borderRadius: AppRadius.smRadius,
                 ),
                 child: Icon(
                   isFavorites
                       ? Icons.favorite_border_rounded
                       : Icons.queue_music_rounded,
-                  color: isFavorites ? colors.onPrimary : colors.iconPrimary,
+                  color: isFavorites ? colors.accentCoral : colors.iconPrimary,
                   size: 22,
                 ),
               ),
