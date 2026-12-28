@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melora/app/router/app_router.dart';
 import 'package:melora/core/design_system/theme/app_theme.dart';
-import 'package:melora/core/di/injection.dart';
+import 'package:melora/core/di/service_locator.dart';
 import 'package:melora/features/favorites/presentation/bloc/favorites_cubit.dart';
 import 'package:melora/features/library/domain/repositories/library_repository.dart';
 import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
