@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:melora/core/platform/media_store_platform_adapter.dart';
+import 'package:melora/features/library/domain/entities/scan_progress.dart';
 import 'package:melora/shared/domain/entities/library_collections.dart';
 import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
 import 'package:melora/shared/domain/entities/track.dart';
@@ -18,7 +18,7 @@ abstract interface class LibraryRepository {
   Future<AudioPermissionStatus> requestAudioPermission();
   Future<bool> openAppSettings();
   Future<List<Track>> scanLocalAudio();
-  Stream<ScanProgressEvent> watchScanProgress();
+  Stream<ScanProgress> watchScanProgress();
   Future<Uint8List?> loadArtwork(String contentUri);
   Future<bool> isTrackReadable(String contentUri);
   Future<void> recordRecentlyPlayed(String trackId);
