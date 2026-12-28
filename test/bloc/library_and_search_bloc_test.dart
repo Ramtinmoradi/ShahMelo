@@ -32,6 +32,10 @@ Track _sampleTrack(String id, String title, String artist) => Track(
 void main() {
   late _MockLibraryRepository repo;
 
+  setUpAll(() {
+    registerFallbackValue(LibrarySortOption.titleAsc);
+  });
+
   setUp(() {
     repo = _MockLibraryRepository();
     when(() => repo.watchScanProgress())
