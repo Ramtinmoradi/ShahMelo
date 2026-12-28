@@ -1,6 +1,26 @@
 # Implementation Report
 
-- **Project**: Melora Offline Android Music Player (`melora_flutter/`)
-- **Status**: Complete source implementation across Flutter/Dart and Android/Kotlin.
-- **Environment Limitation**: This sandbox does not have the Flutter/Dart SDK or outbound internet access installed, so `flutter pub get`, `dart format`, `flutter analyze`, `flutter test`, `flutter build apk --debug`, and downloading the static `DMSans-*.ttf` binaries could not be executed here.
-- **Static Verification Executed**: Python structural, bracket-balance, Core-layer import boundary, and asset/manifest verification passed inside the sandbox.
+- **Project:** Melora offline Android music player.
+- **Architecture:** Feature-first Clean Architecture, BLoC/Cubit, GetIt,
+  Repository contracts, and UseCases.
+- **Platforms:** Flutter/Dart UI with Kotlin Android MediaStore integration.
+- **Playback:** just_audio, audio_service, and audio_session.
+- **Persistence:** Drift / SQLite with versioned schema migrations.
+
+## Current quality work
+
+The active maintenance branch includes an Artwork decode fallback, safe
+AudioService metadata, bounded and deduplicated Artwork caching, background
+library parsing/grouping/sorting, feature-based dependency registration,
+Playlist/Favorites/Settings repository boundaries, and database version 2
+indexes with a migration test.
+
+## Verification status
+
+GitHub Actions is configured to run formatting, static analysis, unit/widget
+tests, and a debug Android APK build. These checks must be read from the actual
+workflow run before the branch is considered validated.
+
+A physical Android device is still required to profile frame skips and verify
+MediaStore scanning, notification behavior, audio focus, and image decoding
+across device-specific codecs.
