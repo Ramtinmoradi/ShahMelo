@@ -65,7 +65,9 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
     } catch (_) {
       result = null;
     }
-    _memoryCache[uri] = result;
+    if (result != null && result.isNotEmpty) {
+      _memoryCache[uri] = result;
+    }
     if (mounted && widget.contentUri == uri) {
       setState(() => _bytes = result);
     }
@@ -89,7 +91,11 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
                 bytes,
                 fit: BoxFit.cover,
                 gaplessPlayback: true,
-                errorBuilder: (_, __, ___) => _buildPlaceholder(colors),
+                errorBuilder: (_, __, ___) {
+                  final uri = widget.contentUri;
+                  if (uri != null) _memoryCache.remove(uri);
+                  return _buildPlaceholder(colors);
+                },
               )
             else
               _buildPlaceholder(colors),
