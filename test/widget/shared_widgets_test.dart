@@ -1,11 +1,34 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:melora/core/design_system/theme/app_theme.dart';
+import 'package:melora/core/design_system/widgets/artwork_widget.dart';
 import 'package:melora/core/design_system/widgets/selection_checkbox.dart';
 import 'package:melora/core/design_system/widgets/state_widgets.dart';
 import 'package:melora/core/design_system/widgets/track_tile.dart';
 
 void main() {
+  testWidgets('ArtworkWidget falls back when artwork bytes are invalid', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: ArtworkWidget(
+            contentUri: 'content://media/external/audio/media/invalid-artwork',
+            size: 64,
+            loader: (_) async => Uint8List.fromList([0, 1, 2, 3]),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.music_note_rounded), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('TrackTile renders title, artist, and tabular duration in light theme',
       (tester) async {
     var tapped = false;
