@@ -17,9 +17,9 @@ void main() {
         VALUES (?, ?, ?)
         ''',
         variables: [
-          const Variable.withString('Legacy playlist'),
-          const Variable.withInt(100),
-          const Variable.withInt(200),
+          Variable.withString('Legacy playlist'),
+          Variable.withInt(100),
+          Variable.withInt(200),
         ],
       );
       await database.customInsert(
@@ -30,12 +30,12 @@ void main() {
         ) VALUES (?, ?, ?, ?, ?, ?)
         ''',
         variables: [
-          const Variable.withString('track-1'),
-          const Variable.withInt(300),
-          const Variable.withString('Legacy track'),
-          const Variable.withString('Legacy artist'),
-          const Variable.withInt(180000),
-          const Variable.withString('content://media/audio/1'),
+          Variable.withString('track-1'),
+          Variable.withInt(300),
+          Variable.withString('Legacy track'),
+          Variable.withString('Legacy artist'),
+          Variable.withInt(180000),
+          Variable.withString('content://media/audio/1'),
         ],
       );
 
@@ -71,7 +71,8 @@ void main() {
       expect(indexNames, contains('idx_playlists_updated_at'));
       expect(indexNames, contains('idx_favorites_added_at'));
       expect(indexNames, contains('idx_recently_played_at'));
-      expect(await database.customSelect('PRAGMA user_version').getSingle().read<int>('user_version'), 2);
+      final schemaVersion = await database.customSelect('PRAGMA user_version').getSingle();
+      expect(schemaVersion.read<int>('user_version'), 2);
     } finally {
       await database.close();
       await directory.delete(recursive: true);
