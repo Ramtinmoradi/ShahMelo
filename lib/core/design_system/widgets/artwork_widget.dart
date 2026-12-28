@@ -59,7 +59,12 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
       return;
     }
 
-    final result = await loader(uri);
+    Uint8List? result;
+    try {
+      result = await loader(uri);
+    } catch (_) {
+      result = null;
+    }
     _memoryCache[uri] = result;
     if (mounted && widget.contentUri == uri) {
       setState(() => _bytes = result);
@@ -84,17 +89,10 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
                 bytes,
                 fit: BoxFit.cover,
                 gaplessPlayback: true,
+                errorBuilder: (_, __, ___) => _buildPlaceholder(colors),
               )
             else
-              Container(
-                color: colors.surfaceSubtle,
-                alignment: Alignment.center,
-                child: Icon(
-                  widget.placeholderIcon,
-                  size: (widget.size * 0.42).clamp(16, 64),
-                  color: colors.iconSecondary,
-                ),
-              ),
+              _buildPlaceholder(colors),
             if (widget.showPlayingOverlay)
               Container(
                 color: Colors.black.withValues(alpha: 0.45),
@@ -103,6 +101,18 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
               ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildPlaceholder(MeloraThemeExtension colors) {
+    return Container(
+      color: colors.surfaceSubtle,
+      alignment: Alignment.center,
+      child: Icon(
+        widget.placeholderIcon,
+        size: (widget.size * 0.42).clamp(16, 64),
+        color: colors.iconSecondary,
       ),
     );
   }
