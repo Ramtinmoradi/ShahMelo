@@ -1,5 +1,5 @@
 import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/shared/domain/entities/library_collections.dart';
+import 'package:melora/shared/domain/entities/library_snapshot.dart';
 import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
 import 'package:melora/shared/domain/entities/track.dart';
 
@@ -40,13 +40,10 @@ class GroupLibraryCollectionsUseCase {
 
   final LibraryRepository _repository;
 
-  ({List<Album> albums, List<Artist> artists, List<AudioFolder> folders}) call(
-    List<Track> tracks,
-  ) {
-    return (
-      albums: _repository.groupAlbums(tracks),
-      artists: _repository.groupArtists(tracks),
-      folders: _repository.groupFolders(tracks),
-    );
+  Future<LibrarySnapshot> call(
+    List<Track> tracks, {
+    required LibrarySortOption sortOption,
+  }) {
+    return _repository.buildSnapshot(tracks, sortOption);
   }
 }
