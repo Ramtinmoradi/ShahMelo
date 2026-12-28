@@ -60,6 +60,9 @@ class _MeloraAppState extends State<MeloraApp> {
             darkTheme: AppTheme.dark,
             themeMode: settings.themeMode,
             routerConfig: _router,
+            builder: (context, child) => MaterialUiCompatibilityBridge(
+              child: child ?? const SizedBox.shrink(),
+            ),
           );
         },
       ),
