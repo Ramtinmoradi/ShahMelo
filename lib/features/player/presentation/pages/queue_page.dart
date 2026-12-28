@@ -133,7 +133,7 @@ class QueuePage extends StatelessWidget {
                     child: ReorderableListView.builder(
                       buildDefaultDragHandles: false,
                       itemCount: state.queue.length,
-                      onReorder: (oldIndex, newIndex) {
+                      onReorderItem: (oldIndex, newIndex) {
                         context.read<PlayerBloc>().add(
                               PlayerReorderQueueRequested(oldIndex, newIndex),
                             );
