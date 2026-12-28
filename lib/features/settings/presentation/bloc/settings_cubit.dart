@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:drift/drift.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:melora/core/database/app_database.dart';
 
 class SettingsState extends Equatable {
