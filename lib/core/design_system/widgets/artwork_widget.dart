@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -29,7 +30,15 @@ class ArtworkWidget extends StatefulWidget {
 }
 
 class _ArtworkWidgetState extends State<ArtworkWidget> {
-  static final Map<String, Uint8List?> _memoryCache = <String, Uint8List?>{};
+  static const int _maxCacheEntries = 96;
+  static const int _maxCacheBytes = 20 * 1024 * 1024;
+
+  static final LinkedHashMap<String, Uint8List> _memoryCache =
+      LinkedHashMap<String, Uint8List>();
+  static final Map<String, Future<Uint8List?>> _pendingLoads =
+      <String, Future<Uint8List?>>{};
+  static int _memoryCacheBytes = 0;
+
   Uint8List? _bytes;
 
   @override
@@ -54,19 +63,27 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
       return;
     }
 
-    if (_memoryCache.containsKey(uri)) {
-      if (mounted) setState(() => _bytes = _memoryCache[uri]);
+    final cached = _memoryCache.remove(uri);
+    if (cached != null) {
+      _memoryCache[uri] = cached;
+      if (mounted) setState(() => _bytes = cached);
       return;
     }
 
+    final pending = _pendingLoads.putIfAbsent(uri, () => loader(uri));
     Uint8List? result;
     try {
-      result = await loader(uri);
+      result = await pending;
     } catch (_) {
       result = null;
+    } finally {
+      if (identical(_pendingLoads[uri], pending)) {
+        _pendingLoads.remove(uri);
+      }
     }
+
     if (result != null && result.isNotEmpty) {
-      _memoryCache[uri] = result;
+      _cacheArtwork(uri, result);
     }
     if (mounted && widget.contentUri == uri) {
       setState(() => _bytes = result);
@@ -93,7 +110,7 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
                 gaplessPlayback: true,
                 errorBuilder: (_, __, ___) {
                   final uri = widget.contentUri;
-                  if (uri != null) _memoryCache.remove(uri);
+                  if (uri != null) _removeCachedArtwork(uri);
                   return _buildPlaceholder(colors);
                 },
               )
@@ -109,6 +126,30 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
         ),
       ),
     );
+  }
+
+
+  static void _cacheArtwork(String uri, Uint8List bytes) {
+    final previous = _memoryCache.remove(uri);
+    if (previous != null) {
+      _memoryCacheBytes -= previous.lengthInBytes;
+    }
+
+    _memoryCache[uri] = bytes;
+    _memoryCacheBytes += bytes.lengthInBytes;
+
+    while (_memoryCache.length > _maxCacheEntries ||
+        _memoryCacheBytes > _maxCacheBytes) {
+      final oldestKey = _memoryCache.keys.first;
+      _removeCachedArtwork(oldestKey);
+    }
+  }
+
+  static void _removeCachedArtwork(String uri) {
+    final removed = _memoryCache.remove(uri);
+    if (removed != null) {
+      _memoryCacheBytes -= removed.lengthInBytes;
+    }
   }
 
   Widget _buildPlaceholder(MeloraThemeExtension colors) {
