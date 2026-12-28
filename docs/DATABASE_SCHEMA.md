@@ -1,12 +1,38 @@
 # Database Schema (Drift / SQLite)
 
-Schema version: `1` (`AppDatabase` with `PRAGMA foreign_keys = ON`).
+Current schema version: `2`.
 
-Tables:
-- `playlists`: `id` (PK), `name` (non-empty CHECK), `created_at_ms`, `updated_at_ms`
-- `playlist_tracks`: `id` (PK), `playlist_id` (FK CASCADE), `track_id`, `position`, metadata snapshots (`UNIQUE(playlist_id, track_id)`)
-- `favorites`: `track_id` (PK), `added_at_ms`, metadata snapshots
-- `recently_played`: `track_id` (PK), `played_at_ms`
-- `app_settings`: `setting_key` (PK), `setting_value`
+The database uses Drift's SQLite connection and migration lifecycle, with SQL
+statements retained for the existing schema. The table definitions are
+centralized in `AppDatabase`; there is no second, disconnected set of Drift
+table declarations.
 
-MediaStore remains the source of truth for device files; snapshots preserve display metadata when a previously saved file is moved or deleted.
+## Tables
+
+- `playlists`: playlist name and creation/update timestamps.
+- `playlist_tracks`: playlist membership, order, and metadata snapshots.
+  Deleting a playlist cascades to its track rows.
+- `favorites`: favorite track IDs and metadata snapshots.
+- `recently_played`: the last-played timestamp per track.
+- `app_settings`: persisted key/value settings.
+
+MediaStore remains the source of truth for local device files. Playlist and
+favorite snapshots preserve display metadata when a source file is moved or
+deleted.
+
+## Version 2 migration
+
+Version 2 adds indexes for playlist ordering, recent playlist updates,
+favorite ordering, and recently-played ordering. The migration is additive and
+does not delete or rewrite user data.
+
+The migration test creates a version 1 database containing playlist and
+favorite records, reopens it through the current database migration strategy,
+and verifies that the records remain available and the version 2 indexes are
+created.
+
+Run the migration test with:
+
+```bash
+flutter test test/database/app_database_migration_test.dart
+```
