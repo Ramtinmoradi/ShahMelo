@@ -9,41 +9,57 @@ class MeloraLogoMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final resolvedColor = color ?? context.meloraColors.primary;
+    final colors = context.meloraColors;
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(painter: _MeloraWaveformPainter(color: resolvedColor)),
+      child: CustomPaint(
+        painter: _MemoryFoldPainter(
+          color: color,
+          teal: colors.primary,
+          tealSoft: colors.brandTealSoft,
+          coral: colors.accentCoral,
+        ),
+      ),
     );
   }
 }
 
-class _MeloraWaveformPainter extends CustomPainter {
-  const _MeloraWaveformPainter({required this.color});
+class _MemoryFoldPainter extends CustomPainter {
+  const _MemoryFoldPainter({
+    required this.color, required this.teal, required this.tealSoft, required this.coral,
+  });
 
-  final Color color;
+  final Color? color;
+  final Color teal, tealSoft, coral;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = color;
     final sx = size.width / 24;
     final sy = size.height / 24;
-    final radius = Radius.circular(1.25 * sx);
-
-    final bars = <Rect>[
-      Rect.fromLTWH(3 * sx, 9 * sy, 2.5 * sx, 6 * sy),
-      Rect.fromLTWH(8 * sx, 5 * sy, 2.5 * sx, 14 * sy),
-      Rect.fromLTWH(13 * sx, 3 * sy, 2.5 * sx, 18 * sy),
-      Rect.fromLTWH(18 * sx, 7 * sy, 2.5 * sx, 10 * sy),
-    ];
-
-    for (final bar in bars) {
-      canvas.drawRRect(RRect.fromRectAndRadius(bar, radius), paint);
-    }
+    final path = Path()
+      ..moveTo(7 * sx, 3 * sy)
+      ..cubicTo(12 * sx, 0.5 * sy, 19.5 * sx, 2 * sy, 19 * sx, 7 * sy)
+      ..cubicTo(18.5 * sx, 10 * sy, 13 * sx, 11 * sy, 8 * sx, 12 * sy)
+      ..cubicTo(13 * sx, 13 * sy, 20 * sx, 14 * sy, 19 * sx, 18.5 * sy)
+      ..cubicTo(18 * sx, 23 * sy, 11 * sx, 23.5 * sy, 7 * sx, 21 * sy);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.1 * sx
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..shader = color == null
+          ? LinearGradient(
+              begin: Alignment.topLeft, end: Alignment.bottomRight,
+              colors: [teal, tealSoft, coral], stops: const [0, 0.52, 1],
+            ).createShader(Offset.zero & size)
+          : null
+      ..color = color ?? Colors.white;
+    canvas.drawPath(path, paint);
   }
 
   @override
-  bool shouldRepaint(covariant _MeloraWaveformPainter oldDelegate) {
-    return oldDelegate.color != color;
-  }
+  bool shouldRepaint(covariant _MemoryFoldPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.teal != teal ||
+      oldDelegate.tealSoft != tealSoft || oldDelegate.coral != coral;
 }

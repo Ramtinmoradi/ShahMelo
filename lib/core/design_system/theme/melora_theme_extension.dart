@@ -4,129 +4,73 @@ import 'package:melora/core/design_system/colors/app_colors.dart';
 @immutable
 class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
   const MeloraThemeExtension({
-    required this.background,
-    required this.surface,
-    required this.surfaceElevated,
-    required this.surfaceSubtle,
-    required this.surfaceSecondary,
-    required this.primary,
-    required this.onPrimary,
-    required this.textPrimary,
-    required this.textSecondary,
-    required this.textTertiary,
-    required this.iconPrimary,
-    required this.iconSecondary,
-    required this.divider,
-    required this.borderStrong,
-    required this.progressActive,
-    required this.progressTrack,
-    required this.navSelected,
+    required this.background, required this.surface, required this.surfaceElevated,
+    required this.surfaceSubtle, required this.surfaceSecondary, required this.primary,
+    required this.onPrimary, required this.brandTealSoft, required this.brandTealMist,
+    required this.accentCoral, required this.accentSand, required this.textPrimary,
+    required this.textSecondary, required this.textTertiary, required this.iconPrimary,
+    required this.iconSecondary, required this.divider, required this.borderStrong,
+    required this.progressActive, required this.progressTrack, required this.navSelected,
     required this.navUnselected,
   });
 
-  final Color background;
-  final Color surface;
-  final Color surfaceElevated;
-  final Color surfaceSubtle;
-  final Color surfaceSecondary;
-  final Color primary;
-  final Color onPrimary;
-  final Color textPrimary;
-  final Color textSecondary;
-  final Color textTertiary;
-  final Color iconPrimary;
-  final Color iconSecondary;
-  final Color divider;
-  final Color borderStrong;
-  final Color progressActive;
-  final Color progressTrack;
-  final Color navSelected;
-  final Color navUnselected;
+  final Color background, surface, surfaceElevated, surfaceSubtle, surfaceSecondary;
+  final Color primary, onPrimary, brandTealSoft, brandTealMist, accentCoral, accentSand;
+  final Color textPrimary, textSecondary, textTertiary, iconPrimary, iconSecondary;
+  final Color divider, borderStrong, progressActive, progressTrack, navSelected, navUnselected;
 
-  static const MeloraThemeExtension light = MeloraThemeExtension(
-    background: AppColors.lightBackground,
-    surface: AppColors.lightSurface,
-    surfaceElevated: AppColors.lightSurfaceElevated,
-    surfaceSubtle: AppColors.lightSurfaceSubtle,
-    surfaceSecondary: AppColors.lightSurfaceSecondary,
-    primary: AppColors.lightPrimary,
-    onPrimary: AppColors.lightOnPrimary,
-    textPrimary: AppColors.lightTextPrimary,
-    textSecondary: AppColors.lightTextSecondary,
-    textTertiary: AppColors.lightTextTertiary,
-    iconPrimary: AppColors.lightIconPrimary,
-    iconSecondary: AppColors.lightIconSecondary,
-    divider: AppColors.lightDivider,
-    borderStrong: AppColors.lightBorderStrong,
-    progressActive: AppColors.lightProgressActive,
-    progressTrack: AppColors.lightProgressTrack,
-    navSelected: AppColors.lightNavSelected,
-    navUnselected: AppColors.lightNavUnselected,
+  static const light = MeloraThemeExtension(
+    background: AppColors.lightBackground, surface: AppColors.lightSurface,
+    surfaceElevated: AppColors.lightSurfaceElevated, surfaceSubtle: AppColors.lightSurfaceSubtle,
+    surfaceSecondary: AppColors.lightSurfaceSecondary, primary: AppColors.lightPrimary,
+    onPrimary: AppColors.lightOnPrimary, brandTealSoft: AppColors.brandTealSoft,
+    brandTealMist: AppColors.brandTealMist, accentCoral: AppColors.brandCoral,
+    accentSand: AppColors.brandSand, textPrimary: AppColors.lightTextPrimary,
+    textSecondary: AppColors.lightTextSecondary, textTertiary: AppColors.lightTextTertiary,
+    iconPrimary: AppColors.lightIconPrimary, iconSecondary: AppColors.lightIconSecondary,
+    divider: AppColors.lightDivider, borderStrong: AppColors.lightBorderStrong,
+    progressActive: AppColors.lightProgressActive, progressTrack: AppColors.lightProgressTrack,
+    navSelected: AppColors.lightNavSelected, navUnselected: AppColors.lightNavUnselected,
   );
 
-  static const MeloraThemeExtension dark = MeloraThemeExtension(
-    background: AppColors.darkBackground,
-    surface: AppColors.darkSurface,
-    surfaceElevated: AppColors.darkSurfaceElevated,
-    surfaceSubtle: AppColors.darkSurfaceSubtle,
-    surfaceSecondary: AppColors.darkSurfaceSecondary,
-    primary: AppColors.darkPrimary,
-    onPrimary: AppColors.darkOnPrimary,
-    textPrimary: AppColors.darkTextPrimary,
-    textSecondary: AppColors.darkTextSecondary,
-    textTertiary: AppColors.darkTextTertiary,
-    iconPrimary: AppColors.darkIconPrimary,
-    iconSecondary: AppColors.darkIconSecondary,
-    divider: AppColors.darkDivider,
-    borderStrong: AppColors.darkBorderStrong,
-    progressActive: AppColors.darkProgressActive,
-    progressTrack: AppColors.darkProgressTrack,
-    navSelected: AppColors.darkNavSelected,
-    navUnselected: AppColors.darkNavUnselected,
+  static const dark = MeloraThemeExtension(
+    background: AppColors.darkBackground, surface: AppColors.darkSurface,
+    surfaceElevated: AppColors.darkSurfaceElevated, surfaceSubtle: AppColors.darkSurfaceSubtle,
+    surfaceSecondary: AppColors.darkSurfaceSecondary, primary: AppColors.darkPrimary,
+    onPrimary: AppColors.darkOnPrimary, brandTealSoft: AppColors.brandTealSoft,
+    brandTealMist: AppColors.brandTealMist, accentCoral: AppColors.brandCoral,
+    accentSand: AppColors.brandSand, textPrimary: AppColors.darkTextPrimary,
+    textSecondary: AppColors.darkTextSecondary, textTertiary: AppColors.darkTextTertiary,
+    iconPrimary: AppColors.darkIconPrimary, iconSecondary: AppColors.darkIconSecondary,
+    divider: AppColors.darkDivider, borderStrong: AppColors.darkBorderStrong,
+    progressActive: AppColors.darkProgressActive, progressTrack: AppColors.darkProgressTrack,
+    navSelected: AppColors.darkNavSelected, navUnselected: AppColors.darkNavUnselected,
   );
 
   @override
   MeloraThemeExtension copyWith({
-    Color? background,
-    Color? surface,
-    Color? surfaceElevated,
-    Color? surfaceSubtle,
-    Color? surfaceSecondary,
-    Color? primary,
-    Color? onPrimary,
-    Color? textPrimary,
-    Color? textSecondary,
-    Color? textTertiary,
-    Color? iconPrimary,
-    Color? iconSecondary,
-    Color? divider,
-    Color? borderStrong,
-    Color? progressActive,
-    Color? progressTrack,
-    Color? navSelected,
-    Color? navUnselected,
-  }) {
-    return MeloraThemeExtension(
-      background: background ?? this.background,
-      surface: surface ?? this.surface,
-      surfaceElevated: surfaceElevated ?? this.surfaceElevated,
-      surfaceSubtle: surfaceSubtle ?? this.surfaceSubtle,
-      surfaceSecondary: surfaceSecondary ?? this.surfaceSecondary,
-      primary: primary ?? this.primary,
-      onPrimary: onPrimary ?? this.onPrimary,
-      textPrimary: textPrimary ?? this.textPrimary,
-      textSecondary: textSecondary ?? this.textSecondary,
-      textTertiary: textTertiary ?? this.textTertiary,
-      iconPrimary: iconPrimary ?? this.iconPrimary,
-      iconSecondary: iconSecondary ?? this.iconSecondary,
-      divider: divider ?? this.divider,
-      borderStrong: borderStrong ?? this.borderStrong,
-      progressActive: progressActive ?? this.progressActive,
-      progressTrack: progressTrack ?? this.progressTrack,
-      navSelected: navSelected ?? this.navSelected,
-      navUnselected: navUnselected ?? this.navUnselected,
-    );
-  }
+    Color? background, Color? surface, Color? surfaceElevated, Color? surfaceSubtle,
+    Color? surfaceSecondary, Color? primary, Color? onPrimary, Color? brandTealSoft,
+    Color? brandTealMist, Color? accentCoral, Color? accentSand, Color? textPrimary,
+    Color? textSecondary, Color? textTertiary, Color? iconPrimary, Color? iconSecondary,
+    Color? divider, Color? borderStrong, Color? progressActive, Color? progressTrack,
+    Color? navSelected, Color? navUnselected,
+  }) => MeloraThemeExtension(
+    background: background ?? this.background, surface: surface ?? this.surface,
+    surfaceElevated: surfaceElevated ?? this.surfaceElevated,
+    surfaceSubtle: surfaceSubtle ?? this.surfaceSubtle,
+    surfaceSecondary: surfaceSecondary ?? this.surfaceSecondary,
+    primary: primary ?? this.primary, onPrimary: onPrimary ?? this.onPrimary,
+    brandTealSoft: brandTealSoft ?? this.brandTealSoft,
+    brandTealMist: brandTealMist ?? this.brandTealMist,
+    accentCoral: accentCoral ?? this.accentCoral, accentSand: accentSand ?? this.accentSand,
+    textPrimary: textPrimary ?? this.textPrimary, textSecondary: textSecondary ?? this.textSecondary,
+    textTertiary: textTertiary ?? this.textTertiary, iconPrimary: iconPrimary ?? this.iconPrimary,
+    iconSecondary: iconSecondary ?? this.iconSecondary, divider: divider ?? this.divider,
+    borderStrong: borderStrong ?? this.borderStrong, progressActive: progressActive ?? this.progressActive,
+    progressTrack: progressTrack ?? this.progressTrack, navSelected: navSelected ?? this.navSelected,
+    navUnselected: navUnselected ?? this.navUnselected,
+  );
 
   @override
   MeloraThemeExtension lerp(covariant MeloraThemeExtension? other, double t) {
@@ -136,13 +80,13 @@ class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
       surface: Color.lerp(surface, other.surface, t)!,
       surfaceElevated: Color.lerp(surfaceElevated, other.surfaceElevated, t)!,
       surfaceSubtle: Color.lerp(surfaceSubtle, other.surfaceSubtle, t)!,
-      surfaceSecondary: Color.lerp(
-        surfaceSecondary,
-        other.surfaceSecondary,
-        t,
-      )!,
+      surfaceSecondary: Color.lerp(surfaceSecondary, other.surfaceSecondary, t)!,
       primary: Color.lerp(primary, other.primary, t)!,
       onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
+      brandTealSoft: Color.lerp(brandTealSoft, other.brandTealSoft, t)!,
+      brandTealMist: Color.lerp(brandTealMist, other.brandTealMist, t)!,
+      accentCoral: Color.lerp(accentCoral, other.accentCoral, t)!,
+      accentSand: Color.lerp(accentSand, other.accentSand, t)!,
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       textTertiary: Color.lerp(textTertiary, other.textTertiary, t)!,
@@ -160,6 +104,5 @@ class MeloraThemeExtension extends ThemeExtension<MeloraThemeExtension> {
 
 extension MeloraThemeContext on BuildContext {
   MeloraThemeExtension get meloraColors =>
-      Theme.of(this).extension<MeloraThemeExtension>() ??
-      MeloraThemeExtension.light;
+      Theme.of(this).extension<MeloraThemeExtension>() ?? MeloraThemeExtension.light;
 }

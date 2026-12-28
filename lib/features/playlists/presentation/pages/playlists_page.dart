@@ -62,12 +62,12 @@ class PlaylistsPage extends StatelessWidget {
                               width: AppSpacing.s48,
                               height: AppSpacing.s48,
                               decoration: BoxDecoration(
-                                color: colors.primary,
+                                color: colors.accentCoral.withValues(alpha: 0.14),
                                 borderRadius: AppRadius.smRadius,
                               ),
                               child: Icon(
                                 Icons.favorite_border_rounded,
-                                color: colors.onPrimary,
+                                color: colors.accentCoral,
                               ),
                             ),
                             title: Text(

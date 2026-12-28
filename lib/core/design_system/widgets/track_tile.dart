@@ -137,7 +137,7 @@ class TrackTile extends StatelessWidget {
                                 ? Icons.favorite_rounded
                                 : Icons.favorite_border_rounded,
                             color: (isFavorite ?? false)
-                                ? colors.primary
+                                ? colors.accentCoral
                                 : colors.iconSecondary,
                           ),
                         ),

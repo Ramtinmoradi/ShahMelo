@@ -105,7 +105,7 @@ class AppearanceSettingsPage extends StatelessWidget {
                     ),
                   ),
                   subtitle: Text(
-                    'Pure grayscale interface with full-color album art',
+                    'Neutral surfaces with restrained Coral Reef accents',
                     style: AppTypography.labelMedium.copyWith(
                       color: colors.textSecondary,
                     ),

@@ -220,7 +220,7 @@ class NowPlayingPage extends StatelessWidget {
                                 size: AppSpacing.minTouchTarget,
                                 iconSize: 24,
                                 color: isFav
-                                    ? colors.primary
+                                    ? colors.accentCoral
                                     : colors.iconSecondary,
                                 tooltip: isFav
                                     ? 'Remove from favorites'
