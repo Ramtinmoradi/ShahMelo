@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:drift/drift.dart';
 import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:melora/core/database/app_database.dart';
+import 'package:melora/features/settings/domain/entities/user_settings.dart';
+import 'package:melora/features/settings/domain/usecases/settings_usecases.dart';
 
 class SettingsState extends Equatable {
   const SettingsState({
@@ -31,55 +31,48 @@ class SettingsState extends Equatable {
 }
 
 class SettingsCubit extends Cubit<SettingsState> {
-  SettingsCubit({required AppDatabase database})
-      : _database = database,
+  SettingsCubit({
+    required LoadSettingsUseCase loadSettings,
+    required SaveThemeModeUseCase saveThemeMode,
+    required SaveGaplessPlaybackUseCase saveGaplessPlayback,
+  })  : _loadSettings = loadSettings,
+        _saveThemeMode = saveThemeMode,
+        _saveGaplessPlayback = saveGaplessPlayback,
         super(const SettingsState());
 
-  static const String _keyThemeMode = 'theme_mode';
-  static const String _keyGapless = 'gapless_playback';
-
-  final AppDatabase _database;
+  final LoadSettingsUseCase _loadSettings;
+  final SaveThemeModeUseCase _saveThemeMode;
+  final SaveGaplessPlaybackUseCase _saveGaplessPlayback;
 
   Future<void> loadSettings() async {
-    final rows = await _database.customSelect(
-      'SELECT setting_key, setting_value FROM app_settings',
-    ).get();
-    final map = <String, String>{
-      for (final row in rows)
-        row.read<String>('setting_key'): row.read<String>('setting_value'),
-    };
-    final themeMode = switch (map[_keyThemeMode]) {
-      'light' => ThemeMode.light,
-      'dark' => ThemeMode.dark,
-      _ => ThemeMode.system,
-    };
-    final gapless = map[_keyGapless] != 'false';
-    emit(SettingsState(themeMode: themeMode, gaplessPlayback: gapless));
+    final settings = await _loadSettings();
+    emit(
+      SettingsState(
+        themeMode: _toThemeMode(settings.themeMode),
+        gaplessPlayback: settings.gaplessPlayback,
+      ),
+    );
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
-    final raw = switch (mode) {
-      ThemeMode.light => 'light',
-      ThemeMode.dark => 'dark',
-      ThemeMode.system => 'system',
-    };
-    await _save(_keyThemeMode, raw);
+    await _saveThemeMode(_toAppThemeMode(mode));
     emit(state.copyWith(themeMode: mode));
   }
 
   Future<void> setGaplessPlayback(bool enabled) async {
-    await _save(_keyGapless, enabled ? 'true' : 'false');
+    await _saveGaplessPlayback(enabled);
     emit(state.copyWith(gaplessPlayback: enabled));
   }
 
-  Future<void> _save(String key, String value) async {
-    await _database.customInsert(
-      '''
-      INSERT INTO app_settings (setting_key, setting_value)
-      VALUES (?, ?)
-      ON CONFLICT(setting_key) DO UPDATE SET setting_value = excluded.setting_value
-      ''',
-      variables: [Variable.withString(key), Variable.withString(value)],
-    );
-  }
+  ThemeMode _toThemeMode(AppThemeMode mode) => switch (mode) {
+        AppThemeMode.light => ThemeMode.light,
+        AppThemeMode.dark => ThemeMode.dark,
+        AppThemeMode.system => ThemeMode.system,
+      };
+
+  AppThemeMode _toAppThemeMode(ThemeMode mode) => switch (mode) {
+        ThemeMode.light => AppThemeMode.light,
+        ThemeMode.dark => AppThemeMode.dark,
+        ThemeMode.system => AppThemeMode.system,
+      };
 }
