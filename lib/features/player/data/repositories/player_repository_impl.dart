@@ -4,7 +4,8 @@ import 'package:melora/features/player/domain/repositories/player_repository.dar
 import 'package:melora/shared/domain/entities/track.dart';
 
 class PlayerRepositoryImpl implements PlayerRepository {
-  const PlayerRepositoryImpl({required MeloraAudioHandler audioHandler}) : _handler = audioHandler;
+  const PlayerRepositoryImpl({required MeloraAudioHandler audioHandler})
+    : _handler = audioHandler;
 
   final MeloraAudioHandler _handler;
 
@@ -45,8 +46,15 @@ class PlayerRepositoryImpl implements PlayerRepository {
   Stream<String?> get errorStream => _handler.errorStream;
 
   @override
-  Future<void> playQueue(List<Track> tracks, {int initialIndex = 0, bool autoPlay = true}) =>
-      _handler.setQueueAndPlay(tracks, initialIndex: initialIndex, autoPlay: autoPlay);
+  Future<void> playQueue(
+    List<Track> tracks, {
+    int initialIndex = 0,
+    bool autoPlay = true,
+  }) => _handler.setQueueAndPlay(
+    tracks,
+    initialIndex: initialIndex,
+    autoPlay: autoPlay,
+  );
 
   @override
   Future<void> play() => _handler.play();
@@ -89,5 +97,6 @@ class PlayerRepositoryImpl implements PlayerRepository {
   Future<void> cycleRepeatMode() => _handler.cycleRepeatMode();
 
   @override
-  void setStopAfterCurrentTrack(bool enabled) => _handler.setStopAfterCurrentTrack(enabled);
+  void setStopAfterCurrentTrack(bool enabled) =>
+      _handler.setStopAfterCurrentTrack(enabled);
 }
