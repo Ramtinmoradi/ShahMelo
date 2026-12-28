@@ -7,7 +7,6 @@ import 'package:melora/features/library/data/repositories/library_repository_imp
 import 'package:melora/features/playlists/presentation/bloc/playlist_bloc.dart';
 import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
 import 'package:melora/shared/domain/entities/track.dart';
-import 'package:mocktail/mocktail.dart';
 
 class _FakeMediaStoreDataSource extends Fake implements MediaStoreDataSource {}
 
