@@ -208,10 +208,8 @@ class PlaylistBloc extends Bloc<PlaylistEvent, PlaylistState> {
     if (playlist == null) return;
     final ids = playlist.trackRefs.map((e) => e.trackId).toList();
     if (event.oldIndex < 0 || event.oldIndex >= ids.length) return;
-    final adjustedNew =
-        event.newIndex > event.oldIndex ? event.newIndex - 1 : event.newIndex;
     final moved = ids.removeAt(event.oldIndex);
-    ids.insert(adjustedNew.clamp(0, ids.length), moved);
+    ids.insert(event.newIndex.clamp(0, ids.length), moved);
     await _dataSource.reorderTracks(
       playlistId: event.playlistId,
       orderedTrackIds: ids,
