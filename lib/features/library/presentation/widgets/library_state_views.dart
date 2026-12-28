@@ -131,7 +131,7 @@ class _PermissionRationaleView extends StatelessWidget {
                 borderRadius: AppRadius.mdRadius,
               ),
               child: Column(
-                children: [
+                children: const [
                   _RationaleRow(
                     icon: Icons.offline_pin_outlined,
                     title: '100% offline playback',
