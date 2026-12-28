@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:melora/features/player/data/services/melora_audio_handler.dart';
+import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
 import 'package:melora/features/player/domain/repositories/player_repository.dart';
 import 'package:melora/features/player/domain/usecases/player_usecases.dart';
 import 'package:melora/shared/domain/entities/track.dart';
