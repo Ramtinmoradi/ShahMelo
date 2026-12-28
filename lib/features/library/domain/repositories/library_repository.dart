@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:melora/features/library/domain/entities/scan_progress.dart';
 import 'package:melora/shared/domain/entities/library_collections.dart';
+import 'package:melora/shared/domain/entities/library_snapshot.dart';
 import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
 import 'package:melora/shared/domain/entities/track.dart';
 
@@ -18,6 +19,7 @@ abstract interface class LibraryRepository {
   Future<AudioPermissionStatus> requestAudioPermission();
   Future<bool> openAppSettings();
   Future<List<Track>> scanLocalAudio();
+  Future<LibrarySnapshot> buildSnapshot(List<Track> tracks, LibrarySortOption sort);
   Stream<ScanProgress> watchScanProgress();
   Future<Uint8List?> loadArtwork(String contentUri);
   Future<bool> isTrackReadable(String contentUri);
@@ -27,5 +29,5 @@ abstract interface class LibraryRepository {
   List<Album> groupAlbums(List<Track> tracks);
   List<Artist> groupArtists(List<Track> tracks);
   List<AudioFolder> groupFolders(List<Track> tracks);
-  List<Track> sortTracks(List<Track> tracks, LibrarySortOption sort);
+  Future<List<Track>> sortTracks(List<Track> tracks, LibrarySortOption sort);
 }
