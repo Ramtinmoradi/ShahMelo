@@ -96,14 +96,13 @@ class MeloraAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler
   }
 
   void _bindPlayerStreams() {
-    _player.playbackEventStream.listen(
-      (event) {
-        _broadcastPlaybackState();
-      },
-      onError: (Object error, StackTrace stackTrace) {
-        _errorController.add('Unable to play track');
-      },
-    );
+    _player.playbackEventStream.listen((_) {
+      _broadcastPlaybackState();
+    });
+
+    _player.errorStream.listen((_) {
+      _errorController.add('Unable to play track');
+    });
 
     _player.currentIndexStream.listen((index) {
       if (index != null && index >= 0 && index < _queueTracks.length) {
