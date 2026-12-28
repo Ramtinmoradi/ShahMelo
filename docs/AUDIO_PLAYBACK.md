@@ -2,7 +2,7 @@
 
 Single authoritative playback stack:
 
-`AudioPlayer` (just_audio) → `MeloraAudioHandler` (audio_service) → `PlayerRepositoryImpl` → `PlayTrackUseCase` / `PlayQueueUseCase` → `PlayerBloc` → `NowPlayingPage` / `MiniPlayer` / `QueuePage`.
+`AudioPlayer` (just_audio) → `ShahmeloAudioHandler` (audio_service) → `PlayerRepositoryImpl` → `PlayTrackUseCase` / `PlayQueueUseCase` → `PlayerBloc` → `NowPlayingPage` / `MiniPlayer` / `QueuePage`.
 
 - Background playback runs inside `com.ryanheise.audioservice.AudioService` with `android:foregroundServiceType="mediaPlayback"`.
 - `AudioSession` configures `AudioSessionConfiguration.music()`, handles audio focus duck/pause/resume interruptions, and pauses on `becomingNoisyEventStream` (headphone disconnect).

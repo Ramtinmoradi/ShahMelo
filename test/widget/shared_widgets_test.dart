@@ -2,11 +2,11 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:melora/core/design_system/theme/app_theme.dart';
-import 'package:melora/core/design_system/widgets/artwork_widget.dart';
-import 'package:melora/core/design_system/widgets/selection_checkbox.dart';
-import 'package:melora/core/design_system/widgets/state_widgets.dart';
-import 'package:melora/core/design_system/widgets/track_tile.dart';
+import 'package:shahmelo/core/design_system/theme/app_theme.dart';
+import 'package:shahmelo/core/design_system/widgets/artwork_widget.dart';
+import 'package:shahmelo/core/design_system/widgets/selection_checkbox.dart';
+import 'package:shahmelo/core/design_system/widgets/state_widgets.dart';
+import 'package:shahmelo/core/design_system/widgets/track_tile.dart';
 
 void main() {
   testWidgets('ArtworkWidget passes the explicit album-art URI to its loader', (

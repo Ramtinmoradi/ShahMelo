@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/design_system/widgets/app_buttons.dart';
-import 'package:melora/core/design_system/widgets/melora_logo_mark.dart';
-import 'package:melora/core/design_system/widgets/state_widgets.dart';
-import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/widgets/app_buttons.dart';
+import 'package:shahmelo/core/design_system/widgets/shahmelo_logo_mark.dart';
+import 'package:shahmelo/core/design_system/widgets/state_widgets.dart';
+import 'package:shahmelo/features/library/presentation/bloc/library_bloc.dart';
 
 class LibraryStateView extends StatelessWidget {
   const LibraryStateView({super.key, required this.state});
@@ -24,7 +24,7 @@ class LibraryStateView extends StatelessWidget {
       LibraryStatus.permissionDenied => EmptyStateWidget(
         icon: Icons.folder_off_outlined,
         title: 'Permission denied',
-        message: 'Melora needs local audio permission to find and play music stored on your device.',
+        message: 'Shahmelo needs local audio permission to find and play music stored on your device.',
         primaryActionLabel: 'Allow Audio Access',
         onPrimaryAction: () => bloc.add(const LibraryPermissionRequested()),
         secondaryActionLabel: 'Retry check',
@@ -51,7 +51,7 @@ class LibraryStateView extends StatelessWidget {
       ),
       LibraryStatus.scanFailed => ErrorStateWidget(
         title: 'Music scan failed',
-        message: state.errorMessage ?? 'Melora could not read your local MediaStore library. Check permissions and try again.',
+        message: state.errorMessage ?? 'Shahmelo could not read your local MediaStore library. Check permissions and try again.',
         primaryActionLabel: 'Retry scan',
         onPrimaryAction: () => bloc.add(const LibraryScanRequested()),
         secondaryActionLabel: 'Check permissions',
@@ -69,7 +69,7 @@ class _PermissionRationaleView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.s20),
@@ -78,10 +78,10 @@ class _PermissionRationaleView extends StatelessWidget {
           children: [
             Row(
               children: [
-                const MeloraLogoMark(size: 24),
+                const ShahmeloLogoMark(size: 24),
                 const SizedBox(width: AppSpacing.s12),
                 Text(
-                  'Melora',
+                  'Shahmelo',
                   style: AppTypography.titleLarge.copyWith(
                     color: colors.textPrimary,
                   ),
@@ -111,7 +111,7 @@ class _PermissionRationaleView extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.s8),
             Text(
-              'Melora needs permission to read music and audio stored on your Android device so it can build your offline library.',
+              'Shahmelo needs permission to read music and audio stored on your Android device so it can build your offline library.',
               style: AppTypography.bodyRegular.copyWith(
                 color: colors.textSecondary,
               ),
@@ -134,7 +134,7 @@ class _PermissionRationaleView extends StatelessWidget {
                   _RationaleRow(
                     icon: Icons.folder_outlined,
                     title: 'Audio folders only',
-                    subtitle: 'Melora only scans audio formats like MP3, FLAC, WAV, and M4A.',
+                    subtitle: 'Shahmelo only scans audio formats like MP3, FLAC, WAV, and M4A.',
                   ),
                 ],
               ),
@@ -166,7 +166,7 @@ class _RationaleRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -204,7 +204,7 @@ class _ScanningMusicView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     final label = scannedCount > 0
         ? '$scannedCount audio files discovered so far'
         : 'Querying Android MediaStore...';

@@ -1,6 +1,6 @@
 abstract final class MediaStoreChannelContract {
-  static const String methodChannelName = 'melora/media_store';
-  static const String progressChannelName = 'melora/media_store/scan_progress';
+  static const String methodChannelName = 'shahmelo/media_store';
+  static const String progressChannelName = 'shahmelo/media_store/scan_progress';
 
   static const String checkAudioPermission = 'checkAudioPermission';
   static const String requestAudioPermission = 'requestAudioPermission';

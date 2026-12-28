@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:melora/features/playlists/domain/usecases/playlist_usecases.dart';
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/playlists/domain/usecases/playlist_usecases.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 enum PlaylistStatus { initial, loading, loaded, failure }
 

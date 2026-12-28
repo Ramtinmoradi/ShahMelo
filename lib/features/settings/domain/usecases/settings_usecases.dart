@@ -1,5 +1,5 @@
-import 'package:melora/features/settings/domain/entities/user_settings.dart';
-import 'package:melora/features/settings/domain/repositories/settings_repository.dart';
+import 'package:shahmelo/features/settings/domain/entities/user_settings.dart';
+import 'package:shahmelo/features/settings/domain/repositories/settings_repository.dart';
 
 class LoadSettingsUseCase {
   const LoadSettingsUseCase(this._repository);

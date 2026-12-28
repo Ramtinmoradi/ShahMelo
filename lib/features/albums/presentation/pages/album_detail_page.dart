@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/design_system/widgets/app_buttons.dart';
-import 'package:melora/core/design_system/widgets/artwork_widget.dart';
-import 'package:melora/core/design_system/widgets/state_widgets.dart';
-import 'package:melora/core/design_system/widgets/track_tile.dart';
-import 'package:melora/core/utils/duration_formatter.dart';
-import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
-import 'package:melora/features/player/presentation/bloc/player_bloc.dart';
-import 'package:melora/features/player/presentation/widgets/track_options_sheet.dart';
-import 'package:melora/shared/domain/entities/library_collections.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/widgets/app_buttons.dart';
+import 'package:shahmelo/core/design_system/widgets/artwork_widget.dart';
+import 'package:shahmelo/core/design_system/widgets/state_widgets.dart';
+import 'package:shahmelo/core/design_system/widgets/track_tile.dart';
+import 'package:shahmelo/core/utils/duration_formatter.dart';
+import 'package:shahmelo/features/library/domain/repositories/library_repository.dart';
+import 'package:shahmelo/features/library/presentation/bloc/library_bloc.dart';
+import 'package:shahmelo/features/player/presentation/bloc/player_bloc.dart';
+import 'package:shahmelo/features/player/presentation/widgets/track_options_sheet.dart';
+import 'package:shahmelo/shared/domain/entities/library_collections.dart';
 
 class AlbumDetailPage extends StatelessWidget {
   const AlbumDetailPage({
@@ -28,7 +28,7 @@ class AlbumDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     final libState = context.watch<LibraryBloc>().state;
     Album? album;
     for (final candidate in libState.albums) {

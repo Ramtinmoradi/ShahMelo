@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:melora/core/error/exceptions.dart';
-import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/features/library/domain/usecases/library_usecases.dart';
-import 'package:melora/shared/domain/entities/library_collections.dart';
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/core/error/exceptions.dart';
+import 'package:shahmelo/features/library/domain/repositories/library_repository.dart';
+import 'package:shahmelo/features/library/domain/usecases/library_usecases.dart';
+import 'package:shahmelo/shared/domain/entities/library_collections.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 enum LibraryStatus {
   initial,

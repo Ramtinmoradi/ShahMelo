@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:melora/features/settings/domain/entities/user_settings.dart';
-import 'package:melora/features/settings/domain/usecases/settings_usecases.dart';
+import 'package:shahmelo/features/settings/domain/entities/user_settings.dart';
+import 'package:shahmelo/features/settings/domain/usecases/settings_usecases.dart';
 
 class SettingsState extends Equatable {
   const SettingsState({

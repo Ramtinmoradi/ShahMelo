@@ -1,10 +1,10 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:melora/core/database/app_database.dart';
-import 'package:melora/features/favorites/data/repositories/favorites_repository_impl.dart';
-import 'package:melora/features/settings/data/repositories/settings_repository_impl.dart';
-import 'package:melora/features/settings/domain/entities/user_settings.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/core/database/app_database.dart';
+import 'package:shahmelo/features/favorites/data/repositories/favorites_repository_impl.dart';
+import 'package:shahmelo/features/settings/data/repositories/settings_repository_impl.dart';
+import 'package:shahmelo/features/settings/domain/entities/user_settings.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 Track _track() => const Track(
   id: 'track-1',

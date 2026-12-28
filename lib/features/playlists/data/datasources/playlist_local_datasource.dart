@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
-import 'package:melora/core/database/app_database.dart';
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/core/database/app_database.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class PlaylistLocalDataSource {
   const PlaylistLocalDataSource({required AppDatabase database})

@@ -32,7 +32,7 @@ if (releaseTaskRequested && !hasReleaseSigning) {
 
 
 android {
-    namespace = "com.ramtinmoradiii.melora"
+    namespace = "com.ramtinmoradiii.shahmelo"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -43,7 +43,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.ramtinmoradiii.melora"
+        applicationId = "com.ramtinmoradiii.shahmelo"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -62,6 +62,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+        }
+
         release {
             signingConfig = if (hasReleaseSigning) {
                 signingConfigs.getByName("release")

@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/design_system/widgets/app_buttons.dart';
-import 'package:melora/core/utils/duration_formatter.dart';
-import 'package:melora/features/player/presentation/bloc/player_bloc.dart';
-import 'package:melora/features/sleep_timer/presentation/bloc/sleep_timer_cubit.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/widgets/app_buttons.dart';
+import 'package:shahmelo/core/utils/duration_formatter.dart';
+import 'package:shahmelo/features/player/presentation/bloc/player_bloc.dart';
+import 'package:shahmelo/features/sleep_timer/presentation/bloc/sleep_timer_cubit.dart';
 
 class SleepTimerPage extends StatelessWidget {
   const SleepTimerPage({super.key});
@@ -23,7 +23,7 @@ class SleepTimerPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     final currentTrackTitle =
         context.watch<PlayerBloc>().state.currentTrack?.title ??
         'current track';

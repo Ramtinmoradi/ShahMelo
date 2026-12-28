@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/app/router/app_routes.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/design_system/widgets/state_widgets.dart';
-import 'package:melora/features/favorites/presentation/bloc/favorites_cubit.dart';
-import 'package:melora/features/player/presentation/bloc/player_bloc.dart';
-import 'package:melora/features/playlists/presentation/bloc/playlist_bloc.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/app/router/app_routes.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/widgets/state_widgets.dart';
+import 'package:shahmelo/features/favorites/presentation/bloc/favorites_cubit.dart';
+import 'package:shahmelo/features/player/presentation/bloc/player_bloc.dart';
+import 'package:shahmelo/features/playlists/presentation/bloc/playlist_bloc.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 Future<void> showTrackOptionsSheet({
   required BuildContext context,
   required Track track,
 }) {
-  return showMeloraBottomSheet<void>(
+  return showShahmeloBottomSheet<void>(
     context: context,
     child: _TrackOptionsSheetContent(track: track),
   );
@@ -28,7 +28,7 @@ class _TrackOptionsSheetContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     final isFav = context.watch<FavoritesCubit>().state.isFavorite(track.id);
 
     return Padding(
@@ -123,7 +123,7 @@ class _TrackOptionsSheetContent extends StatelessWidget {
 
   void _showAddToPlaylistPicker(BuildContext context, Track track) {
     final playlists = context.read<PlaylistBloc>().state.playlists;
-    showMeloraBottomSheet<void>(
+    showShahmeloBottomSheet<void>(
       context: context,
       child: Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.s16),
@@ -136,7 +136,7 @@ class _TrackOptionsSheetContent extends StatelessWidget {
               child: Text(
                 'Add to playlist',
                 style: AppTypography.titleLarge.copyWith(
-                  color: context.meloraColors.textPrimary,
+                  color: context.shahmeloColors.textPrimary,
                 ),
               ),
             ),

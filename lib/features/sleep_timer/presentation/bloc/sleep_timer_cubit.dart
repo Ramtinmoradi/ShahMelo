@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:melora/features/player/domain/repositories/player_repository.dart';
+import 'package:shahmelo/features/player/domain/repositories/player_repository.dart';
 
 class SleepTimerState extends Equatable {
   const SleepTimerState({

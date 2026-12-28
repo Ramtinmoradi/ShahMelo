@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
-import 'package:melora/core/database/app_database.dart';
-import 'package:melora/features/favorites/domain/repositories/favorites_repository.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/core/database/app_database.dart';
+import 'package:shahmelo/features/favorites/domain/repositories/favorites_repository.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class FavoritesRepositoryImpl implements FavoritesRepository {
   const FavoritesRepositoryImpl({required AppDatabase database})

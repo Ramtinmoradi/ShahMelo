@@ -1,13 +1,13 @@
-import 'package:melora/features/player/data/services/melora_audio_handler.dart';
-import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
-import 'package:melora/features/player/domain/repositories/player_repository.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/player/data/services/shahmelo_audio_handler.dart';
+import 'package:shahmelo/features/player/domain/entities/repeat_mode_option.dart';
+import 'package:shahmelo/features/player/domain/repositories/player_repository.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class PlayerRepositoryImpl implements PlayerRepository {
-  const PlayerRepositoryImpl({required MeloraAudioHandler audioHandler})
+  const PlayerRepositoryImpl({required ShahmeloAudioHandler audioHandler})
     : _handler = audioHandler;
 
-  final MeloraAudioHandler _handler;
+  final ShahmeloAudioHandler _handler;
 
   @override
   List<Track> get currentQueue => _handler.currentQueue;

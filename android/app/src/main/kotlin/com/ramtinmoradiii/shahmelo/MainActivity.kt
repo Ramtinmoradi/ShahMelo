@@ -1,4 +1,4 @@
-package com.ramtinmoradiii.melora
+package com.ramtinmoradiii.shahmelo
 
 import android.content.Intent
 import com.ryanheise.audioservice.AudioServiceActivity

@@ -2,8 +2,8 @@ import 'dart:collection';
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
 
 typedef ArtworkLoader = Future<Uint8List?> Function(
   String contentUri, {
@@ -131,7 +131,7 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
     final bytes = _bytes;
 
     return ClipRRect(
@@ -212,7 +212,7 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
     }
   }
 
-  Widget _buildPlaceholder(MeloraThemeExtension colors) {
+  Widget _buildPlaceholder(ShahmeloThemeExtension colors) {
     return Container(
       color: colors.surfaceSubtle,
       alignment: Alignment.center,

@@ -1,6 +1,6 @@
 # Architecture
 
-Melora follows Feature-First Clean Architecture with one-way dependencies:
+Shahmelo follows Feature-First Clean Architecture with one-way dependencies:
 
 ```text
 Presentation -> Domain <- Data

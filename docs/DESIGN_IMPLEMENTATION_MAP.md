@@ -22,7 +22,7 @@
 | 18 | Empty Library | `LibraryStateView` (`LibraryStatus.empty`) | Light / Dark |
 | 19 | Music Permission | `LibraryStateView` (`LibraryStatus.permissionRequired`) | Light / Dark |
 | 20 | Scanning Music | `LibraryStateView` (`LibraryStatus.scanning`) | Light / Dark |
-| 21 | Media Controls | Native Android `AudioService` / `MediaSession` (`MeloraAudioHandler`) | System |
+| 21 | Media Controls | Native Android `AudioService` / `MediaSession` (`ShahmeloAudioHandler`) | System |
 | 22 | Folder Detail | `FolderDetailPage` | Light / Dark |
 | 23 | Permission Denied | `LibraryStateView` (`LibraryStatus.permissionDenied`) | Light / Dark |
 | 24 | Permission Permanently Denied | `LibraryStateView` (`LibraryStatus.permissionPermanentlyDenied`) | Light / Dark |

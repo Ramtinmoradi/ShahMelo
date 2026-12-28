@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/spacing/app_spacing.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
-import 'package:melora/core/design_system/widgets/artwork_widget.dart';
-import 'package:melora/core/design_system/widgets/selection_checkbox.dart';
-import 'package:melora/core/utils/duration_formatter.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/spacing/app_spacing.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/widgets/artwork_widget.dart';
+import 'package:shahmelo/core/design_system/widgets/selection_checkbox.dart';
+import 'package:shahmelo/core/utils/duration_formatter.dart';
 
 class TrackTile extends StatelessWidget {
   const TrackTile({
@@ -57,7 +57,7 @@ class TrackTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.meloraColors;
+    final colors = context.shahmeloColors;
 
     final Widget leading = _buildLeading(colors);
 
@@ -137,7 +137,7 @@ class TrackTile extends StatelessWidget {
                                 ? Icons.favorite_rounded
                                 : Icons.favorite_border_rounded,
                             color: (isFavorite ?? false)
-                                ? colors.primary
+                                ? colors.accentCoral
                                 : colors.iconSecondary,
                           ),
                         ),
@@ -180,7 +180,7 @@ class TrackTile extends StatelessWidget {
     );
   }
 
-  Widget _buildLeading(MeloraThemeExtension colors) {
+  Widget _buildLeading(ShahmeloThemeExtension colors) {
     if (!showArtwork && trackIndex != null) {
       return SizedBox(
         width: AppSpacing.s32,
@@ -213,7 +213,7 @@ class TrackTile extends StatelessWidget {
     );
   }
 
-  Widget _buildDragHandle(MeloraThemeExtension colors) {
+  Widget _buildDragHandle(ShahmeloThemeExtension colors) {
     final handle = SizedBox(
       width: 28,
       height: AppSpacing.minTouchTarget,

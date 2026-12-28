@@ -1,33 +1,35 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:melora/core/design_system/radius/app_radius.dart';
-import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
-import 'package:melora/core/design_system/typography/app_typography.dart';
+import 'package:shahmelo/core/design_system/radius/app_radius.dart';
+import 'package:shahmelo/core/design_system/theme/shahmelo_theme_extension.dart';
+import 'package:shahmelo/core/design_system/typography/app_typography.dart';
 
 abstract final class AppTheme {
   static ThemeData get light => _buildTheme(
     brightness: Brightness.light,
-    palette: MeloraThemeExtension.light,
+    palette: ShahmeloThemeExtension.light,
   );
 
   static ThemeData get dark => _buildTheme(
     brightness: Brightness.dark,
-    palette: MeloraThemeExtension.dark,
+    palette: ShahmeloThemeExtension.dark,
   );
 
   static ThemeData _buildTheme({
     required Brightness brightness,
-    required MeloraThemeExtension palette,
+    required ShahmeloThemeExtension palette,
   }) {
     final isDark = brightness == Brightness.dark;
     final colorScheme = ColorScheme(
       brightness: brightness,
       primary: palette.primary,
       onPrimary: palette.onPrimary,
-      secondary: palette.surfaceSubtle,
-      onSecondary: palette.textPrimary,
-      error: palette.primary,
-      onError: palette.onPrimary,
+      secondary: palette.accentCoral,
+      onSecondary: Colors.white,
+      error: palette.accentCoral,
+      onError: Colors.white,
+      tertiary: palette.accentSand,
+      onTertiary: palette.textPrimary,
       surface: palette.surface,
       onSurface: palette.textPrimary,
     );
@@ -122,11 +124,11 @@ abstract final class AppTheme {
         ),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: palette.primary,
+        backgroundColor: palette.accentCoral,
         contentTextStyle: AppTypography.bodyMedium.copyWith(
-          color: palette.onPrimary,
+          color: Colors.white,
         ),
-        actionTextColor: palette.onPrimary,
+        actionTextColor: Colors.white,
         behavior: SnackBarBehavior.floating,
         shape: const RoundedRectangleBorder(borderRadius: AppRadius.mdRadius),
       ),

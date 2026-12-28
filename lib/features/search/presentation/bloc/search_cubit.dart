@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:melora/shared/domain/entities/library_collections.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/shared/domain/entities/library_collections.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class SearchState extends Equatable {
   const SearchState({

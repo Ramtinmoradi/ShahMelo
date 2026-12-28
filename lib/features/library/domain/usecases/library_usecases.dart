@@ -1,7 +1,7 @@
-import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/shared/domain/entities/library_snapshot.dart';
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/library/domain/repositories/library_repository.dart';
+import 'package:shahmelo/shared/domain/entities/library_snapshot.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class ScanLocalAudioUseCase {
   const ScanLocalAudioUseCase(this._repository);

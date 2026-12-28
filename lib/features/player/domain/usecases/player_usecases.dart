@@ -1,5 +1,5 @@
-import 'package:melora/features/player/domain/repositories/player_repository.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/player/domain/repositories/player_repository.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class PlayQueueUseCase {
   const PlayQueueUseCase(this._repository);

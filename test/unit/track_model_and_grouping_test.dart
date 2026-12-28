@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:melora/core/platform/media_store_channel_contract.dart';
-import 'package:melora/core/utils/duration_formatter.dart';
-import 'package:melora/features/library/data/datasources/media_store_datasource.dart';
-import 'package:melora/features/library/data/models/track_model.dart';
-import 'package:melora/features/library/data/repositories/library_repository_impl.dart';
-import 'package:melora/features/playlists/presentation/bloc/playlist_bloc.dart';
-import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/core/platform/media_store_channel_contract.dart';
+import 'package:shahmelo/core/utils/duration_formatter.dart';
+import 'package:shahmelo/features/library/data/datasources/media_store_datasource.dart';
+import 'package:shahmelo/features/library/data/models/track_model.dart';
+import 'package:shahmelo/features/library/data/repositories/library_repository_impl.dart';
+import 'package:shahmelo/features/playlists/presentation/bloc/playlist_bloc.dart';
+import 'package:shahmelo/shared/domain/entities/playlist_and_permission.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 class _FakeMediaStoreDataSource extends Fake implements MediaStoreDataSource {}
 

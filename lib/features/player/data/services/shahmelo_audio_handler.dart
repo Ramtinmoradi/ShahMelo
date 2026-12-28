@@ -6,17 +6,17 @@ import 'package:audio_service/audio_service.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
-import 'package:melora/shared/domain/entities/track.dart';
+import 'package:shahmelo/features/player/domain/entities/repeat_mode_option.dart';
+import 'package:shahmelo/shared/domain/entities/track.dart';
 
 typedef MediaArtworkLoader = Future<Uint8List?> Function(
   String contentUri, {
   String? artworkUri,
 });
 
-class MeloraAudioHandler extends BaseAudioHandler
+class ShahmeloAudioHandler extends BaseAudioHandler
     with QueueHandler, SeekHandler {
-  MeloraAudioHandler({
+  ShahmeloAudioHandler({
     AudioPlayer? audioPlayer,
     required MediaArtworkLoader artworkLoader,
   }) : _player = audioPlayer ?? AudioPlayer(),
@@ -26,7 +26,7 @@ class MeloraAudioHandler extends BaseAudioHandler
   }
 
   static const int _maxArtworkCacheFiles = 24;
-  static const String _artworkCacheFilePrefix = 'melora-artwork-v2-';
+  static const String _artworkCacheFilePrefix = 'shahmelo-artwork-v2-';
 
   final AudioPlayer _player;
   final MediaArtworkLoader _artworkLoader;

@@ -1,26 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melora/app/router/app_router.dart';
-import 'package:melora/core/design_system/theme/app_theme.dart';
-import 'package:melora/core/di/service_locator.dart';
-import 'package:melora/features/favorites/presentation/bloc/favorites_cubit.dart';
-import 'package:melora/features/library/domain/repositories/library_repository.dart';
-import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
-import 'package:melora/features/player/presentation/bloc/player_bloc.dart';
-import 'package:melora/features/playlists/presentation/bloc/playlist_bloc.dart';
-import 'package:melora/features/search/presentation/bloc/search_cubit.dart';
-import 'package:melora/features/settings/presentation/bloc/settings_cubit.dart';
-import 'package:melora/features/sleep_timer/presentation/bloc/sleep_timer_cubit.dart';
+import 'package:shahmelo/app/router/app_router.dart';
+import 'package:shahmelo/core/design_system/theme/app_theme.dart';
+import 'package:shahmelo/core/di/service_locator.dart';
+import 'package:shahmelo/features/favorites/presentation/bloc/favorites_cubit.dart';
+import 'package:shahmelo/features/library/domain/repositories/library_repository.dart';
+import 'package:shahmelo/features/library/presentation/bloc/library_bloc.dart';
+import 'package:shahmelo/features/player/presentation/bloc/player_bloc.dart';
+import 'package:shahmelo/features/playlists/presentation/bloc/playlist_bloc.dart';
+import 'package:shahmelo/features/search/presentation/bloc/search_cubit.dart';
+import 'package:shahmelo/features/settings/presentation/bloc/settings_cubit.dart';
+import 'package:shahmelo/features/sleep_timer/presentation/bloc/sleep_timer_cubit.dart';
 
-class MeloraApp extends StatefulWidget {
-  const MeloraApp({super.key});
+class ShahmeloApp extends StatefulWidget {
+  const ShahmeloApp({super.key});
 
   @override
-  State<MeloraApp> createState() => _MeloraAppState();
+  State<ShahmeloApp> createState() => _ShahmeloAppState();
 }
 
-class _MeloraAppState extends State<MeloraApp> {
+class _ShahmeloAppState extends State<ShahmeloApp> {
   late final GoRouter _router = createAppRouter(
     libraryRepository: sl<LibraryRepository>(),
   );
@@ -48,7 +48,7 @@ class _MeloraAppState extends State<MeloraApp> {
       child: BlocBuilder<SettingsCubit, SettingsState>(
         builder: (context, settings) {
           return MaterialApp.router(
-            title: 'Melora',
+            title: 'Shahmelo',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
