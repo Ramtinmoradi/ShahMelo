@@ -85,7 +85,7 @@ class SettingsPage extends StatelessWidget {
                   ),
                   trailing: Switch(
                     value: settings.gaplessPlayback,
-                    activeColor: colors.onPrimary,
+                    activeThumbColor: colors.onPrimary,
                     activeTrackColor: colors.primary,
                     onChanged: (v) =>
                         context.read<SettingsCubit>().setGaplessPlayback(v),
