@@ -229,7 +229,7 @@ class _SongsTab extends StatelessWidget {
               clipBehavior: Clip.antiAlias,
               child: ListView.builder(
                 itemCount: state.tracks.length,
-                scrollCacheExtent: 160,
+                scrollCacheExtent: const ScrollCacheExtent.pixels(160),
                 itemBuilder: (context, index) {
                   final track = state.tracks[index];
                   return TrackTile(
