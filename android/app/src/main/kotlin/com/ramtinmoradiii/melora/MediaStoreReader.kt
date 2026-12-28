@@ -5,12 +5,14 @@ import android.content.Context
 import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import android.util.Size
 import java.io.ByteArrayOutputStream
+import java.nio.ByteBuffer
 
 class MediaStoreReader(private val context: Context) {
 
@@ -153,19 +155,6 @@ class MediaStoreReader(private val context: Context) {
         contentUriString: String,
         artworkUriString: String?,
     ): ByteArray? {
-        if (!artworkUriString.isNullOrBlank()) {
-            try {
-                val artworkUri = Uri.parse(artworkUriString)
-                val artworkBytes = context.contentResolver
-                    .openInputStream(artworkUri)
-                    ?.use { it.readBytes() }
-                    ?.toCompressedJpeg()
-                if (artworkBytes != null) return artworkBytes
-            } catch (_: Exception) {
-                // Continue with the track's embedded artwork.
-            }
-        }
-
         val trackUri = Uri.parse(contentUriString)
         val retriever = MediaMetadataRetriever()
         val embeddedArtwork = try {
@@ -181,6 +170,19 @@ class MediaStoreReader(private val context: Context) {
             }
         }
         if (embeddedArtwork != null) return embeddedArtwork
+
+        if (!artworkUriString.isNullOrBlank()) {
+            try {
+                val artworkUri = Uri.parse(artworkUriString)
+                val albumArtwork = context.contentResolver
+                    .openInputStream(artworkUri)
+                    ?.use { it.readBytes() }
+                    ?.toCompressedJpeg()
+                if (albumArtwork != null) return albumArtwork
+            } catch (_: Exception) {
+                // Continue with the track thumbnail.
+            }
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
@@ -260,31 +262,58 @@ class MediaStoreReader(private val context: Context) {
     private fun ByteArray.toCompressedJpeg(): ByteArray? {
         if (isEmpty()) return null
 
-        return try {
+        val bitmap = try {
             val bounds = BitmapFactory.Options().apply {
                 inJustDecodeBounds = true
             }
             BitmapFactory.decodeByteArray(this, 0, size, bounds)
-            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
 
-            var sampleSize = 1
-            while (maxOf(bounds.outWidth, bounds.outHeight) / sampleSize > MAX_ARTWORK_SIZE_PX) {
-                sampleSize *= 2
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+                null
+            } else {
+                var sampleSize = 1
+                while (maxOf(bounds.outWidth, bounds.outHeight) / sampleSize > MAX_ARTWORK_SIZE_PX) {
+                    sampleSize *= 2
+                }
+
+                BitmapFactory.decodeByteArray(
+                    this,
+                    0,
+                    size,
+                    BitmapFactory.Options().apply {
+                        inSampleSize = sampleSize
+                    },
+                )
             }
-
-            val bitmap = BitmapFactory.decodeByteArray(
-                this,
-                0,
-                size,
-                BitmapFactory.Options().apply {
-                    inSampleSize = sampleSize
-                },
-            ) ?: return null
-
-            bitmap.toCompressedBytes()
         } catch (_: Exception) {
             null
         }
+        if (bitmap != null) return bitmap.toCompressedBytes()
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val decodedBitmap = try {
+                ImageDecoder.decodeBitmap(
+                    ImageDecoder.createSource(ByteBuffer.wrap(this)),
+                ) { decoder, info, _ ->
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                    val width = info.size.width
+                    val height = info.size.height
+                    val longestSide = maxOf(width, height)
+                    if (longestSide > MAX_ARTWORK_SIZE_PX) {
+                        val scale = MAX_ARTWORK_SIZE_PX.toFloat() / longestSide
+                        decoder.setTargetSize(
+                            (width * scale).toInt().coerceAtLeast(1),
+                            (height * scale).toInt().coerceAtLeast(1),
+                        )
+                    }
+                }
+            } catch (_: Exception) {
+                null
+            }
+            return decodedBitmap?.toCompressedBytes()
+        }
+
+        return null
     }
 
     private fun Bitmap.toCompressedBytes(): ByteArray? {
