@@ -1,12 +1,12 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:melora/core/error/exceptions.dart';
-import 'package:melora/core/platform/media_store_platform_adapter.dart';
+import 'package:melora/features/library/domain/entities/scan_progress.dart';
 import 'package:melora/features/library/domain/repositories/library_repository.dart';
 import 'package:melora/features/library/domain/usecases/library_usecases.dart';
 import 'package:melora/features/library/presentation/bloc/library_bloc.dart';
 import 'package:melora/features/search/presentation/bloc/search_cubit.dart';
-import 'package:melora/shared/domain/entities/library_collections.dart';
+import 'package:melora/shared/domain/entities/library_snapshot.dart';
 import 'package:melora/shared/domain/entities/playlist_and_permission.dart';
 import 'package:melora/shared/domain/entities/track.dart';
 import 'package:mocktail/mocktail.dart';
@@ -35,13 +35,20 @@ void main() {
   setUp(() {
     repo = _MockLibraryRepository();
     when(() => repo.watchScanProgress())
-        .thenAnswer((_) => const Stream<ScanProgressEvent>.empty());
+        .thenAnswer((_) => const Stream<ScanProgress>.empty());
     when(() => repo.getRecentlyPlayedIds()).thenAnswer((_) async => const []);
-    when(() => repo.sortTracks(any(), any()))
-        .thenAnswer((inv) => inv.positionalArguments[0] as List<Track>);
-    when(() => repo.groupAlbums(any())).thenReturn(const <Album>[]);
-    when(() => repo.groupArtists(any())).thenReturn(const <Artist>[]);
-    when(() => repo.groupFolders(any())).thenReturn(const <AudioFolder>[]);
+    when(() => repo.sortTracks(any(), any())).thenAnswer(
+      (inv) async => inv.positionalArguments[0] as List<Track>,
+    );
+    when(() => repo.buildSnapshot(any(), any())).thenAnswer((inv) async {
+      final tracks = inv.positionalArguments[0] as List<Track>;
+      return LibrarySnapshot(
+        tracks: tracks,
+        albums: const [],
+        artists: const [],
+        folders: const [],
+      );
+    });
   });
 
   LibraryBloc buildBloc() => LibraryBloc(
