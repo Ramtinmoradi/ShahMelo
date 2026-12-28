@@ -2,10 +2,10 @@ import 'service_locator_imports.dart';
 
 final GetIt sl = GetIt.instance;
 
-Future<void> configureDependencies() async {
-  await _injectCore();
-  await _injectPlayer();
+Future<void> init() async {
+  _injectCore();
   _injectLibrary();
+  await _injectPlayer();
   _injectPlaylists();
   _injectFavorites();
   _injectSettings();
@@ -13,7 +13,7 @@ Future<void> configureDependencies() async {
   _injectSearch();
 }
 
-Future<void> _injectCore() async {
+void _injectCore() {
   sl.registerLazySingleton<AppDatabase>(() => AppDatabase());
   sl.registerLazySingleton<MediaStorePlatformAdapter>(
     () => MediaStorePlatformAdapter(),
@@ -22,7 +22,7 @@ Future<void> _injectCore() async {
 
 Future<void> _injectPlayer() async {
   final handler = await AudioService.init<MeloraAudioHandler>(
-    builder: MeloraAudioHandler.new,
+    builder: () => MeloraAudioHandler(),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'com.ramtinmoradiii.melora.channel.audio',
       androidNotificationChannelName: 'Melora Playback',
