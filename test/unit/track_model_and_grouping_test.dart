@@ -90,30 +90,33 @@ void main() {
       expect(first.artworkCacheKey, second.artworkCacheKey);
     });
 
-    test('does not share artwork cache across tracks with conflicting album ids', () {
-      final first = TrackModel.fromMediaStoreMap({
-        'id': '301',
-        'contentUri': 'content://media/external/audio/media/301',
-        'title': 'First Track',
-        'artist': 'Artist A',
-        'album': 'Album A',
-        'albumId': '42',
-        'artworkUri': 'content://media/external/audio/albumart/42',
-      });
-      final second = TrackModel.fromMediaStoreMap({
-        'id': '302',
-        'contentUri': 'content://media/external/audio/media/302',
-        'title': 'Second Track',
-        'artist': 'Artist B',
-        'album': 'Album B',
-        'albumId': '42',
-        'artworkUri': 'content://media/external/audio/albumart/42',
-      });
+    test(
+      'does not share artwork cache across tracks with conflicting album ids',
+      () {
+        final first = TrackModel.fromMediaStoreMap({
+          'id': '301',
+          'contentUri': 'content://media/external/audio/media/301',
+          'title': 'First Track',
+          'artist': 'Artist A',
+          'album': 'Album A',
+          'albumId': '42',
+          'artworkUri': 'content://media/external/audio/albumart/42',
+        });
+        final second = TrackModel.fromMediaStoreMap({
+          'id': '302',
+          'contentUri': 'content://media/external/audio/media/302',
+          'title': 'Second Track',
+          'artist': 'Artist B',
+          'album': 'Album B',
+          'albumId': '42',
+          'artworkUri': 'content://media/external/audio/albumart/42',
+        });
 
-      expect(first.artworkCacheKey, isNot(second.artworkCacheKey));
-      expect(first.artworkCacheKey, contains('Album A'.toLowerCase()));
-      expect(second.artworkCacheKey, contains('Album B'.toLowerCase()));
-    });
+        expect(first.artworkCacheKey, isNot(second.artworkCacheKey));
+        expect(first.artworkCacheKey, contains('Album A'.toLowerCase()));
+        expect(second.artworkCacheKey, contains('Album B'.toLowerCase()));
+      },
+    );
   });
 
   group('Library collection grouping', () {
@@ -141,7 +144,10 @@ void main() {
       ]);
 
       expect(albums, hasLength(2));
-      expect(albums.map((album) => album.title).toSet(), {'Album A', 'Album B'});
+      expect(albums.map((album) => album.title).toSet(), {
+        'Album A',
+        'Album B',
+      });
       expect(albums.map((album) => album.id).toSet(), hasLength(2));
     });
 

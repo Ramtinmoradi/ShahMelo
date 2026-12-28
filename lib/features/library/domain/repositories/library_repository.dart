@@ -24,10 +24,7 @@ abstract interface class LibraryRepository {
     LibrarySortOption sort,
   );
   Stream<ScanProgress> watchScanProgress();
-  Future<Uint8List?> loadArtwork(
-    String contentUri, {
-    String? artworkUri,
-  });
+  Future<Uint8List?> loadArtwork(String contentUri, {String? artworkUri});
   Future<bool> isTrackReadable(String contentUri);
   Future<void> recordRecentlyPlayed(String trackId);
   Future<List<String>> getRecentlyPlayedIds({int limit = 12});

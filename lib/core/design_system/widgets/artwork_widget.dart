@@ -146,14 +146,16 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
               Image.memory(
                 bytes,
                 fit: BoxFit.cover,
-                cacheWidth: (widget.size * MediaQuery.devicePixelRatioOf(context))
-                    .round()
-                    .clamp(1, 1024)
-                    .toInt(),
-                cacheHeight: (widget.size * MediaQuery.devicePixelRatioOf(context))
-                    .round()
-                    .clamp(1, 1024)
-                    .toInt(),
+                cacheWidth:
+                    (widget.size * MediaQuery.devicePixelRatioOf(context))
+                        .round()
+                        .clamp(1, 1024)
+                        .toInt(),
+                cacheHeight:
+                    (widget.size * MediaQuery.devicePixelRatioOf(context))
+                        .round()
+                        .clamp(1, 1024)
+                        .toInt(),
                 gaplessPlayback: true,
                 errorBuilder: (_, __, ___) {
                   final uri = widget.contentUri;

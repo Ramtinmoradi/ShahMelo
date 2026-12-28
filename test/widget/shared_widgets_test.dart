@@ -32,10 +32,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    expect(
-      requestedArtworkUri,
-      'content://media/external/audio/albumart/42',
-    );
+    expect(requestedArtworkUri, 'content://media/external/audio/albumart/42');
   });
 
   testWidgets('ArtworkWidget falls back when artwork bytes are invalid', (

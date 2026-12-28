@@ -57,10 +57,8 @@ class LibraryRepositoryImpl implements LibraryRepository {
   }
 
   @override
-  Future<Uint8List?> loadArtwork(
-    String contentUri, {
-    String? artworkUri,
-  }) => _dataSource.readArtwork(contentUri, artworkUri: artworkUri);
+  Future<Uint8List?> loadArtwork(String contentUri, {String? artworkUri}) =>
+      _dataSource.readArtwork(contentUri, artworkUri: artworkUri);
 
   @override
   Future<bool> isTrackReadable(String contentUri) =>

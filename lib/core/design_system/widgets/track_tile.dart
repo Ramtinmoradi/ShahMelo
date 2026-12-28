@@ -64,117 +64,117 @@ class TrackTile extends StatelessWidget {
     return RepaintBoundary(
       child: Column(
         mainAxisSize: MainAxisSize.min,
-      children: [
-        Material(
-          color: isPlaying ? colors.surfaceSubtle : Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minHeight: AppSpacing.trackRowMinHeight,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.s12,
-                  vertical: AppSpacing.s8,
+        children: [
+          Material(
+            color: isPlaying ? colors.surfaceSubtle : Colors.transparent,
+            child: InkWell(
+              onTap: onTap,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: AppSpacing.trackRowMinHeight,
                 ),
-                child: Row(
-                  children: [
-                    if (showDragHandle) ...[
-                      _buildDragHandle(colors),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.s12,
+                    vertical: AppSpacing.s8,
+                  ),
+                  child: Row(
+                    children: [
+                      if (showDragHandle) ...[
+                        _buildDragHandle(colors),
+                        const SizedBox(width: AppSpacing.s8),
+                      ],
+                      leading,
+                      const SizedBox(width: AppSpacing.s12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypography.bodyMedium.copyWith(
+                                fontWeight: isPlaying
+                                    ? FontWeight.w600
+                                    : FontWeight.w500,
+                                color: isUnavailable
+                                    ? colors.textTertiary
+                                    : colors.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              isUnavailable ? '$artist · Unavailable' : artist,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypography.labelMedium.copyWith(
+                                color: isUnavailable
+                                    ? colors.textTertiary
+                                    : colors.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                       const SizedBox(width: AppSpacing.s8),
+                      Text(
+                        DurationFormatter.format(duration),
+                        style: AppTypography.duration.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                      if (onFavoritePressed != null)
+                        IconButton(
+                          onPressed: onFavoritePressed,
+                          iconSize: 20,
+                          tooltip: (isFavorite ?? false)
+                              ? 'Remove from favorites'
+                              : 'Add to favorites',
+                          icon: Icon(
+                            (isFavorite ?? false)
+                                ? Icons.favorite_rounded
+                                : Icons.favorite_border_rounded,
+                            color: (isFavorite ?? false)
+                                ? colors.primary
+                                : colors.iconSecondary,
+                          ),
+                        ),
+                      if (isSelected != null && onSelectionChanged != null)
+                        SelectionCheckbox(
+                          selected: isSelected!,
+                          onChanged: onSelectionChanged!,
+                          semanticLabel: 'Select $title',
+                        ),
+                      if (onRemovePressed != null)
+                        IconButton(
+                          onPressed: onRemovePressed,
+                          iconSize: 20,
+                          tooltip: 'Remove $title',
+                          icon: Icon(
+                            Icons.close_rounded,
+                            color: colors.iconSecondary,
+                          ),
+                        ),
+                      if (onMorePressed != null)
+                        IconButton(
+                          onPressed: onMorePressed,
+                          iconSize: 20,
+                          tooltip: 'More options for $title',
+                          icon: Icon(
+                            Icons.more_vert_rounded,
+                            color: colors.iconSecondary,
+                          ),
+                        ),
                     ],
-                    leading,
-                    const SizedBox(width: AppSpacing.s12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.bodyMedium.copyWith(
-                              fontWeight: isPlaying
-                                  ? FontWeight.w600
-                                  : FontWeight.w500,
-                              color: isUnavailable
-                                  ? colors.textTertiary
-                                  : colors.textPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            isUnavailable ? '$artist · Unavailable' : artist,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.labelMedium.copyWith(
-                              color: isUnavailable
-                                  ? colors.textTertiary
-                                  : colors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.s8),
-                    Text(
-                      DurationFormatter.format(duration),
-                      style: AppTypography.duration.copyWith(
-                        color: colors.textSecondary,
-                      ),
-                    ),
-                    if (onFavoritePressed != null)
-                      IconButton(
-                        onPressed: onFavoritePressed,
-                        iconSize: 20,
-                        tooltip: (isFavorite ?? false)
-                            ? 'Remove from favorites'
-                            : 'Add to favorites',
-                        icon: Icon(
-                          (isFavorite ?? false)
-                              ? Icons.favorite_rounded
-                              : Icons.favorite_border_rounded,
-                          color: (isFavorite ?? false)
-                              ? colors.primary
-                              : colors.iconSecondary,
-                        ),
-                      ),
-                    if (isSelected != null && onSelectionChanged != null)
-                      SelectionCheckbox(
-                        selected: isSelected!,
-                        onChanged: onSelectionChanged!,
-                        semanticLabel: 'Select $title',
-                      ),
-                    if (onRemovePressed != null)
-                      IconButton(
-                        onPressed: onRemovePressed,
-                        iconSize: 20,
-                        tooltip: 'Remove $title',
-                        icon: Icon(
-                          Icons.close_rounded,
-                          color: colors.iconSecondary,
-                        ),
-                      ),
-                    if (onMorePressed != null)
-                      IconButton(
-                        onPressed: onMorePressed,
-                        iconSize: 20,
-                        tooltip: 'More options for $title',
-                        icon: Icon(
-                          Icons.more_vert_rounded,
-                          color: colors.iconSecondary,
-                        ),
-                      ),
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        if (showDivider)
-          Divider(height: 1, thickness: 1, color: colors.divider),
+          if (showDivider)
+            Divider(height: 1, thickness: 1, color: colors.divider),
         ],
       ),
     );
