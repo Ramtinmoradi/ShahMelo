@@ -24,9 +24,8 @@ void _injectCore() {
 
 Future<void> _injectPlayer() async {
   final handler = await AudioService.init<MeloraAudioHandler>(
-    builder: () => MeloraAudioHandler(
-      artworkLoader: sl<LibraryRepository>().loadArtwork,
-    ),
+    builder: () =>
+        MeloraAudioHandler(artworkLoader: sl<LibraryRepository>().loadArtwork),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'com.ramtinmoradiii.melora.channel.audio',
       androidNotificationChannelName: 'Melora Playback',

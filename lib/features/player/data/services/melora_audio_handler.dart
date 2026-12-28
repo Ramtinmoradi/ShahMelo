@@ -420,9 +420,7 @@ class MeloraAudioHandler extends BaseAudioHandler
     for (final file in artworkFiles) {
       modifiedAt[file] = await file.lastModified();
     }
-    artworkFiles.sort(
-      (a, b) => modifiedAt[b]!.compareTo(modifiedAt[a]!),
-    );
+    artworkFiles.sort((a, b) => modifiedAt[b]!.compareTo(modifiedAt[a]!));
 
     for (final staleFile in artworkFiles.skip(_maxArtworkCacheFiles)) {
       await staleFile.delete();
