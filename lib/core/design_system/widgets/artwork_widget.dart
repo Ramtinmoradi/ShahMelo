@@ -70,7 +70,10 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
       return;
     }
 
-    final pending = _pendingLoads.putIfAbsent(uri, () => loader(uri));
+    final pending = _pendingLoads.putIfAbsent(
+      uri,
+      () async => loader(uri),
+    );
     Uint8List? result;
     try {
       result = await pending;
