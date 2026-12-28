@@ -9,7 +9,10 @@ import 'package:path_provider/path_provider.dart';
 import 'package:melora/features/player/domain/entities/repeat_mode_option.dart';
 import 'package:melora/shared/domain/entities/track.dart';
 
-typedef MediaArtworkLoader = Future<Uint8List?> Function(String contentUri);
+typedef MediaArtworkLoader = Future<Uint8List?> Function(
+  String contentUri, {
+  String? artworkUri,
+});
 
 class MeloraAudioHandler extends BaseAudioHandler
     with QueueHandler, SeekHandler {
@@ -392,7 +395,10 @@ class MeloraAudioHandler extends BaseAudioHandler
         return file.path;
       }
 
-      final bytes = await _artworkLoader(track.contentUri);
+      final bytes = await _artworkLoader(
+        track.contentUri,
+        artworkUri: track.artworkUri,
+      );
       if (bytes == null || bytes.isEmpty) return null;
 
       await file.writeAsBytes(bytes, flush: true);

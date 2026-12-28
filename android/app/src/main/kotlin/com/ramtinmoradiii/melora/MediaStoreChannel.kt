@@ -130,6 +130,7 @@ class MediaStoreChannel(
 
             METHOD_READ_ARTWORK -> {
                 val uri = call.argument<String>("contentUri")
+                val artworkUri = call.argument<String>("artworkUri")
                 if (uri.isNullOrBlank()) {
                     result.error(ERROR_INVALID_ARGUMENT, "Missing contentUri argument.", null)
                     return
@@ -137,7 +138,7 @@ class MediaStoreChannel(
                 try {
                     artworkExecutor.execute {
                         try {
-                            val bytes = mediaStoreReader.readArtworkBytes(uri)
+                            val bytes = mediaStoreReader.readArtworkBytes(uri, artworkUri)
                             mainHandler.post { result.success(bytes) }
                         } catch (ex: Exception) {
                             mainHandler.post {

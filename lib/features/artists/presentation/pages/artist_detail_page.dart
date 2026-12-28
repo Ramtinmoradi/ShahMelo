@@ -55,10 +55,7 @@ class ArtistDetailPage extends StatelessWidget {
       (bloc) => bloc.state.currentTrack?.id,
     );
     final trackCount = selectedArtist.tracks.length;
-    final firstTrack = trackCount == 0 ? null : selectedArtist.tracks.first;
-    final artworkCacheKey = firstTrack == null
-        ? selectedArtist.artworkContentUri
-        : firstTrack.artworkCacheKey;
+    final artworkCacheKey = selectedArtist.artworkCacheKey;
 
     return Scaffold(
       appBar: AppBar(
@@ -76,6 +73,7 @@ class ArtistDetailPage extends StatelessWidget {
               children: [
                 ArtworkWidget(
                   contentUri: selectedArtist.artworkContentUri,
+                  artworkUri: selectedArtist.artworkUri,
                   cacheKey: artworkCacheKey,
                   size: 76,
                   borderRadius: AppRadius.pillRadius,
@@ -161,6 +159,7 @@ class ArtistDetailPage extends StatelessWidget {
               artist: track.album,
               duration: track.duration,
               contentUri: track.contentUri,
+              artworkUri: track.artworkUri,
               artworkCacheKey: trackArtworkKey,
               artworkLoader: libraryRepository.loadArtwork,
               isPlaying: track.id == currentTrackId,

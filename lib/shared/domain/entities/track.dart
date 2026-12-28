@@ -39,8 +39,11 @@ class Track extends Equatable {
 
   String get artworkCacheKey {
     if (!isAvailable) return 'track:$id';
-    if (albumId != '0') return 'album:$albumId';
-    return 'album:meta:${album.toLowerCase()}|${artist.toLowerCase()}';
+    final uri = artworkUri?.trim();
+    if (uri != null && uri.isNotEmpty) {
+      return 'artwork:$uri|${album.toLowerCase()}|${artist.toLowerCase()}';
+    }
+    return 'track:$contentUri:$dateModifiedMs:$fileSize';
   }
 
   Track copyWith({bool? isAvailable}) {

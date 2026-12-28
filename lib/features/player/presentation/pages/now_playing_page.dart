@@ -164,6 +164,8 @@ class NowPlayingPage extends StatelessWidget {
                             clipBehavior: Clip.antiAlias,
                             child: ArtworkWidget(
                               contentUri: track.contentUri,
+                              artworkUri: track.artworkUri,
+                              cacheKey: track.artworkCacheKey,
                               size: size,
                               borderRadius: AppRadius.playerArtworkRadius,
                               loader: libraryRepository.loadArtwork,

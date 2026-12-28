@@ -114,6 +114,7 @@ class _SearchPageState extends State<SearchPage> {
                       artist: track.artist,
                       duration: track.duration,
                       contentUri: track.contentUri,
+                      artworkUri: track.artworkUri,
                       artworkCacheKey: artworkCacheKey,
                       artworkLoader: widget.libraryRepository.loadArtwork,
                       showDivider: index < state.tracks.length - 1,
@@ -137,7 +138,8 @@ class _SearchPageState extends State<SearchPage> {
                     child: ListTile(
                       leading: ArtworkWidget(
                         contentUri: album.artworkContentUri,
-                        cacheKey: 'album:${album.id}',
+                        artworkUri: album.artworkUri,
+                        cacheKey: album.artworkCacheKey,
                         size: AppSpacing.trackArtworkSize,
                         loader: widget.libraryRepository.loadArtwork,
                         placeholderIcon: Icons.album_outlined,
@@ -156,12 +158,7 @@ class _SearchPageState extends State<SearchPage> {
                 itemCount: state.artists.length,
                 itemBuilder: (index) {
                   final artist = state.artists[index];
-                  final firstTrack = artist.tracks.isEmpty
-                      ? null
-                      : artist.tracks.first;
-                  final artworkCacheKey = firstTrack == null
-                      ? artist.artworkContentUri
-                      : firstTrack.artworkCacheKey;
+                  final artworkCacheKey = artist.artworkCacheKey;
                   return Material(
                     color: colors.surface,
                     borderRadius: _rowBorderRadius(index, state.artists.length),
@@ -169,6 +166,7 @@ class _SearchPageState extends State<SearchPage> {
                     child: ListTile(
                       leading: ArtworkWidget(
                         contentUri: artist.artworkContentUri,
+                        artworkUri: artist.artworkUri,
                         cacheKey: artworkCacheKey,
                         size: AppSpacing.trackArtworkSize,
                         borderRadius: AppRadius.pillRadius,

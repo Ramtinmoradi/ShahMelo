@@ -128,6 +128,7 @@ class FolderDetailPage extends StatelessWidget {
               artist: track.artist,
               duration: track.duration,
               contentUri: track.contentUri,
+              artworkUri: track.artworkUri,
               artworkCacheKey: artworkCacheKey,
               artworkLoader: libraryRepository.loadArtwork,
               isPlaying: track.id == currentTrackId,

@@ -73,7 +73,8 @@ class AlbumDetailPage extends StatelessWidget {
               children: [
                 ArtworkWidget(
                   contentUri: selectedAlbum.artworkContentUri,
-                  cacheKey: 'album:${selectedAlbum.id}',
+                  artworkUri: selectedAlbum.artworkUri,
+                  cacheKey: selectedAlbum.artworkCacheKey,
                   size: 88,
                   borderRadius: AppRadius.mdRadius,
                   loader: libraryRepository.loadArtwork,

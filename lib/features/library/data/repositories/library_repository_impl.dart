@@ -57,8 +57,10 @@ class LibraryRepositoryImpl implements LibraryRepository {
   }
 
   @override
-  Future<Uint8List?> loadArtwork(String contentUri) =>
-      _dataSource.readArtwork(contentUri);
+  Future<Uint8List?> loadArtwork(
+    String contentUri, {
+    String? artworkUri,
+  }) => _dataSource.readArtwork(contentUri, artworkUri: artworkUri);
 
   @override
   Future<bool> isTrackReadable(String contentUri) =>
@@ -149,8 +151,7 @@ List<Album> _groupAlbums(List<Track> tracks) {
 }
 
 String _albumGroupingKey(Track track) {
-  if (track.albumId != '0') return 'id:${track.albumId}';
-  return 'meta:${track.album.toLowerCase()}|${track.artist.toLowerCase()}';
+  return 'id:${track.albumId}|album:${track.album.toLowerCase()}|artist:${track.artist.toLowerCase()}';
 }
 
 Album _createAlbum(String key, List<Track> tracks) {
@@ -172,11 +173,12 @@ Album _createAlbum(String key, List<Track> tracks) {
   final first = albumTracks.first;
 
   return Album(
-    id: first.albumId != '0' ? first.albumId : key,
+    id: key,
     title: first.album,
     artist: first.artist,
     tracks: albumTracks,
     artworkContentUri: first.contentUri,
+    artworkUri: first.artworkUri,
   );
 }
 
@@ -208,6 +210,7 @@ List<Artist> _groupArtists(List<Track> tracks) {
           albums: _sortByText(artistAlbums, (album) => album.title),
           tracks: artistTracks,
           artworkContentUri: first.contentUri,
+          artworkUri: first.artworkUri,
         );
       })
       .toList(growable: false);

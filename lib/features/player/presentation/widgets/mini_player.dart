@@ -57,6 +57,8 @@ class MiniPlayer extends StatelessWidget {
                         children: [
                           ArtworkWidget(
                             contentUri: track.contentUri,
+                            artworkUri: track.artworkUri,
+                            cacheKey: track.artworkCacheKey,
                             size: AppSpacing.trackArtworkSize,
                             borderRadius: AppRadius.smRadius,
                             loader: libraryRepository.loadArtwork,

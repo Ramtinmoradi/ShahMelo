@@ -186,6 +186,7 @@ class PlaylistDetailPage extends StatelessWidget {
                             artist: track.artist,
                             duration: track.duration,
                             contentUri: track.contentUri,
+                            artworkUri: track.artworkUri,
                             artworkCacheKey: track.artworkCacheKey,
                             artworkLoader: libraryRepository.loadArtwork,
                             isPlaying: track.id == currentTrackId,

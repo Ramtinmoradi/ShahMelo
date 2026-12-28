@@ -23,8 +23,10 @@ class MediaStoreDataSource {
   Future<List<Map<String, Object?>>> scanLocalAudio() =>
       _platformAdapter.scanLocalAudio();
 
-  Future<Uint8List?> readArtwork(String contentUri) =>
-      _platformAdapter.readArtwork(contentUri);
+  Future<Uint8List?> readArtwork(
+    String contentUri, {
+    String? artworkUri,
+  }) => _platformAdapter.readArtwork(contentUri, artworkUri: artworkUri);
 
   Future<bool> isUriReadable(String contentUri) =>
       _platformAdapter.isUriReadable(contentUri);

@@ -95,11 +95,18 @@ class MediaStorePlatformAdapter {
     }
   }
 
-  Future<Uint8List?> readArtwork(String contentUri) async {
+  Future<Uint8List?> readArtwork(
+    String contentUri, {
+    String? artworkUri,
+  }) async {
     try {
       return await _methodChannel.invokeMethod<Uint8List>(
         MediaStoreChannelContract.readArtwork,
-        {'contentUri': contentUri},
+        {
+          'contentUri': contentUri,
+          if (artworkUri != null && artworkUri.trim().isNotEmpty)
+            'artworkUri': artworkUri,
+        },
       );
     } on PlatformException {
       return null;

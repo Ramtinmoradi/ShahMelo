@@ -5,7 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:melora/core/design_system/radius/app_radius.dart';
 import 'package:melora/core/design_system/theme/melora_theme_extension.dart';
 
-typedef ArtworkLoader = Future<Uint8List?> Function(String contentUri);
+typedef ArtworkLoader = Future<Uint8List?> Function(
+  String contentUri, {
+  String? artworkUri,
+});
 
 class ArtworkWidget extends StatefulWidget {
   const ArtworkWidget({
@@ -13,6 +16,7 @@ class ArtworkWidget extends StatefulWidget {
     required this.contentUri,
     required this.size,
     this.cacheKey,
+    this.artworkUri,
     this.borderRadius = AppRadius.smRadius,
     this.loader,
     this.showPlayingOverlay = false,
@@ -21,6 +25,7 @@ class ArtworkWidget extends StatefulWidget {
 
   final String? contentUri;
   final String? cacheKey;
+  final String? artworkUri;
   final double size;
   final BorderRadius borderRadius;
   final ArtworkLoader? loader;
@@ -39,6 +44,10 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
       LinkedHashMap<String, Uint8List>();
   static final Map<String, Future<Uint8List?>> _pendingLoads =
       <String, Future<Uint8List?>>{};
+  static final LinkedHashMap<String, DateTime> _failedCache =
+      LinkedHashMap<String, DateTime>();
+  static const int _maxFailedEntries = 256;
+  static const Duration _failureCacheDuration = Duration(seconds: 30);
   static int _memoryCacheBytes = 0;
 
   Uint8List? _bytes;
@@ -53,6 +62,7 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
   void didUpdateWidget(covariant ArtworkWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.contentUri != widget.contentUri ||
+        oldWidget.artworkUri != widget.artworkUri ||
         oldWidget.cacheKey != widget.cacheKey) {
       _bytes = null;
       _load();
@@ -61,7 +71,9 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
 
   String _effectiveCacheKey(String uri) {
     final key = widget.cacheKey?.trim();
-    return key == null || key.isEmpty ? uri : key;
+    if (key != null && key.isNotEmpty) return key;
+    final artworkUri = widget.artworkUri?.trim();
+    return artworkUri == null || artworkUri.isEmpty ? uri : artworkUri;
   }
 
   Future<void> _load() async {
@@ -84,9 +96,16 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
       return;
     }
 
+    final failedAt = _failedCache.remove(key);
+    if (failedAt != null &&
+        DateTime.now().difference(failedAt) < _failureCacheDuration) {
+      _failedCache[key] = failedAt;
+      return;
+    }
+
     final pending = _pendingLoads.putIfAbsent(
       key,
-      () async => await loader(uri),
+      () async => await loader(uri, artworkUri: widget.artworkUri),
     );
     Uint8List? result;
     try {
@@ -100,7 +119,10 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
     }
 
     if (result != null && result.isNotEmpty) {
+      _failedCache.remove(key);
       _cacheArtwork(key, result);
+    } else {
+      _rememberFailure(key);
     }
     if (mounted && widget.contentUri == uri && _effectiveCacheKey(uri) == key) {
       setState(() => _bytes = result);
@@ -124,11 +146,21 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
               Image.memory(
                 bytes,
                 fit: BoxFit.cover,
+                cacheWidth: (widget.size * MediaQuery.devicePixelRatioOf(context))
+                    .round()
+                    .clamp(1, 1024)
+                    .toInt(),
+                cacheHeight: (widget.size * MediaQuery.devicePixelRatioOf(context))
+                    .round()
+                    .clamp(1, 1024)
+                    .toInt(),
                 gaplessPlayback: true,
                 errorBuilder: (_, __, ___) {
                   final uri = widget.contentUri;
                   if (uri != null) {
-                    _removeCachedArtwork(_effectiveCacheKey(uri));
+                    final key = _effectiveCacheKey(uri);
+                    _removeCachedArtwork(key);
+                    _rememberFailure(key);
                   }
                   return _buildPlaceholder(colors);
                 },
@@ -167,6 +199,14 @@ class _ArtworkWidgetState extends State<ArtworkWidget> {
     final removed = _memoryCache.remove(uri);
     if (removed != null) {
       _memoryCacheBytes -= removed.lengthInBytes;
+    }
+  }
+
+  static void _rememberFailure(String key) {
+    _failedCache.remove(key);
+    _failedCache[key] = DateTime.now();
+    while (_failedCache.length > _maxFailedEntries) {
+      _failedCache.remove(_failedCache.keys.first);
     }
   }
 

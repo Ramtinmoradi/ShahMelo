@@ -8,6 +8,7 @@ class Album extends Equatable {
     required this.artist,
     required this.tracks,
     this.artworkContentUri,
+    this.artworkUri,
   });
 
   final String id;
@@ -15,6 +16,15 @@ class Album extends Equatable {
   final String artist;
   final List<Track> tracks;
   final String? artworkContentUri;
+  final String? artworkUri;
+
+  String get artworkCacheKey {
+    final uri = artworkUri?.trim();
+    if (uri != null && uri.isNotEmpty) {
+      return 'artwork:$uri|${title.toLowerCase()}|${artist.toLowerCase()}';
+    }
+    return 'album-track:${artworkContentUri ?? id}';
+  }
 
   int get trackCount => tracks.length;
 
@@ -22,7 +32,14 @@ class Album extends Equatable {
       tracks.fold(Duration.zero, (total, track) => total + track.duration);
 
   @override
-  List<Object?> get props => [id, title, artist, tracks, artworkContentUri];
+  List<Object?> get props => [
+    id,
+    title,
+    artist,
+    tracks,
+    artworkContentUri,
+    artworkUri,
+  ];
 }
 
 class Artist extends Equatable {
@@ -32,6 +49,7 @@ class Artist extends Equatable {
     required this.albums,
     required this.tracks,
     this.artworkContentUri,
+    this.artworkUri,
   });
 
   final String id;
@@ -39,12 +57,28 @@ class Artist extends Equatable {
   final List<Album> albums;
   final List<Track> tracks;
   final String? artworkContentUri;
+  final String? artworkUri;
+
+  String get artworkCacheKey {
+    final uri = artworkUri?.trim();
+    if (uri != null && uri.isNotEmpty) {
+      return 'artist-art:$uri|${name.toLowerCase()}';
+    }
+    return 'artist-track:${artworkContentUri ?? id}';
+  }
 
   int get albumCount => albums.length;
   int get trackCount => tracks.length;
 
   @override
-  List<Object?> get props => [id, name, albums, tracks, artworkContentUri];
+  List<Object?> get props => [
+    id,
+    name,
+    albums,
+    tracks,
+    artworkContentUri,
+    artworkUri,
+  ];
 }
 
 class AudioFolder extends Equatable {

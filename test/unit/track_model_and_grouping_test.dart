@@ -61,7 +61,10 @@ void main() {
       expect(track.album, 'Unknown Album');
       expect(track.duration, const Duration(milliseconds: 200000));
       expect(track.relativePath, 'Music/Chill');
-      expect(track.artworkCacheKey, 'album:meta:unknown album|unknown artist');
+      expect(
+        track.artworkCacheKey,
+        'track:content://media/external/audio/media/101:1700000000000:4096',
+      );
     });
 
     test('shares artwork identity across tracks from the same album', () {
@@ -72,6 +75,7 @@ void main() {
         'artist': 'Artist',
         'album': 'Shared Album',
         'albumId': '42',
+        'artworkUri': 'content://media/external/audio/albumart/42',
       });
       final second = TrackModel.fromMediaStoreMap({
         'id': '202',
@@ -80,14 +84,67 @@ void main() {
         'artist': 'Artist',
         'album': 'Shared Album',
         'albumId': '42',
+        'artworkUri': 'content://media/external/audio/albumart/42',
       });
 
-      expect(first.artworkCacheKey, 'album:42');
-      expect(second.artworkCacheKey, first.artworkCacheKey);
+      expect(first.artworkCacheKey, second.artworkCacheKey);
+    });
+
+    test('does not share artwork cache across tracks with conflicting album ids', () {
+      final first = TrackModel.fromMediaStoreMap({
+        'id': '301',
+        'contentUri': 'content://media/external/audio/media/301',
+        'title': 'First Track',
+        'artist': 'Artist A',
+        'album': 'Album A',
+        'albumId': '42',
+        'artworkUri': 'content://media/external/audio/albumart/42',
+      });
+      final second = TrackModel.fromMediaStoreMap({
+        'id': '302',
+        'contentUri': 'content://media/external/audio/media/302',
+        'title': 'Second Track',
+        'artist': 'Artist B',
+        'album': 'Album B',
+        'albumId': '42',
+        'artworkUri': 'content://media/external/audio/albumart/42',
+      });
+
+      expect(first.artworkCacheKey, isNot(second.artworkCacheKey));
+      expect(first.artworkCacheKey, contains('Album A'.toLowerCase()));
+      expect(second.artworkCacheKey, contains('Album B'.toLowerCase()));
     });
   });
 
   group('Library collection grouping', () {
+    test('keeps albums with colliding MediaStore ids separate', () {
+      final repository = LibraryRepositoryImpl(
+        dataSource: _FakeMediaStoreDataSource(),
+      );
+      final albums = repository.groupAlbums([
+        _track(
+          id: '11',
+          title: 'Track A',
+          artist: 'Artist A',
+          album: 'Album A',
+          albumId: '42',
+          artistId: '1',
+        ),
+        _track(
+          id: '12',
+          title: 'Track B',
+          artist: 'Artist B',
+          album: 'Album B',
+          albumId: '42',
+          artistId: '2',
+        ),
+      ]);
+
+      expect(albums, hasLength(2));
+      expect(albums.map((album) => album.title).toSet(), {'Album A', 'Album B'});
+      expect(albums.map((album) => album.id).toSet(), hasLength(2));
+    });
+
     test('groups artist albums in one pass without mixing artists', () {
       final repository = LibraryRepositoryImpl(
         dataSource: _FakeMediaStoreDataSource(),

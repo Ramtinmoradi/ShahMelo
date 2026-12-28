@@ -229,6 +229,7 @@ class _SongsTab extends StatelessWidget {
               clipBehavior: Clip.antiAlias,
               child: ListView.builder(
                 itemCount: state.tracks.length,
+                cacheExtent: 160,
                 itemBuilder: (context, index) {
                   final track = state.tracks[index];
                   return TrackTile(
@@ -236,6 +237,7 @@ class _SongsTab extends StatelessWidget {
                     artist: track.artist,
                     duration: track.duration,
                     contentUri: track.contentUri,
+                    artworkUri: track.artworkUri,
                     artworkCacheKey: track.artworkCacheKey,
                     artworkLoader: libraryRepository.loadArtwork,
                     isPlaying: track.id == currentTrackId,
@@ -291,7 +293,8 @@ class _AlbumsTab extends StatelessWidget {
                 child: LayoutBuilder(
                   builder: (ctx, c) => ArtworkWidget(
                     contentUri: album.artworkContentUri,
-                    cacheKey: 'album:${album.id}',
+                    artworkUri: album.artworkUri,
+                    cacheKey: album.artworkCacheKey,
                     size: c.maxWidth,
                     borderRadius: AppRadius.mdRadius,
                     loader: libraryRepository.loadArtwork,
@@ -352,9 +355,8 @@ class _ArtistsTab extends StatelessWidget {
               ),
               leading: ArtworkWidget(
                 contentUri: artist.artworkContentUri,
-                cacheKey: artist.tracks.isEmpty
-                    ? artist.artworkContentUri
-                    : artist.tracks.first.artworkCacheKey,
+                artworkUri: artist.artworkUri,
+                cacheKey: artist.artworkCacheKey,
                 size: AppSpacing.trackArtworkSize,
                 borderRadius: AppRadius.pillRadius,
                 loader: libraryRepository.loadArtwork,

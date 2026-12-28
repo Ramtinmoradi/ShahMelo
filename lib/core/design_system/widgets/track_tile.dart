@@ -16,6 +16,7 @@ class TrackTile extends StatelessWidget {
     required this.onTap,
     this.contentUri,
     this.artworkCacheKey,
+    this.artworkUri,
     this.artworkLoader,
     this.isPlaying = false,
     this.isUnavailable = false,
@@ -38,6 +39,7 @@ class TrackTile extends StatelessWidget {
   final VoidCallback? onTap;
   final String? contentUri;
   final String? artworkCacheKey;
+  final String? artworkUri;
   final ArtworkLoader? artworkLoader;
   final bool isPlaying;
   final bool isUnavailable;
@@ -59,8 +61,9 @@ class TrackTile extends StatelessWidget {
 
     final Widget leading = _buildLeading(colors);
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    return RepaintBoundary(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
       children: [
         Material(
           color: isPlaying ? colors.surfaceSubtle : Colors.transparent,
@@ -172,7 +175,8 @@ class TrackTile extends StatelessWidget {
         ),
         if (showDivider)
           Divider(height: 1, thickness: 1, color: colors.divider),
-      ],
+        ],
+      ),
     );
   }
 
@@ -198,6 +202,7 @@ class TrackTile extends StatelessWidget {
     return ArtworkWidget(
       contentUri: contentUri,
       cacheKey: artworkCacheKey,
+      artworkUri: artworkUri,
       size: AppSpacing.trackArtworkSize,
       borderRadius: AppRadius.smRadius,
       loader: artworkLoader,

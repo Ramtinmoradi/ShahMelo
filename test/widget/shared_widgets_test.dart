@@ -9,6 +9,35 @@ import 'package:melora/core/design_system/widgets/state_widgets.dart';
 import 'package:melora/core/design_system/widgets/track_tile.dart';
 
 void main() {
+  testWidgets('ArtworkWidget passes the explicit album-art URI to its loader', (
+    tester,
+  ) async {
+    String? requestedArtworkUri;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(
+          body: ArtworkWidget(
+            contentUri: 'content://media/external/audio/media/501',
+            artworkUri: 'content://media/external/audio/albumart/42',
+            size: 64,
+            loader: (uri, {String? artworkUri}) async {
+              requestedArtworkUri = artworkUri;
+              return null;
+            },
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(
+      requestedArtworkUri,
+      'content://media/external/audio/albumart/42',
+    );
+  });
+
   testWidgets('ArtworkWidget falls back when artwork bytes are invalid', (
     tester,
   ) async {
@@ -19,7 +48,8 @@ void main() {
           body: ArtworkWidget(
             contentUri: 'content://media/external/audio/media/invalid-artwork',
             size: 64,
-            loader: (_) async => Uint8List.fromList([0, 1, 2, 3]),
+            loader: (_, {String? artworkUri}) async =>
+                Uint8List.fromList([0, 1, 2, 3]),
           ),
         ),
       ),
@@ -39,7 +69,7 @@ void main() {
           body: ArtworkWidget(
             contentUri: 'content://media/external/audio/media/loader-error',
             size: 64,
-            loader: (_) =>
+            loader: (_, {String? artworkUri}) =>
                 Future<Uint8List?>.error(StateError('Artwork unavailable')),
           ),
         ),

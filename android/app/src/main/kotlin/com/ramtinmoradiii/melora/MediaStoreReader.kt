@@ -149,25 +149,27 @@ class MediaStoreReader(private val context: Context) {
         return results
     }
 
-    fun readArtworkBytes(contentUriString: String): ByteArray? {
-        val uri = Uri.parse(contentUriString)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+    fun readArtworkBytes(
+        contentUriString: String,
+        artworkUriString: String?,
+    ): ByteArray? {
+        if (!artworkUriString.isNullOrBlank()) {
             try {
-                val bitmap = context.contentResolver.loadThumbnail(
-                    uri,
-                    Size(MAX_ARTWORK_SIZE_PX, MAX_ARTWORK_SIZE_PX),
-                    null,
-                )
-                val thumbnailBytes = bitmap.toCompressedBytes()
-                if (thumbnailBytes != null) return thumbnailBytes
+                val artworkUri = Uri.parse(artworkUriString)
+                val artworkBytes = context.contentResolver
+                    .openInputStream(artworkUri)
+                    ?.use { it.readBytes() }
+                    ?.toCompressedJpeg()
+                if (artworkBytes != null) return artworkBytes
             } catch (_: Exception) {
-                // Fall back to embedded picture retrieval below.
+                // Continue with the track's embedded artwork.
             }
         }
 
+        val trackUri = Uri.parse(contentUriString)
         val retriever = MediaMetadataRetriever()
-        return try {
-            retriever.setDataSource(context, uri)
+        val embeddedArtwork = try {
+            retriever.setDataSource(context, trackUri)
             retriever.embeddedPicture?.toCompressedJpeg()
         } catch (_: Exception) {
             null
@@ -178,6 +180,21 @@ class MediaStoreReader(private val context: Context) {
                 // Ignore release errors from malformed media files.
             }
         }
+        if (embeddedArtwork != null) return embeddedArtwork
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try {
+                val bitmap = context.contentResolver.loadThumbnail(
+                    trackUri,
+                    Size(MAX_ARTWORK_SIZE_PX, MAX_ARTWORK_SIZE_PX),
+                    null,
+                )
+                return bitmap.toCompressedBytes()
+            } catch (_: Exception) {
+                // No thumbnail is available for this track.
+            }
+        }
+        return null
     }
 
     fun verifyUriReadable(contentUriString: String): Boolean {
