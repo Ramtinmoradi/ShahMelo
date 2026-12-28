@@ -175,7 +175,7 @@ class SleepTimerPage extends StatelessWidget {
                   ),
                   trailing: Switch(
                     value: state.stopAfterCurrentTrack,
-                    activeColor: colors.onPrimary,
+                    activeThumbColor: colors.onPrimary,
                     activeTrackColor: colors.primary,
                     onChanged: (v) => context
                         .read<SleepTimerCubit>()
