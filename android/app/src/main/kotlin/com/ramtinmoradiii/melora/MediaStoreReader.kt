@@ -158,7 +158,8 @@ class MediaStoreReader(private val context: Context) {
                     Size(MAX_ARTWORK_SIZE_PX, MAX_ARTWORK_SIZE_PX),
                     null,
                 )
-                return bitmap.toCompressedBytes()
+                val thumbnailBytes = bitmap.toCompressedBytes()
+                if (thumbnailBytes != null) return thumbnailBytes
             } catch (_: Exception) {
                 // Fall back to embedded picture retrieval below.
             }
